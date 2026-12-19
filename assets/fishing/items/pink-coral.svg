@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">pink coral garden</title>
+  <rect x="5" y="57" width="54" height="3" fill="#2d4850" opacity=".14" />
+  <path d="M29 54V36H23V32H17V26H12V20H8V12H13V18H17V23H22V27H27V19H23V13H19V7H24V11H28V16H32V28H36V21H41V14H47V10H51V15H46V20H41V28H37V35H34V54Z" fill="#2d4850" />
+  <path d="M30 53V34H24V30H19V25H14V19H10V14H12V20H16V24H22V28H29V18H25V12H22V9H23V13H27V17H30V30H37V22H42V16H48V13H49V14H44V20H39V29H35V34H32V53Z" fill="#df8f97" />
+  <rect x="29" y="20" width="2" height="13" fill="#e9a68f" />
+  <rect x="14" y="21" width="3" height="3" fill="#fff2cf" />
+  <rect x="41" y="17" width="3" height="3" fill="#e9a68f" />
+  <path d="M16 54V42H11V38H7V29H12V35H16V39H20V48H23V54Z" fill="#2d4850" />
+  <path d="M18 53V41H13V37H9V31H10V36H15V40H18V48H21V52Z" fill="#a85f74" />
+  <path d="M39 54V44H44V38H49V31H47V25H51V29H54V37H50V42H45V48H44V54Z" fill="#2d4850" />
+  <path d="M41 52V45H46V39H51V32H49V27H50V31H52V36H48V41H43V47H43V52Z" fill="#a9a4cd" />
+  <path d="M8 53H15V50H26V52H37V49H47V52H55V58H8Z" fill="#2d4850" />
+  <path d="M10 54H17V52H24V54H38V51H45V54H53V56H10Z" fill="#b78e67" />
+  <rect x="15" y="54" width="3" height="2" fill="#e5bd69" />
+  <rect x="25" y="55" width="3" height="2" fill="#fff2cf" />
+  <rect x="40" y="54" width="3" height="2" fill="#e5bd69" />
+  <rect x="48" y="55" width="3" height="2" fill="#e9a68f" />
+  <rect x="9" y="8" width="2" height="2" fill="#e5bd69" />
+  <rect x="53" y="20" width="2" height="2" fill="#c9e8db" />
+</svg>

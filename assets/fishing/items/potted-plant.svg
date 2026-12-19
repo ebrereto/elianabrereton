@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">dockside fern</title>
+  <rect x="14" y="57" width="38" height="3" fill="#2d4850" opacity=".14" />
+  <path d="M30 41V12H34V41Z" fill="#2d4850" />
+  <path d="M30 30H26V26H22V22H16V18H10V12H16V16H22V20H28V24H32Z" fill="#2d4850" />
+  <path d="M32 27H36V22H42V18H48V13H54V19H50V22H44V26H38V31H32Z" fill="#2d4850" />
+  <path d="M30 36H25V33H19V30H12V25H8V21H14V25H21V28H27V31H32Z" fill="#2d4850" />
+  <path d="M32 36H38V31H45V28H54V23H58V29H52V32H46V35H40V39H32Z" fill="#2d4850" />
+  <path d="M31 39V12H33V39Z" fill="#69b6aa" />
+  <path d="M29 28H26V24H21V20H15V16H12V14H15V18H22V22H28V26H31Z" fill="#69b6aa" />
+  <path d="M33 26H37V22H43V18H49V15H52V18H48V21H42V25H36V29H33Z" fill="#69b6aa" />
+  <path d="M29 34H24V31H18V28H12V24H10V23H13V26H20V29H26V32H31Z" fill="#69b6aa" />
+  <path d="M33 35H38V32H45V29H52V26H56V28H51V31H44V34H38V37H33Z" fill="#69b6aa" />
+  <rect x="29" y="9" width="6" height="7" fill="#3e8d85" />
+  <rect x="30" y="10" width="2" height="5" fill="#c9e8db" />
+  <path d="M17 39H47V45H44V54H41V58H23V54H20V45H17Z" fill="#2d4850" />
+  <rect x="19" y="41" width="26" height="4" fill="#e9a68f" />
+  <rect x="23" y="45" width="18" height="9" fill="#a85f74" />
+  <rect x="26" y="54" width="12" height="2" fill="#e9a68f" />
+  <rect x="24" y="46" width="3" height="7" fill="#df8f97" />
+  <rect x="20" y="41" width="23" height="2" fill="#fff2cf" />
+</svg>

@@ -1,1 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges"><polygon points="5,14 2,10 2,22 6,19" fill="#304e60"/><polygon points="5,15 3,12 3,20 6,18" fill="#d3b087"/><polygon points="6,14 11,10 20,10 26,14 27,18 23,22 11,22 6,19" fill="#304e60"/><polygon points="7,15 12,11 20,11 25,15 26,18 22,21 12,21 7,18" fill="#d3b087"/><rect x="12" y="12" width="7" height="2" fill="#fff5dc"/><rect x="23" y="15" width="2" height="3" fill="#304e60"/><rect x="23" y="15" width="1" height="1" fill="#fff5dc"/><rect x="22" y="19" width="3" height="1" fill="#ee8d82"/><polygon points="13,17 17,17 14,20" fill="#304e60"/><rect x="12" y="15" width="2" height="2" fill="#a47d64"/><rect x="18" y="14" width="2" height="2" fill="#a47d64"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">sand goby</title>
+  <path d="M18 30H12V26H6V24H4V42H8V44H12V40H18Z" fill="#233e47"/>
+  <path d="M6 28H10V30H14V38H10V40H6Z" fill="#c89a6b"/>
+  <path d="M8 30H10V34H14V36H10V38H8ZM8 26H10V28H8Z" fill="#e5bd69"/>
+  <path d="M18 28V22H20V16H24V20H26V16H30V22H32V18H36V24H38V28Z" fill="#233e47"/>
+  <path d="M20 26V22H22V20H24V24H28V22H30V26H34V24H36V28H20Z" fill="#e5bd69"/>
+  <path d="M20 38H30V42H32V46H28V50H24V48H20V44H18V40ZM38 40H48V44H50V48H44V50H38V46H36V42Z" fill="#233e47"/>
+  <path d="M22 42H28V46H26V48H24V46H22ZM40 44H46V46H44V48H40Z" fill="#e99083"/>
+  <path d="M16 30H24V26H36V24H42V20H50V22H54V28H58V32H60V40H56V44H44V46H32V44H22V40H16Z" fill="#233e47"/>
+  <path d="M18 32H26V28H36V26H42V24H50V26H52V30H56V34H58V38H54V42H44V44H32V42H24V38H18Z" fill="#d8b484"/>
+  <path d="M30 28H38V26H42V28H50V30H54V32H42V30H30Z" fill="#fff6e4"/>
+  <path d="M26 38H36V36H44V38H56V40H52V42H44V44H34V42H26Z" fill="#f2d8a0"/>
+  <path d="M28 32H32V34H28ZM22 34H26V36H22ZM34 30H38V32H34ZM34 38H38V40H34ZM42 34H46V36H42Z" fill="#9c795d"/>
+  <path d="M36 32H38V34H40V38H38V40H36V36H34V34H36Z" fill="#9c795d"/>
+  <path d="M28 34H34V36H36V40H32V42H28V40H26V36H28Z" fill="#233e47"/>
+  <path d="M28 36H32V38H34V40H30V38H28Z" fill="#c89a6b"/>
+  <rect x="44" y="24" width="8" height="8" fill="#fff6e4"/>
+  <rect x="46" y="24" width="6" height="6" fill="#233e47"/>
+  <rect x="46" y="24" width="2" height="2" fill="#fff6e4"/>
+  <path d="M52 36H58V38H54V40H50V38H52Z" fill="#233e47"/>
+  <rect x="48" y="34" width="4" height="2" fill="#e99083"/>
+</svg>

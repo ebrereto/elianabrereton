@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges"><polygon points="5,14 2,10 2,22 6,19" fill="#304e60"/><polygon points="5,15 3,12 3,20 6,18" fill="#8ca4ca"/><polygon points="6,14 11,10 20,10 26,14 27,18 23,22 11,22 6,19" fill="#304e60"/><polygon points="7,15 12,11 20,11 25,15 26,18 22,21 12,21 7,18" fill="#8ca4ca"/><rect x="12" y="12" width="7" height="2" fill="#fff5dc"/><rect x="23" y="15" width="2" height="3" fill="#304e60"/><rect x="23" y="15" width="1" height="1" fill="#fff5dc"/><rect x="22" y="19" width="3" height="1" fill="#ee8d82"/><polygon points="13,17 17,17 14,20" fill="#304e60"/><rect x="18" y="5" width="1" height="6" fill="#304e60"/><rect x="14" y="4" width="5" height="1" fill="#304e60"/><rect x="13" y="5" width="1" height="3" fill="#304e60"/><rect x="11" y="7" width="5" height="4" fill="#efc46f"/><rect x="12" y="8" width="2" height="2" fill="#fff5dc"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">lantern minnow</title>
+  <path d="M38 26V10H34V6H24V8H20V16H24V10H32V12H34V26Z" fill="#233e47"/>
+  <path d="M16 12H28V16H30V24H26V28H18V24H14V16H16Z" fill="#233e47"/>
+  <path d="M18 14H26V18H28V22H24V26H20V22H16V18H18Z" fill="#e5bd69"/>
+  <rect x="19" y="16" width="6" height="6" fill="#fff6e4"/>
+  <path d="M10 14H12V18H10Z M30 16H32V20H30Z M18 8H22V10H18Z" fill="#e5bd69"/>
+  <path d="M16 32H12V28H8V24H4V30H6V36H4V44H8V42H12V38H18Z" fill="#233e47"/>
+  <path d="M14 33H10V29H6V30H8V36H6V40H8V38H12V36H16Z" fill="#b4a3cf"/>
+  <path d="M26 26V22H30V20H34V24H40V28Z M30 44V50H34V52H40V48H42V42Z" fill="#233e47"/>
+  <path d="M28 26V24H32V24H34V26H38V28Z M32 44V48H36V50H38V46H40V44Z" fill="#e5bd69"/>
+  <path d="M20 26H40V28H46V30H52V34H56V38H60V42H54V46H48V48H24V46H18V42H14V32H18V30H20Z" fill="#233e47"/>
+  <path d="M22 28H40V30H46V32H50V36H54V40H58V42H52V44H46V46H24V44H20V40H18V34H20V32H22Z" fill="#8f9fcb"/>
+  <path d="M20 38H28V40H42V38H48V40H54V42H50V44H46V46H24V44H20Z" fill="#5b779e"/>
+  <path d="M22 30H38V32H28V34H22Z" fill="#d6cce5"/>
+  <path d="M24 36H30V38H34V36H40V38H44V36H48V38H44V40H40V38H34V40H30V38H24Z" fill="#e5bd69"/>
+  <rect x="48" y="33" width="6" height="7" fill="#233e47"/><rect x="49" y="33" width="2" height="2" fill="#fff6e4"/>
+  <path d="M42 32H44V34H46V40H44V42H42V40H44V34H42Z" fill="#233e47"/>
+  <rect x="52" y="42" width="4" height="2" fill="#dc918b"/>
+  <path d="M30 38H38V42H34V46H30Z" fill="#233e47"/><path d="M32 40H36V42H34V44H32Z" fill="#e5bd69"/>
+  <rect x="24" y="41" width="3" height="2" fill="#fff6e4"/><rect x="38" y="43" width="3" height="2" fill="#fff6e4"/>
+</svg>

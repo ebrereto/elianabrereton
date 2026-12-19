@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">seaweed bites</title>
+  <rect x="10" y="57" width="44" height="3" fill="#2d4850" opacity=".14" />
+  <path d="M18 8H44V12H42V20H46V24H49V52H46V57H15V53H12V24H16V20H20V12H18Z" fill="#2d4850" />
+  <path d="M20 10H42V12H40V22H44V26H47V51H44V55H17V51H14V26H18V22H22V12H20Z" fill="#69b6aa" />
+  <rect x="18" y="11" width="26" height="3" fill="#c9e8db" />
+  <rect x="19" y="18" width="22" height="4" fill="#e5bd69" />
+  <rect x="21" y="18" width="4" height="4" fill="#fff2cf" />
+  <rect x="43" y="28" width="3" height="23" fill="#3e8d85" />
+  <rect x="16" y="28" width="2" height="22" fill="#c9e8db" />
+  <rect x="24" y="28" width="15" height="20" fill="#2d4850" />
+  <rect x="22" y="30" width="19" height="16" fill="#2d4850" />
+  <rect x="24" y="30" width="15" height="16" fill="#fff2cf" />
+  <path d="M30 45V37H27V32H29V35H32V30H34V39H37V34H39V41H34V45Z" fill="#3e8d85" />
+  <rect x="31" y="35" width="2" height="10" fill="#69b6aa" />
+  <rect x="25" y="49" width="13" height="2" fill="#3e8d85" />
+</svg>

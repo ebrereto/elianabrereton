@@ -1,4 +1,4 @@
-import { catches, spriteURL, living, totalCaught } from './catches.js';
+import { catches, shopItems, spriteURL, living, totalCaught } from './catches.js?v=20261219-fish-refresh';
 
 const INK = '#263f50';
 const CREAM = '#fff5dc';
@@ -11,10 +11,16 @@ const loadImage = src => new Promise((resolve, reject) => {
 });
 
 export async function loadArt() {
-  const images = await Promise.all(catches.map(item => loadImage(spriteURL(item.id))));
+  const decorations = shopItems.filter(item => item.type === 'decor' && item.id !== 'pennants');
+  const [base, images, itemImages] = await Promise.all([
+    loadImage(spriteURL('dock-base')),
+    Promise.all(catches.map(item => loadImage(spriteURL(item.id)))),
+    Promise.all(decorations.map(item => loadImage(item.sprite)))
+  ]);
   return {
-    base: await loadImage(spriteURL('dock-base')),
-    sprites: Object.fromEntries(catches.map((item, index) => [item.id, images[index]]))
+    base,
+    sprites: Object.fromEntries(catches.map((item, index) => [item.id, images[index]])),
+    items: Object.fromEntries(decorations.map((item, index) => [item.id, itemImages[index]]))
   };
 }
 
@@ -321,10 +327,22 @@ export class Renderer {
     rect(ctx, 228, 203, 5, 6, INK); rect(ctx, 229, 204, 3, 3, rodColor);
 
     const decor=save.placedDecor||[];
-    if(decor.includes('pink-tackle-box')){rect(ctx,237,194,25,11,INK);rect(ctx,239,193,21,10,'#c4778d');rect(ctx,245,190,9,3,INK);rect(ctx,247,196,5,3,'#f3c4d2');}
-    if(decor.includes('dock-lantern')){rect(ctx,285,176,13,20,INK);rect(ctx,288,179,7,12,'#f3cf79');rect(ctx,290,176,3,3,'#fff1b5');line(ctx,286,178,292,171,INK);line(ctx,292,171,298,178,INK);}
-    if(decor.includes('potted-plant')){rect(ctx,103,190,16,12,'#a66557');for(let i=0;i<5;i++)line(ctx,111,191,104+i*3,178-(i%2)*4,i%2?'#4a8d73':'#356f67',2);}
-    if(decor.includes('pennants')){line(ctx,86,158,281,158,'#f4dfcf');for(let x=103;x<270;x+=28){rect(ctx,x,158,12,7,(x/28)%2>1?'#c4778d':'#6d8fab');rect(ctx,x+3,165,6,3,(x/28)%2>1?'#c4778d':'#6d8fab');}}
+    if (decor.includes('pink-tackle-box')) ctx.drawImage(this.art.items['pink-tackle-box'], 233, 177, 36, 36);
+    if (decor.includes('dock-lantern')) ctx.drawImage(this.art.items['dock-lantern'], 277, 165, 32, 32);
+    if (decor.includes('potted-plant')) ctx.drawImage(this.art.items['potted-plant'], 94, 171, 32, 32);
+    if (decor.includes('pennants')) {
+      line(ctx, 86, 158, 281, 158, '#f4dfcf');
+      const colors = ['#cf7c78', '#7eb9a4', '#e6bb6c'];
+      for (let index = 0; index < 6; index++) {
+        const x = 103 + index * 28, color = colors[index % colors.length];
+        rect(ctx, x, 158, 12, 8, INK);
+        rect(ctx, x + 1, 159, 10, 6, color);
+        rect(ctx, x + 3, 166, 6, 3, color);
+        rect(ctx, x + 5, 169, 2, 2, color);
+        rect(ctx, x + 2, 159, 3, 1, CREAM);
+        rect(ctx, x + 5, 162, 2, 2, CREAM);
+      }
+    }
 
     if (state === 'caught' && game.item && ['rare', 'secret'].includes(game.item.rarity) && !reduced && game.elapsed < .65) {
       ctx.globalAlpha = Math.max(0, .22 - game.elapsed * .3);
@@ -358,10 +376,10 @@ export class Renderer {
     if(habitat>=3){line(ctx,238,158,292,143,'#6c4d3f',6);line(ctx,250,153,238,141,'#6c4d3f',4);rect(ctx,273,145,10,3,'#926753');}
     if(habitat>=4){rect(ctx,105,145,28,16,'#59453d');rect(ctx,107,148,24,12,'#b06f4e');rect(ctx,107,148,24,3,'#e1a368');rect(ctx,117,148,4,12,'#f0c36d');rect(ctx,105,143,28,4,'#59453d');}
     const decor=save.placedDecor||[];
-    if(decor.includes('bubble-lamp')){rect(ctx,344,132,19,28,INK);rect(ctx,347,134,13,23,'#d8b7d7');for(let i=0;i<4;i++)rect(ctx,350+(i%2)*6,151-i*7,3,3,'#f7ecdd');}
-    if(decor.includes('shell-arch')){for(let i=0;i<7;i++){const a=Math.PI+i*Math.PI/6;rect(ctx,55+Math.cos(a)*20,157-Math.sin(a)*22,7,7,i%2?'#e5afba':'#e9d5b0');}}
-    if(decor.includes('tiny-castle')){rect(ctx,185,139,34,21,'#877b90');rect(ctx,189,132,8,28,'#9b8ca1');rect(ctx,207,130,8,30,'#9b8ca1');rect(ctx,197,151,8,9,INK);}
-    if(decor.includes('pink-coral')){for(let i=0;i<6;i++){line(ctx,302,160,291+i*5,137-(i%3)*6,i%2?'#c96f89':'#df91a4',3);}}
+    if (decor.includes('bubble-lamp')) ctx.drawImage(this.art.items['bubble-lamp'], 337, 126, 36, 36);
+    if (decor.includes('shell-arch')) ctx.drawImage(this.art.items['shell-arch'], 34, 120, 44, 44);
+    if (decor.includes('tiny-castle')) ctx.drawImage(this.art.items['tiny-castle'], 179, 118, 44, 44);
+    if (decor.includes('pink-coral')) ctx.drawImage(this.art.items['pink-coral'], 283, 124, 40, 40);
 
     for (let index = 0; index < 9; index++) {
       const x = 20 + index * 43, y = 151 - ((t * (6 + index % 4) + index * 17) % 125);

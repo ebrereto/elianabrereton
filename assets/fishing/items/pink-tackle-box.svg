@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">pink tackle box</title>
+  <rect x="6" y="57" width="52" height="3" fill="#2d4850" opacity=".14" />
+  <path d="M23 14H41V17H45V25H41V20H23V25H19V17H23Z" fill="#2d4850" />
+  <rect x="25" y="16" width="14" height="3" fill="#e5bd69" />
+  <path d="M10 25H54V29H58V53H54V57H10V53H6V29H10Z" fill="#2d4850" />
+  <path d="M11 27H53V31H56V38H8V31H11Z" fill="#df8f97" />
+  <path d="M8 40H56V51H52V55H12V51H8Z" fill="#a85f74" />
+  <rect x="11" y="29" width="41" height="3" fill="#f1b2ac" />
+  <rect x="10" y="42" width="3" height="8" fill="#df8f97" />
+  <rect x="16" y="51" width="34" height="2" fill="#df8f97" />
+  <rect x="6" y="37" width="52" height="3" fill="#2d4850" />
+  <rect x="12" y="36" width="5" height="7" fill="#e5bd69" />
+  <rect x="47" y="36" width="5" height="7" fill="#e5bd69" />
+  <rect x="13" y="37" width="2" height="3" fill="#fff2cf" />
+  <rect x="48" y="37" width="2" height="3" fill="#fff2cf" />
+  <rect x="27" y="34" width="10" height="12" fill="#2d4850" />
+  <rect x="25" y="36" width="14" height="8" fill="#2d4850" />
+  <rect x="27" y="36" width="10" height="8" fill="#e5bd69" />
+  <rect x="29" y="36" width="6" height="6" fill="#fff2cf" />
+  <rect x="31" y="38" width="2" height="4" fill="#2d4850" />
+  <path d="M17 44H22V46H25V43H27V49H25V47H22V49H17V47H15V46H17Z" fill="#c9e8db" />
+  <rect x="18" y="45" width="1" height="1" fill="#2d4850" />
+  <rect x="50" y="48" width="4" height="5" fill="#b78e67" />
+  <rect x="51" y="49" width="2" height="1" fill="#fff2cf" />
+</svg>

@@ -1,11 +1,11 @@
-import { catches, rods, living, spriteURL, discoveries, catchSize } from './catches.js';
-import { everydayIds, dailyStock, itemById, owned, buy, toggleDecor, coinReward, billyLines } from './shop.js?v=20261027-billy-lines';
+import { catches, rods, living, spriteURL, discoveries, catchSize } from './catches.js?v=20261219-fish-refresh';
+import { everydayIds, dailyStock, itemById, owned, buy, toggleDecor, coinReward, billyLines } from './shop.js?v=20261219-fish-refresh';
 import { createStore, freshSave } from './save.js?v=20261026-billy';
 import { FishingGame } from './game.js?v=20261026-billy';
 import { FishingAudio } from './audio.js?v=20261027-billy-meow';
-import { Renderer, loadArt } from './renderer.js?v=20261027-bite-clearance-fix';
+import { Renderer, loadArt } from './renderer.js?v=20261219-fish-refresh';
 import { bindInput } from './input.js';
-import { renderCollection, showDetails } from './aquarium.js?v=20261023-aquarium-calm';
+import { renderCollection, showDetails } from './aquarium.js?v=20261219-fish-refresh';
 const $ = selector => document.querySelector(selector);
 const number = value => value.toLocaleString();
 
@@ -174,22 +174,83 @@ export async function start() {
     $('#tutorial').hidden=true;$('#help').setAttribute('aria-expanded','false');$('#unlock-message').hidden=true;$('#save-warning').hidden=true;
   }));
   function renderTackle() {
-    const shelf=(target,items)=>{target.replaceChildren();for(const thing of items){
-      const have=owned(save,thing.id), selected=thing.type==='decor'?save.placedDecor.includes(thing.id):save[thing.type]===thing.id;
-      const card=document.createElement('article');card.className=`shop-card ${have?'owned':''}`;
-      const icon=document.createElement('span');icon.className='shop-item-icon';icon.textContent=thing.icon;
-      const copy=document.createElement('div'),heading=document.createElement('h4'),description=document.createElement('p'),meta=document.createElement('small'),button=document.createElement('button');
-      heading.textContent=thing.name;description.textContent=thing.description;
-      meta.textContent=have?(thing.type==='decor'?`${thing.place} decoration · yours`:'yours to keep'):`◉ ${thing.price}`;
-      button.type='button';button.dataset.item=thing.id;
-      if(!have){button.textContent=save.coins>=thing.price?'buy':'not enough shells';button.disabled=save.coins<thing.price;}
-      else if(thing.type==='decor')button.textContent=selected?'put away':'display it';
-      else button.textContent=selected?'equipped':'equip';
-      button.setAttribute('aria-pressed',String(selected));
-      button.addEventListener('click',()=>{if(!have){if(!buy(save,thing.id))return;audio.unlock().then(()=>audio.play('coin'));}else if(thing.type==='decor')toggleDecor(save,thing.id);else{save[thing.type]=thing.id;audio.unlock().then(()=>audio.play('equip'));}persist();stats();renderTackle();});
-      copy.append(heading,description,meta);card.append(icon,copy,button);target.append(card);
-    }};
-    shelf($('#everyday-stock'),everydayIds.map(id=>itemById[id]));shelf($('#daily-stock'),dailyStock());shelf($('#owned-stock'),save.owned.map(id=>itemById[id]).filter(item=>item&&item.price>0));
+    const shelf = (target, items) => {
+      target.replaceChildren();
+      if (!items.length) {
+        const empty = document.createElement('p');
+        empty.className = 'shop-empty';
+        empty.textContent = 'a little room for your next find. your purchases will appear here.';
+        target.append(empty);
+      }
+      for (const thing of items) {
+        const have = owned(save, thing.id);
+        const selected = thing.type === 'decor' ? save.placedDecor.includes(thing.id) : save[thing.type] === thing.id;
+        const card = document.createElement('article');
+        card.className = `shop-card ${have ? 'owned' : ''}`;
+        const icon = document.createElement('span');
+        icon.className = 'shop-item-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        const sprite = document.createElement('img');
+        sprite.src = thing.sprite;
+        sprite.alt = '';
+        sprite.width = 80;
+        sprite.height = 80;
+        sprite.loading = 'lazy';
+        sprite.decoding = 'async';
+        icon.append(sprite);
+
+        const copy = document.createElement('div');
+        copy.className = 'shop-item-copy';
+        const type = document.createElement('span');
+        type.className = 'shop-item-type';
+        type.textContent = thing.typeLabel;
+        const heading = document.createElement('h4');
+        heading.id = `${target.id}-${thing.id}-name`;
+        heading.textContent = thing.name;
+        card.setAttribute('aria-labelledby', heading.id);
+        const description = document.createElement('p');
+        description.textContent = thing.description;
+        const effect = document.createElement('span');
+        effect.className = 'shop-item-effect';
+        effect.textContent = thing.effectLabel;
+        const price = document.createElement('small');
+        price.className = 'shop-item-price';
+        price.textContent = have ? 'in your collection' : `${thing.price} shells`;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.item = thing.id;
+        if (!have) {
+          const affordable = save.coins >= thing.price;
+          button.textContent = affordable ? `buy for ${thing.price} shells` : `need ${thing.price - save.coins} more shells`;
+          button.disabled = !affordable;
+          button.setAttribute('aria-label', `buy ${thing.name} for ${thing.price} shell coins`);
+        } else {
+          button.textContent = thing.type === 'decor' ? (selected ? 'put away' : 'display it') : (selected ? 'equipped' : 'equip');
+          button.setAttribute('aria-label', `${button.textContent}: ${thing.name}`);
+          button.setAttribute('aria-pressed', String(selected));
+        }
+        button.addEventListener('click', () => {
+          if (!have) {
+            if (!buy(save, thing.id)) return;
+            audio.unlock().then(() => audio.play('coin'));
+          } else if (thing.type === 'decor') toggleDecor(save, thing.id);
+          else {
+            save[thing.type] = thing.id;
+            audio.unlock().then(() => audio.play('equip'));
+          }
+          persist();
+          stats();
+          renderTackle();
+          target.querySelector(`[data-item="${thing.id}"]`)?.focus();
+        });
+        copy.append(type, heading, description, effect, price);
+        card.append(icon, copy, button);
+        target.append(card);
+      }
+    };
+    shelf($('#everyday-stock'), everydayIds.map(id => itemById[id]));
+    shelf($('#daily-stock'), dailyStock());
+    shelf($('#owned-stock'), save.owned.map(id => itemById[id]).filter(item => item && item.price > 0));
   }
   stats();onState('idle');syncPause();
   let last=performance.now(),meterValue=-1;

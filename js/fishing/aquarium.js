@@ -1,4 +1,4 @@
-import { catches, spriteURL, living } from './catches.js';
+import { catches, spriteURL, living } from './catches.js?v=20261219-fish-refresh';
 const el = (tag, text, className) => { const node = document.createElement(tag); if (text !== undefined) node.textContent = text; if (className) node.className = className; return node; };
 
 export function renderCollection(save, filter, onSelect) {

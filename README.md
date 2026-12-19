@@ -24,7 +24,24 @@ recoverable from Git history. The pre-redesign version is also retained on the
 
 The decorative pine is `assets/blue-pine-lines.png`. Inter is self-hosted with its
 SIL Open Font License in `assets/INTER-LICENSE.txt`. Motion respects reduced-motion
-preferences. The writing section is deferred until there are posts to publish.
+preferences.
+
+## Blog on hold
+
+The blog is disabled by `BLOG_ENABLED = False` in `scripts/build.py`. The build
+omits its navigation link and replaces `blog.html` and `blog-fishing-game.html`
+with homepage redirects marked `noindex`. Existing links therefore lead home
+without displaying the old article.
+
+The complete original page content is retained in `_source/drafts/blog/` as
+`.html.txt` files, and its styles and images are preserved. To restore the blog,
+set `BLOG_ENABLED = True`, run `python3 scripts/build.py` and
+`python3 scripts/check.py`, and commit the generated pages with the source change.
+Set it back to `False` and rebuild to hide it again.
+
+This hides the blog from the website's published pages, not from the public
+repository or its history. GitHub Pages serves the repository root with
+`.nojekyll`, so retained draft text can still be fetched by its exact file path.
 
 ## Publishing
 

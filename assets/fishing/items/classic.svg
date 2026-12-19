@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">classic bobber</title>
+  <rect x="15" y="57" width="34" height="3" fill="#2d4850" opacity=".14" />
+  <rect x="29" y="5" width="6" height="10" fill="#2d4850" />
+  <rect x="27" y="7" width="10" height="6" fill="#2d4850" />
+  <rect x="29" y="7" width="6" height="6" fill="#c9e8db" />
+  <rect x="30" y="8" width="4" height="4" fill="#2d4850" />
+  <rect x="30" y="14" width="4" height="7" fill="#2d4850" />
+  <path d="M24 19H40V23H45V28H48V42H45V48H39V51H34V58H30V51H24V48H19V42H16V28H19V23H24Z" fill="#2d4850" />
+  <path d="M25 21H39V25H43V29H46V35H18V29H21V25H25Z" fill="#df8f97" />
+  <path d="M18 35H46V41H43V46H38V49H26V46H21V41H18Z" fill="#fff2cf" />
+  <rect x="22" y="27" width="4" height="7" fill="#f7c5b1" />
+  <rect x="25" y="24" width="8" height="3" fill="#f7c5b1" />
+  <rect x="41" y="36" width="3" height="7" fill="#e5bd69" />
+  <rect x="30" y="50" width="4" height="6" fill="#a27846" />
+</svg>

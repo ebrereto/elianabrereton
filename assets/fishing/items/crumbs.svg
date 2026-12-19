@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">plain crumbs</title>
+  <rect x="12" y="57" width="40" height="3" fill="#2d4850" opacity=".14" />
+  <path d="M17 10H43V14H46V21H48V53H45V57H16V54H13V21H15V14H17Z" fill="#2d4850" />
+  <path d="M19 12H41V16H44V22H46V51H43V55H18V52H15V22H17V16H19Z" fill="#e5bd69" />
+  <rect x="19" y="12" width="22" height="4" fill="#fff2cf" />
+  <rect x="17" y="18" width="27" height="3" fill="#a27846" />
+  <rect x="17" y="23" width="3" height="27" fill="#fff2cf" />
+  <rect x="42" y="24" width="3" height="27" fill="#a27846" />
+  <rect x="23" y="28" width="15" height="17" fill="#2d4850" />
+  <rect x="21" y="30" width="19" height="13" fill="#2d4850" />
+  <rect x="23" y="30" width="15" height="13" fill="#fff2cf" />
+  <path d="M25 32H35V34H37V39H35V41H25V39H23V34H25Z" fill="#b78e67" />
+  <rect x="26" y="32" width="8" height="2" fill="#e5bd69" />
+  <rect x="26" y="36" width="2" height="2" fill="#fff2cf" />
+  <rect x="31" y="38" width="2" height="2" fill="#a27846" />
+  <rect x="23" y="49" width="3" height="2" fill="#a27846" />
+  <rect x="34" y="48" width="3" height="2" fill="#a27846" />
+  <rect x="50" y="52" width="3" height="2" fill="#a27846" />
+  <rect x="52" y="56" width="3" height="2" fill="#a27846" />
+  <rect x="10" y="55" width="3" height="2" fill="#a27846" />
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">mushroom bobber</title>
+  <rect x="11" y="57" width="42" height="3" fill="#2d4850" opacity=".14" />
+  <rect x="30" y="6" width="4" height="9" fill="#2d4850" />
+  <rect x="28" y="8" width="8" height="5" fill="#2d4850" />
+  <rect x="30" y="8" width="4" height="5" fill="#e5bd69" />
+  <rect x="30" y="8" width="4" height="4" fill="#2d4850" />
+  <path d="M25 15H39V18H45V22H49V27H53V37H48V41H38V53H35V57H27V53H24V41H15V37H11V28H15V23H19V18H25Z" fill="#2d4850" />
+  <path d="M26 17H38V20H44V24H48V29H51V35H13V29H17V24H21V20H26Z" fill="#df8f97" />
+  <rect x="16" y="35" width="32" height="4" fill="#a85f74" />
+  <rect x="25" y="39" width="12" height="13" fill="#fff2cf" />
+  <rect x="28" y="52" width="7" height="3" fill="#e5bd69" />
+  <rect x="34" y="40" width="3" height="11" fill="#e5bd69" />
+  <rect x="24" y="22" width="3" height="5" fill="#fff2cf" />
+  <rect x="22" y="24" width="7" height="1" fill="#fff2cf" />
+  <rect x="24" y="24" width="3" height="1" fill="#fff2cf" />
+  <rect x="36" y="19" width="1" height="4" fill="#fff2cf" />
+  <rect x="34" y="21" width="5" height="0" fill="#fff2cf" />
+  <rect x="36" y="21" width="1" height="0" fill="#fff2cf" />
+  <rect x="39" y="28" width="4" height="5" fill="#fff2cf" />
+  <rect x="37" y="30" width="8" height="1" fill="#fff2cf" />
+  <rect x="39" y="30" width="4" height="1" fill="#fff2cf" />
+  <rect x="18" y="29" width="1" height="4" fill="#fff2cf" />
+  <rect x="16" y="31" width="5" height="0" fill="#fff2cf" />
+  <rect x="18" y="31" width="1" height="0" fill="#fff2cf" />
+  <rect x="22" y="39" width="21" height="2" fill="#e5bd69" />
+  <rect x="30" y="40" width="2" height="9" fill="#fffae3" />
+</svg>

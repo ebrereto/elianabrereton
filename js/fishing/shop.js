@@ -1,4 +1,4 @@
-import { shopItems } from './catches.js';
+import { shopItems } from './catches.js?v=20261219-fish-refresh';
 
 export const billyLines = [
   "oh. it's you. i've seen you 'round the beach. catch anything good?",

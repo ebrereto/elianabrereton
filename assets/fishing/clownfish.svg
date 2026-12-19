@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges"><polygon points="5,14 2,10 2,22 6,19" fill="#304e60"/><polygon points="5,15 3,12 3,20 6,18" fill="#efac69"/><polygon points="6,14 11,10 20,10 26,14 27,18 23,22 11,22 6,19" fill="#304e60"/><polygon points="7,15 12,11 20,11 25,15 26,18 22,21 12,21 7,18" fill="#efac69"/><rect x="12" y="12" width="7" height="2" fill="#fff5dc"/><rect x="23" y="15" width="2" height="3" fill="#304e60"/><rect x="23" y="15" width="1" height="1" fill="#fff5dc"/><rect x="22" y="19" width="3" height="1" fill="#ee8d82"/><polygon points="13,17 17,17 14,20" fill="#304e60"/><rect x="10" y="13" width="2" height="6" fill="#fff5dc"/><rect x="19" y="11" width="2" height="10" fill="#fff5dc"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">clownfish</title>
+  <path d="M18 26H14V22H8V20H4V42H8V44H14V40H18Z" fill="#233e47"/>
+  <path d="M6 24H12V26H16V38H12V40H6Z" fill="#e99083"/>
+  <path d="M8 24H10V40H8ZM12 28H16V30H12ZM12 34H16V36H12Z" fill="#fff6e4"/>
+  <path d="M20 24V20H26V16H38V18H44V22H48V28ZM24 40V46H30V48H38V46H42V42Z" fill="#233e47"/>
+  <path d="M24 22H28V18H36V20H42V24H44V26H24ZM28 42H38V44H36V46H30V44H28Z" fill="#e99083"/>
+  <path d="M28 20H30V24H28ZM34 20H36V24H34ZM30 44H32V46H30Z" fill="#fff6e4"/>
+  <path d="M16 28H20V24H28V22H40V24H48V28H52V30H56V34H58V40H54V44H46V46H30V44H22V40H18V36H16Z" fill="#233e47"/>
+  <path d="M18 30H22V26H28V24H40V26H46V30H50V32H54V36H56V38H52V42H46V44H30V42H24V38H20V34H18Z" fill="#e58c59"/>
+  <path d="M24 26H30V30H28V38H30V42H24V38H22V30H24ZM36 24H42V28H40V38H42V44H34V40H36V30H34V26H36ZM48 30H52V34H50V42H46V38H48Z" fill="#233e47"/>
+  <path d="M24 28H28V30H26V36H28V40H24V36H24ZM36 26H40V28H38V38H40V42H36V38H38V30H36ZM48 32H50V34H48V40H46V38H48Z" fill="#fff6e4"/>
+  <path d="M30 26H34V28H32V30H30ZM42 28H44V30H42Z" fill="#f7c77e"/>
+  <path d="M30 34H36V36H38V40H34V42H30V40H28V36H30Z" fill="#233e47"/>
+  <path d="M30 36H34V38H36V40H32V38H30Z" fill="#e99083"/>
+  <rect x="48" y="30" width="6" height="6" fill="#233e47"/>
+  <rect x="48" y="30" width="2" height="2" fill="#fff6e4"/>
+  <path d="M52 38H56V40H52V42H50V40H52Z" fill="#233e47"/>
+  <rect x="44" y="36" width="4" height="2" fill="#b85c55"/>
+</svg>

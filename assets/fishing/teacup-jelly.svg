@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges"><polygon points="9,9 13,6 20,6 24,10 25,18 7,18" fill="#304e60"/><polygon points="10,10 14,7 20,7 23,11 24,17 8,17" fill="#b4a5da"/><rect x="12" y="9" width="6" height="2" fill="#fff5dc"/><rect x="12" y="13" width="2" height="3" fill="#304e60"/><rect x="12" y="13" width="1" height="1" fill="#fff5dc"/><rect x="20" y="13" width="2" height="3" fill="#304e60"/><rect x="20" y="13" width="1" height="1" fill="#fff5dc"/><rect x="10" y="19" width="2" height="6" fill="#b4a5da"/><rect x="16" y="19" width="2" height="9" fill="#b4a5da"/><rect x="22" y="19" width="2" height="5" fill="#b4a5da"/><rect x="12" y="24" width="2" height="2" fill="#b4a5da"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">teacup jelly</title>
+  <path d="M18 32H24V44H22V50H18V54H12V50H16V46H18Z M28 32H34V46H32V54H28V58H22V54H26V48H28Z M38 32H44V44H48V50H44V54H38V50H42V46H38Z" fill="#233e47"/>
+  <path d="M20 34H22V44H20V50H16V52H14V50H18V46H20Z M30 34H32V46H30V54H26V56H24V54H28V48H30Z M40 34H42V44H46V48H44V52H40V50H44V46H40Z" fill="#b4a3cf"/>
+  <path d="M44 16H54V20H58V30H54V34H46V30H52V26H54V22H50V24H44Z" fill="#233e47"/>
+  <path d="M48 18H54V22H56V28H52V32H48V30H52V26H54V22H48Z" fill="#e5bd69"/>
+  <path d="M20 8H38V10H44V14H48V28H46V34H42V38H22V36H18V32H14V18H16V12H20Z" fill="#233e47"/>
+  <path d="M22 10H38V12H42V16H46V28H44V32H40V36H24V34H20V30H18V18H20V14H22Z" fill="#fff6e4"/>
+  <path d="M18 24H46V28H44V32H40V36H24V34H20V30H18Z" fill="#d6cce5"/>
+  <path d="M20 28H44V30H40V34H26V32H22V30H20Z" fill="#b4a3cf"/>
+  <path d="M20 14H44V16H20Z M18 18H46V20H18Z" fill="#e5bd69"/>
+  <rect x="22" y="11" width="12" height="2" fill="#ffffff"/>
+  <path d="M30 22H34V24H36V28H34V30H30V28H28V24H30Z" fill="#e5bd69"/>
+  <rect x="30" y="24" width="4" height="4" fill="#fff6e4"/>
+  <rect x="22" y="23" width="4" height="6" fill="#233e47"/><rect x="23" y="23" width="2" height="2" fill="#fff6e4"/>
+  <rect x="38" y="23" width="4" height="6" fill="#233e47"/><rect x="39" y="23" width="2" height="2" fill="#fff6e4"/>
+  <rect x="20" y="29" width="6" height="2" fill="#dc918b"/><rect x="38" y="29" width="6" height="2" fill="#dc918b"/>
+  <path d="M30 32H34V34H30Z" fill="#896d9c"/>
+  <rect x="18" y="40" width="4" height="2" fill="#e5bd69"/><rect x="28" y="44" width="4" height="2" fill="#e5bd69"/><rect x="40" y="40" width="4" height="2" fill="#e5bd69"/>
+</svg>
