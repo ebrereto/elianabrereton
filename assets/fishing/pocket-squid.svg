@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges"><polygon points="15,4 19,4 23,11 23,20 9,20 9,12" fill="#304e60"/><polygon points="15,5 18,5 22,12 22,19 10,19 10,12" fill="#62bfb3"/><rect x="13" y="9" width="3" height="3" fill="#fff5dc"/><rect x="12" y="15" width="2" height="3" fill="#304e60"/><rect x="12" y="15" width="1" height="1" fill="#fff5dc"/><rect x="19" y="15" width="2" height="3" fill="#304e60"/><rect x="19" y="15" width="1" height="1" fill="#fff5dc"/><rect x="9" y="20" width="2" height="5" fill="#62bfb3"/><rect x="8" y="24" width="2" height="2" fill="#62bfb3"/><rect x="13" y="20" width="2" height="6" fill="#62bfb3"/><rect x="12" y="25" width="2" height="2" fill="#62bfb3"/><rect x="17" y="20" width="2" height="7" fill="#62bfb3"/><rect x="16" y="26" width="2" height="2" fill="#62bfb3"/><rect x="21" y="20" width="2" height="5" fill="#62bfb3"/><rect x="20" y="24" width="2" height="2" fill="#62bfb3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">pocket squid</title>
+  <path d="M24 16H18V20H14V26H10V34H18V32H22Z M40 16H46V20H50V26H54V34H46V32H42Z" fill="#233e47"/>
+  <path d="M22 20H18V26H14V32H18V30H22Z M42 20H46V26H50V32H46V30H42Z" fill="#69b6aa"/>
+  <path d="M18 36H24V48H20V54H14V50H18Z M26 36H32V50H28V58H22V54H26Z M34 36H40V52H44V58H38V54H34Z M42 36H48V48H52V52H46V50H42Z" fill="#233e47"/>
+  <path d="M20 38H22V46H20V52H16V50H20Z M28 38H30V50H28V56H24V54H28Z M36 38H38V52H42V56H40V54H36Z M44 38H46V48H50V50H46V48H44Z" fill="#69b6aa"/>
+  <path d="M28 6H36V10H40V14H44V22H46V38H42V42H22V40H18V24H20V16H24V10H28Z" fill="#233e47"/>
+  <path d="M28 10H36V14H40V22H42V38H38V40H24V38H22V24H24V16H28Z" fill="#69b6aa"/>
+  <path d="M34 10H36V14H40V22H42V38H38V40H28V38H34V34H36V22H34Z" fill="#3e8d85"/>
+  <path d="M28 12H32V16H30V20H26V26H24V20H26V16H28Z" fill="#c9e8db"/>
+  <rect x="24" y="28" width="5" height="7" fill="#233e47"/><rect x="25" y="28" width="2" height="2" fill="#fff6e4"/>
+  <rect x="36" y="28" width="5" height="7" fill="#233e47"/><rect x="37" y="28" width="2" height="2" fill="#fff6e4"/>
+  <rect x="22" y="35" width="6" height="2" fill="#dc918b"/><rect x="36" y="35" width="6" height="2" fill="#dc918b"/>
+  <path d="M30 35H34V37H30Z" fill="#233e47"/>
+  <path d="M28 20H36V22H38V28H34V30H30V28H28Z" fill="#233e47"/>
+  <path d="M30 22H36V26H34V28H32V26H30Z" fill="#e5bd69"/>
+  <rect x="31" y="22" width="3" height="2" fill="#fff6e4"/>
+  <path d="M20 44H22V46H20Z M28 48H30V50H28Z M36 48H38V50H36Z M44 44H46V46H44Z" fill="#fff6e4"/>
+</svg>

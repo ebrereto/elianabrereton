@@ -8,36 +8,49 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / '_source'
+# Set to True and rebuild to restore both blog pages and the navigation link.
+BLOG_ENABLED = False
 PAGES = {
     'fishing': ('Fishing | Eliana Brereton', 'A little place to fish. A cozy original fishing game.', '/fishing.html', 'play'),
     'index': ('Eliana Brereton - Portfolio', 'Recruiter at PostHog with a research background in AI ethics. Explore my work, research, and interests.', '/', ''),
     'work': ('Work | Eliana Brereton', 'Selected recruiting and accessibility work, followed by my professional history.', '/work.html', 'work'),
     'research': ('Research | Eliana Brereton', 'Research into AI ethics, algorithmic hiring, and AI-generated interview assessments. Papers, results, and figures.', '/research.html', 'research'),
-    'blog': ('Blog | Eliana Brereton', 'Notes on building, technology, research, and the occasional tiny fishing game.', '/blog.html', 'blog'),
-    'blog-fishing-game': ('I put a fishing game on my portfolio | Eliana Brereton', 'How a small browser game became an aquarium, an economy, and a tackle shop run by a grumpy sailor cat.', '/blog-fishing-game.html', 'blog'),
     'about': ('About | Eliana Brereton', 'My background in psychology and AI ethics, education, Ethics Bowl leadership, and interests outside work.', '/about.html', 'about'),
     'MRPfigures': ('Research Figures | Eliana Brereton', 'Figures and graphs from my MA research on AI-generated hiring assessments.', '/MRPfigures.html', 'research'),
 }
+BLOG_PAGES = {
+    'blog': ('Blog | Eliana Brereton', 'Notes on building, technology, research, and the occasional tiny fishing game.', '/blog.html', 'blog'),
+    'blog-fishing-game': ('I put a fishing game on my portfolio | Eliana Brereton', 'How a small browser game became an aquarium, an economy, and a tackle shop run by a grumpy sailor cat.', '/blog-fishing-game.html', 'blog'),
+}
 ALIASES = {'projects.html': '/research.html', 'work-experience.html': '/work.html', 'education.html': '/about.html#education', 'now.html': '/about.html#outside-work', 'contact.html': '/#contact'}
 
-def build():
+def build(publish_blog=BLOG_ENABLED):
     template = (SOURCE / 'template.html').read_text(encoding='utf-8')
     header = (SOURCE / 'includes/header.html').read_text(encoding='utf-8')
+    if publish_blog:
+        header = header.replace('{{blog_navigation}}', '<a href="./blog.html" {{blog_current}}>Blog</a>')
+    else:
+        header = re.sub(r'^\s*\{\{blog_navigation\}\}\s*\n', '', header, flags=re.MULTILINE)
     footer = (SOURCE / 'includes/footer.html').read_text(encoding='utf-8')
-    for slug, (title, description, canonical, active) in PAGES.items():
-        source = SOURCE / 'pages' / (slug + '.html')
+    pages = PAGES | (BLOG_PAGES if publish_blog else {})
+    for slug, (title, description, canonical, active) in pages.items():
+        source = SOURCE / 'drafts' / 'blog' / (slug + '.html.txt') if slug in BLOG_PAGES else SOURCE / 'pages' / (slug + '.html')
         if not source.exists():
             continue
         page = template
         # User preference applies to page metadata as well as visible prose.
         title = re.sub(r'(?<=\w)-(?=\w)', ' ', title).replace('—', '|').replace('–', '|')
         description = re.sub(r'(?<=\w)-(?=\w)', ' ', description).replace('—', ', ').replace('–', ', ')
-        values = {'title': escape(title), 'description': escape(description, quote=True), 'canonical': canonical, 'header': header, 'footer': footer, 'content': source.read_text(encoding='utf-8'), 'body_class': slug, 'page_assets': '<link rel="stylesheet" href="./css/fishing.css?v=20261027-billy-easter-egg"><script type="module" src="./js/fishing/main.js?v=20261027-billy-easter-egg"></script>' if slug == 'fishing' else ''}
+        values = {'title': escape(title), 'description': escape(description, quote=True), 'canonical': canonical, 'header': header, 'footer': footer, 'content': source.read_text(encoding='utf-8'), 'body_class': slug, 'page_assets': '<link rel="stylesheet" href="./css/fishing.css?v=20261219-fish-refresh"><script type="module" src="./js/fishing/main.js?v=20261219-fish-refresh"></script>' if slug == 'fishing' else ''}
         for key, value in values.items():
             page = page.replace('{{' + key + '}}', value)
         for name in ('work', 'research', 'blog', 'about', 'play'):
             page = page.replace('{{' + name + '_current}}', 'aria-current="page"' if active == name else '')
         (ROOT / (slug + '.html')).write_text(page, encoding='utf-8')
+    # Replace published content too, so an old generated page cannot remain live.
+    if not publish_blog:
+        for slug in BLOG_PAGES:
+            (ROOT / (slug + '.html')).write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0; url=./"><link rel="canonical" href="https://eliana.brereton.me/"><title>Eliana Brereton</title></head><body><main><h1>Eliana Brereton</h1><p><a href="./">Continue to the homepage</a></p></main></body></html>', encoding='utf-8')
     # Old incoming links remain valid. The fallback link also works without JS.
     for old, new in ALIASES.items():
         (ROOT / old).write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0; url=.{new}"><link rel="canonical" href="https://eliana.brereton.me{new.split("#")[0]}"><title>Page moved | Eliana Brereton</title></head><body><main><h1>This page has moved.</h1><p><a href=".{new}">Continue to the updated page</a></p></main></body></html>', encoding='utf-8')

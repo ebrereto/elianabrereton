@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges"><polygon points="5,14 2,10 2,22 6,19" fill="#304e60"/><polygon points="5,15 3,12 3,20 6,18" fill="#c4af7f"/><polygon points="5,15 10,10 20,9 26,13 27,18 22,22 11,22 6,19" fill="#304e60"/><polygon points="7,15 11,11 20,10 25,14 26,18 21,21 11,21 7,18" fill="#c4af7f"/><rect x="13" y="12" width="3" height="2" fill="#fff5dc"/><rect x="21" y="13" width="2" height="3" fill="#304e60"/><rect x="21" y="13" width="1" height="1" fill="#fff5dc"/><rect x="23" y="15" width="2" height="3" fill="#304e60"/><rect x="23" y="15" width="1" height="1" fill="#fff5dc"/><rect x="22" y="19" width="3" height="1" fill="#ee8d82"/><polygon points="13,17 17,17 14,20" fill="#304e60"/><rect x="14" y="17" width="2" height="2" fill="#fff5dc"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">flounder</title>
+  <path d="M16 28H12V24H6V22H4V42H6V44H12V40H16Z" fill="#233e47"/>
+  <path d="M6 26H10V28H14V38H10V40H6Z" fill="#c89a6b"/>
+  <path d="M6 30H10V32H14V34H10V36H6Z" fill="#e5bd69"/>
+  <path d="M14 26H18V22H24V18H34V16H44V18H50V20H54V24H58V28H60V38H58V42H54V46H48V48H38V50H26V48H20V44H16V40H14Z" fill="#233e47"/>
+  <path d="M16 28H20V24H26V20H34V18H44V20H50V24H54V28H58V38H56V42H52V44H46V46H38V48H28V46H22V42H18V38H16Z" fill="#b58c61"/>
+  <path d="M20 28H24V24H32V22H44V24H50V28H54V32H56V36H52V40H48V42H38V44H28V42H22V38H20Z" fill="#d8b484"/>
+  <path d="M24 28H30V26H38V24H42V26H34V28H28V30H24Z" fill="#fff6e4"/>
+  <path d="M22 34H30V32H38V34H44V36H50V38H44V36H38V34H32V36H22Z" fill="#9c795d"/>
+  <path d="M26 38H30V40H26ZM32 28H36V30H32ZM36 40H40V42H36ZM24 32H26V34H24ZM32 36H34V38H32ZM48 40H50V42H48Z" fill="#9c795d"/>
+  <path d="M28 30H30V32H28ZM38 36H40V38H38ZM30 40H32V42H30ZM40 26H42V28H40Z" fill="#fff6e4"/>
+  <path d="M24 22V24H22V26H20V28H18V30H16M28 20V22H26V24H24M36 18V22H34M44 20V24H46M22 42H26V46M32 44V48M42 44V46M50 40H54" fill="none" stroke="#e5bd69" stroke-width="2"/>
+  <rect x="44" y="24" width="6" height="8" fill="#fff6e4"/>
+  <rect x="46" y="24" width="4" height="6" fill="#233e47"/>
+  <rect x="46" y="24" width="2" height="2" fill="#fff6e4"/>
+  <rect x="50" y="30" width="6" height="8" fill="#fff6e4"/>
+  <rect x="52" y="30" width="4" height="6" fill="#233e47"/>
+  <rect x="52" y="30" width="2" height="2" fill="#fff6e4"/>
+  <path d="M54 38H58V40H54V42H50V40H54Z" fill="#233e47"/>
+  <rect x="48" y="36" width="2" height="2" fill="#e99083"/>
+</svg>

@@ -1,5 +1,5 @@
 // Keep a useful message visible even if an asset or module cannot load.
-import('./app.js?v=20261027-billy-easter-egg').then(({ start }) => start()).catch(error => {
+import('./app.js?v=20261219-fish-refresh').then(({ start }) => start()).catch(error => {
   document.querySelector('#game-status').textContent = 'the dock could not load. please refresh to try again.';
   const notice = document.querySelector('#save-warning');
   notice.textContent = error.message; notice.hidden = false;

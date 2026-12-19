@@ -4,42 +4,47 @@ export const catches = await fetch(url).then(response => {
   return response.json();
 });
 export const byId = Object.fromEntries(catches.map(item => [item.id, item]));
-export const spriteURL = id => new URL(`../../assets/fishing/${id}.svg`, import.meta.url).href;
+export const spriteURL = id => new URL(`../../assets/fishing/${id}.svg?v=20261219-fish-refresh`, import.meta.url).href;
 export const living = item => item.category === 'fish' || item.category === 'creature';
 
 export const rods = [
-  { id: 'driftwood', name: 'driftwood rod', description: 'a trusty little stick. yours from the start.', price: 0, width: 0, speed: 1, icon: '🪄' },
-  { id: 'sea-glass', name: 'sea glass rod', description: 'a wider target. a little room to breathe.', price: 38, width: .07, speed: 1, icon: '🫧' },
-  { id: 'ribbon', name: 'ribbon rod', description: 'a slower marker, tied with a faded pink bow.', price: 72, width: 0, speed: .78, icon: '🎀' },
-  { id: 'sunset', name: 'sunset rod', description: 'warm as the last light. slightly wider and calmer.', price: 110, width: .045, speed: .86, icon: '🌅' },
-  { id: 'moon-thread', name: 'moon-thread rod', description: 'silver line for patient night fishing.', price: 165, width: .03, speed: .7, icon: '🌙' }
+  { id: 'driftwood', name: 'driftwood rod', description: 'salt-worn wood, a cork grip, and a little brass reel. still plenty of good casts in it.', effectLabel: 'your trusty starter rod', price: 0, width: 0, speed: 1 },
+  { id: 'sea-glass', name: 'sea glass rod', description: 'seafoam enamel and a tumbled glass charm, finished with warm brass fittings.', effectLabel: 'wider target', price: 38, width: .07, speed: 1 },
+  { id: 'ribbon', name: 'ribbon rod', description: 'rose enamel, a cream-wrapped grip, and a pink bow that has seen a few sea breezes.', effectLabel: 'slower marker', price: 72, width: 0, speed: .78 },
+  { id: 'sunset', name: 'sunset rod', description: 'copper, coral, and little bands of gold. the last light of the day, bottled in a rod.', effectLabel: 'wider target · slower marker', price: 110, width: .045, speed: .86 },
+  { id: 'moon-thread', name: 'moon-thread rod', description: 'a lavender shaft, silver line, and a tiny brass moon. made for unhurried evenings.', effectLabel: 'wider target · slowest marker', price: 165, width: .03, speed: .7 }
 ];
 export const baits = [
-  { id: 'crumbs', name: 'plain crumbs', description: 'a little of everything.', price: 0, icon: '🍞' },
-  { id: 'seaweed', name: 'seaweed bites', description: 'more swimming friends, less junk.', price: 20, icon: '🌿' },
-  { id: 'sparkle', name: 'sparkle crumbs', description: 'more magical creatures and treasure.', price: 45, icon: '✨' },
-  { id: 'lucky-biscuit', name: 'lucky biscuit', description: 'billy swears the rare ones can smell it.', price: 70, icon: '🍪' }
+  { id: 'crumbs', name: 'plain crumbs', description: 'a folded paper bag of toasted crumbs. billy calls it the house blend.', effectLabel: 'a little of everything', price: 0 },
+  { id: 'seaweed', name: 'seaweed bites', description: 'a sea-green pouch of neatly snipped kelp. smells like low tide, in a good way.', effectLabel: 'more fish & creatures · less junk', price: 20 },
+  { id: 'sparkle', name: 'sparkle crumbs', description: 'violet crumbs in a corked glass jar, with a few suspiciously bright flecks.', effectLabel: 'more creatures & treasure', price: 45 },
+  { id: 'lucky-biscuit', name: 'lucky biscuit', description: 'paw-stamped golden biscuits in a little blue tin. billy has already taken his share.', effectLabel: 'better rare & secret odds', price: 70 }
 ];
 export const bobbers = [
-  { id:'classic', name:'classic bobber', description:'red, cream, reliable.', price:0, icon:'◉' },
-  { id:'cherry', name:'cherry bobber', description:'two tiny cherries bobbing together.', price:18, icon:'🍒' },
-  { id:'mushroom', name:'mushroom bobber', description:'a very small toadstool with a job.', price:24, icon:'🍄' },
-  { id:'moon', name:'moon bobber', description:'a pale crescent that glows at dusk.', price:36, icon:'🌙' }
+  { id:'classic', name:'classic bobber', description:'a rosy red float with a cream belly and a brass tip. a proper little classic.', effectLabel:'cosmetic', price:0 },
+  { id:'cherry', name:'cherry bobber', description:'a glossy cherry pair with a tiny green leaf. the sweetest thing on your line.', effectLabel:'cosmetic', price:18 },
+  { id:'mushroom', name:'mushroom bobber', description:'a coral cap dotted with cream, perched on a tiny golden stem. strictly for floating.', effectLabel:'cosmetic', price:24 },
+  { id:'moon', name:'moon bobber', description:'a honey-gold crescent with a pearly edge. a pocket-sized moon for the water.', effectLabel:'cosmetic', price:36 }
 ];
 export const decorations = [
-  { id:'pink-tackle-box', name:'pink tackle box', description:'a rosy little box for the dock.', price:32, place:'dock', icon:'🧰' },
-  { id:'dock-lantern', name:'dock lantern', description:'a warm glow beside the water.', price:48, place:'dock', icon:'🏮' },
-  { id:'pennants', name:'weathered pennants', description:'tiny flags that dance in the salt air.', price:42, place:'dock', icon:'🎏' },
-  { id:'potted-plant', name:'dockside fern', description:'billy says it enjoys sea spray.', price:28, place:'dock', icon:'🪴' },
-  { id:'bubble-lamp', name:'bubble lamp', description:'soft light and an endless trail of bubbles.', price:54, place:'aquarium', icon:'🫧' },
-  { id:'shell-arch', name:'shell arch', description:'a dreamy doorway for tiny swimmers.', price:46, place:'aquarium', icon:'🐚' },
-  { id:'tiny-castle', name:'tiny castle', description:'a grand home for a very small monarch.', price:60, place:'aquarium', icon:'🏰' },
-  { id:'pink-coral', name:'pink coral garden', description:'a gentle jewel-toned reef.', price:38, place:'aquarium', icon:'🪸' }
+  { id:'pink-tackle-box', name:'pink tackle box', description:'rose-painted metal, brass clasps, and a little fish sticker. wonderfully well travelled.', effectLabel:'for your dock', price:32, place:'dock' },
+  { id:'dock-lantern', name:'dock lantern', description:'a sea-green frame around honey-coloured glass. a little harbour light of your own.', effectLabel:'for your dock', price:48, place:'dock' },
+  { id:'pennants', name:'weathered pennants', description:'coral, seafoam, and golden flags on a salt-worn line. a tiny dockside celebration.', effectLabel:'for your dock', price:42, place:'dock' },
+  { id:'potted-plant', name:'dockside fern', description:'a spray of blue-green fronds in a chipped terracotta pot. billy says it likes the view.', effectLabel:'for your dock', price:28, place:'dock' },
+  { id:'bubble-lamp', name:'bubble lamp', description:'a glass column in a sea-green base, filled with pearly bubbles and soft violet light.', effectLabel:'for your aquarium', price:54, place:'aquarium' },
+  { id:'shell-arch', name:'shell arch', description:'a scalloped arch of blush and porcelain shells. a rather grand entrance for a small fish.', effectLabel:'for your aquarium', price:46, place:'aquarium' },
+  { id:'tiny-castle', name:'tiny castle', description:'lilac stone, cream towers, and one teal flag. the smallest kingdom under the sea.', effectLabel:'for your aquarium', price:60, place:'aquarium' },
+  { id:'pink-coral', name:'pink coral garden', description:'rose and lavender branches on a sandy little reef, with a few golden pebbles tucked below.', effectLabel:'for your aquarium', price:38, place:'aquarium' }
 ];
+const itemTypes = { rod: 'fishing rod', bait: 'bait', bobber: 'bobber', decor: 'decoration' };
 export const shopItems = [
   ...rods.map(item=>({...item,type:'rod'})), ...baits.map(item=>({...item,type:'bait'})),
   ...bobbers.map(item=>({...item,type:'bobber'})), ...decorations.map(item=>({...item,type:'decor'}))
-];
+].map(item => ({
+  ...item,
+  typeLabel: itemTypes[item.type],
+  sprite: new URL(`../../assets/fishing/items/${item.id}.svg`, import.meta.url).href
+}));
 export const totalCaught = save => Object.values(save.collection).reduce((sum, entry) => sum + entry.count, 0);
 export const discoveries = save => Object.keys(save.collection).length;
 export const rodUnlocked = (rod, save) => save.owned?.includes(rod.id) || rod.price === 0;

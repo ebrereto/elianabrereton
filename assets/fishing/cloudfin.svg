@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges"><polygon points="5,14 2,10 2,22 6,19" fill="#304e60"/><polygon points="5,15 3,12 3,20 6,18" fill="#d8cee9"/><polygon points="7,12 11,8 20,8 25,12 27,17 24,23 11,24 7,20" fill="#304e60"/><polygon points="8,13 12,9 20,9 24,13 26,17 23,22 12,23 8,20" fill="#d8cee9"/><rect x="11" y="11" width="7" height="2" fill="#fff5dc"/><rect x="23" y="15" width="2" height="3" fill="#304e60"/><rect x="23" y="15" width="1" height="1" fill="#fff5dc"/><rect x="22" y="19" width="3" height="1" fill="#ee8d82"/><polygon points="13,17 17,17 14,20" fill="#304e60"/><rect x="9" y="9" width="4" height="4" fill="#fff5dc"/><rect x="14" y="7" width="5" height="5" fill="#fff5dc"/><rect x="19" y="10" width="5" height="3" fill="#fff5dc"/><polygon points="12,23 10,28 15,26" fill="#b4a5da"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">cloudfin</title>
+  <path d="M18 32H14V24H10V20H6V24H4V30H6V34H4V40H6V46H10V48H14V44H16V38H20Z" fill="#233e47"/>
+  <path d="M16 32H12V26H10V24H8V26H6V30H8V34H6V40H8V44H10V46H12V42H14V38H18Z" fill="#d6cce5"/>
+  <path d="M10 26H12V32H16V34H10V38H8V42H6V40H8V34H6V30H8V28H10Z" fill="#fff6e4"/>
+  <path d="M22 24V18H26V12H32V8H38V12H42V18H48V24Z" fill="#233e47"/>
+  <path d="M24 24V20H28V14H32V10H36V14H40V20H46V24Z" fill="#fff6e4"/>
+  <path d="M34 16H38V20H42V24H28V22H34Z" fill="#d6cce5"/>
+  <path d="M24 42H32V48H30V52H26V56H20V52H22V48H24Z M38 42H44V48H48V52H44V54H40V50H38Z" fill="#233e47"/>
+  <path d="M26 44H30V48H28V52H24V54H22V52H24V48H26Z M40 44H42V48H46V50H44V52H42V48H40Z" fill="#d6cce5"/>
+  <path d="M24 20H42V22H48V26H52V30H56V34H58V40H54V44H50V48H42V50H26V48H20V44H16V38H14V30H18V26H20V22H24Z" fill="#233e47"/>
+  <path d="M24 24H42V26H48V30H52V34H54V38H56V40H52V44H48V46H40V48H28V46H22V42H20V38H18V30H22V28H24Z" fill="#b4a3cf"/>
+  <path d="M22 26H28V22H36V24H42V28H48V32H52V34H42V32H36V34H28V32H22V34H18V30H22Z" fill="#fff6e4"/>
+  <path d="M20 36H26V38H32V40H40V38H46V40H52V42H48V46H40V48H28V46H22V42H20Z" fill="#d6cce5"/>
+  <path d="M22 32H26V34H32V32H36V34H42V32H46V34H50V36H44V34H38V36H30V34H24V36H22Z" fill="#e5bd69"/>
+  <rect x="46" y="32" width="6" height="7" fill="#233e47"/><rect x="47" y="32" width="2" height="2" fill="#fff6e4"/>
+  <rect x="46" y="40" width="6" height="2" fill="#dc918b"/>
+  <path d="M30 36H38V38H40V42H36V44H30V42H28V38H30Z" fill="#233e47"/>
+  <path d="M30 38H36V40H38V42H32V40H30Z" fill="#fff6e4"/>
+  <path d="M24 28H28V30H24Z M32 24H36V26H32Z M26 42H28V44H26Z M40 44H42V46H40Z" fill="#fff6e4"/>
+</svg>

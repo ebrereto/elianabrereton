@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges"><polygon points="5,14 2,10 2,22 6,19" fill="#304e60"/><polygon points="5,15 3,12 3,20 6,18" fill="#efc46f"/><polygon points="7,12 11,8 20,8 25,12 27,17 24,23 11,24 7,20" fill="#304e60"/><polygon points="8,13 12,9 20,9 24,13 26,17 23,22 12,23 8,20" fill="#efc46f"/><rect x="11" y="11" width="7" height="2" fill="#fff5dc"/><rect x="23" y="15" width="2" height="3" fill="#304e60"/><rect x="23" y="15" width="1" height="1" fill="#fff5dc"/><rect x="22" y="19" width="3" height="1" fill="#ee8d82"/><polygon points="13,17 17,17 14,20" fill="#304e60"/><rect x="10" y="6" width="2" height="2" fill="#304e60"/><rect x="18" y="5" width="2" height="2" fill="#304e60"/><rect x="25" y="9" width="2" height="2" fill="#304e60"/><rect x="28" y="16" width="2" height="2" fill="#304e60"/><rect x="23" y="25" width="2" height="2" fill="#304e60"/><rect x="13" y="26" width="2" height="2" fill="#304e60"/><rect x="5" y="12" width="2" height="2" fill="#304e60"/><rect x="13" y="15" width="2" height="2" fill="#c4914f"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">pufferfish</title>
+  <path d="M18 28H12V24H6V28H8V32H10V36H8V40H6V44H12V40H18Z" fill="#233e47"/>
+  <path d="M10 28H12V30H16V38H12V40H10V36H12V32H10Z" fill="#e99083"/>
+  <path d="M24 18V12H28V16H32V8H36V14H40V16H44V12H48V20H52V24H58V28H54V34H60V38H56V42H58V46H52V48H48V54H44V50H38V58H34V52H28V56H24V50H20V52H16V46H12V40H14V34H10V30H14V24H18V18Z" fill="#233e47"/>
+  <path d="M24 20V16H26V20H32V14H34V18H40V20H46V18H48V24H52V28H54V30H52V36H56V38H54V42H52V46H46V50H40V48H36V54H34V50H28V52H26V48H20V46H18V42H16V36H14V32H18V26H20V22H24Z" fill="#e5bd69"/>
+  <path d="M20 24H24V22H30V20H38V22H42V24H26V26H22V30H20Z" fill="#fff6e4"/>
+  <path d="M20 36H28V38H38V36H44V38H50V40H52V42H48V46H42V48H32V48H26V46H22V42H20Z" fill="#fff6e4"/>
+  <path d="M22 28H26V32H22ZM30 24H34V28H30ZM36 30H40V34H36ZM26 34H30V38H26ZM42 24H44V28H42ZM24 42H26V44H24ZM34 42H36V44H34Z" fill="#b68b4f"/>
+  <path d="M28 32H34V34H36V38H34V40H28V38H26V34H28Z" fill="#233e47"/>
+  <path d="M28 34H32V36H34V38H30V36H28Z" fill="#e99083"/>
+  <rect x="42" y="28" width="8" height="8" fill="#fff6e4"/>
+  <rect x="44" y="28" width="6" height="6" fill="#233e47"/>
+  <rect x="44" y="28" width="2" height="2" fill="#fff6e4"/>
+  <path d="M50 36H56V42H50V40H48V38H50Z" fill="#233e47"/>
+  <rect x="52" y="38" width="2" height="2" fill="#e99083"/>
+  <rect x="44" y="38" width="4" height="2" fill="#e99083"/>
+  <path d="M18 26H20V30H18ZM26 18H28V20H26ZM46 20H48V24H46ZM24 46H26V48H24ZM44 46H46V48H44Z" fill="#f3d88e"/>
+</svg>

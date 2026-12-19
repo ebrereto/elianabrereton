@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 
 // Load the static catalogue in Node without a network or browser dependency.
 globalThis.fetch = async url => ({ ok: true, json: async () => JSON.parse(await readFile(url,'utf8')) });
-const { catches, distribution, chooseCatch, totalCaught, discoveries, rods, baits } = await import('../js/fishing/catches.js');
+const { catches, shopItems, distribution, chooseCatch, totalCaught, discoveries, rods, baits } = await import('../js/fishing/catches.js');
 const { dailyStock, coinReward, buy, toggleDecor } = await import('../js/fishing/shop.js');
 const { FishingGame } = await import('../js/fishing/game.js');
 const { freshSave, normalizeSave, createStore, SAVE_KEY } = await import('../js/fishing/save.js');
@@ -13,6 +13,12 @@ const save=freshSave();
 assert.equal(catches.length,24);
 assert.equal(new Set(catches.map(item=>item.id)).size,24);
 for(const item of catches) for(const key of ['name','description','category','rarity','hint']) assert.equal(item[key],item[key].toLowerCase());
+// Shop art is loaded dynamically, so the HTML link checker cannot cover it.
+for (const item of shopItems) {
+  const art = await readFile(new URL(item.sprite), 'utf8');
+  assert.match(art, /<svg\b/, `missing SVG artwork for ${item.id}`);
+  assert.ok(item.typeLabel && item.effectLabel, `missing item details for ${item.id}`);
+}
 for(const bait of baits) {
   const rows=distribution({...save,bait:bait.id});
   assert.ok(Math.abs(rows.reduce((sum,row)=>sum+row.probability,0)-1)<1e-12);
@@ -77,7 +83,7 @@ const context={
   save(){},restore(){},translate(...args){args.forEach(v=>assert.ok(Number.isFinite(v)));},scale(){},rotate(...args){args.forEach(v=>assert.ok(Number.isFinite(v)));}
 };
 const canvas={getContext:()=>context};
-const renderer=new Renderer(canvas,canvas,{base:{},sprites:Object.fromEntries(catches.map(item=>[item.id,{}]))});
+const renderer=new Renderer(canvas,canvas,{base:{},sprites:Object.fromEntries(catches.map(item=>[item.id,{}])),items:Object.fromEntries(shopItems.filter(item=>item.type==='decor').map(item=>[item.id,{}]))});
 for(const state of ['idle','casting','waiting','bite','timing','reeling','caught','escaped']) for(const reduced of [false,true]) {
   renderer.dock({state,elapsed:.25},clean,3,reduced);
 }

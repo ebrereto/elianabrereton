@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">sparkle crumbs</title>
+  <rect x="12" y="57" width="40" height="3" fill="#2d4850" opacity=".14" />
+  <rect x="25" y="7" width="14" height="8" fill="#2d4850" />
+  <rect x="23" y="9" width="18" height="4" fill="#2d4850" />
+  <rect x="25" y="9" width="14" height="4" fill="#b78e67" />
+  <rect x="25" y="8" width="14" height="2" fill="#e5bd69" />
+  <rect x="27" y="12" width="10" height="2" fill="#a27846" />
+  <path d="M22 15H42V22H47V26H50V51H47V56H17V52H14V26H17V22H22Z" fill="#2d4850" />
+  <path d="M24 17H40V24H45V28H48V50H45V54H19V50H16V28H19V24H24Z" fill="#a9a4cd" />
+  <path d="M19 37H23V34H29V38H37V33H43V36H46V50H43V52H21V50H19Z" fill="#75658e" />
+  <rect x="19" y="28" width="3" height="15" fill="#fff2cf" />
+  <rect x="22" y="25" width="4" height="2" fill="#fff2cf" />
+  <rect x="44" y="29" width="2" height="18" fill="#c9e8db" />
+  <rect x="28" y="37" width="2" height="6" fill="#e5bd69" />
+  <rect x="26" y="39" width="6" height="2" fill="#e5bd69" />
+  <rect x="38" y="43" width="2" height="6" fill="#fff2cf" />
+  <rect x="36" y="45" width="6" height="2" fill="#fff2cf" />
+  <rect x="25" y="48" width="2" height="2" fill="#df8f97" />
+  <rect x="40" y="36" width="2" height="2" fill="#c9e8db" />
+  <rect x="33" y="30" width="2" height="2" fill="#fff2cf" />
+  <rect x="21" y="20" width="22" height="3" fill="#e5bd69" />
+  <rect x="26" y="21" width="5" height="2" fill="#fff2cf" />
+  <rect x="50" y="16" width="2" height="6" fill="#e5bd69" />
+  <rect x="48" y="18" width="6" height="2" fill="#e5bd69" />
+  <rect x="11" y="32" width="2" height="2" fill="#a9a4cd" />
+</svg>

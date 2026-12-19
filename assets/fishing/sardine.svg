@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges"><polygon points="5,14 2,10 2,22 6,19" fill="#304e60"/><polygon points="5,15 3,12 3,20 6,18" fill="#78aeca"/><polygon points="6,14 10,12 24,12 28,15 27,19 10,20 6,18" fill="#304e60"/><rect x="9" y="14" width="17" height="4" fill="#78aeca"/><rect x="11" y="13" width="12" height="1" fill="#fff5dc"/><rect x="23" y="15" width="2" height="3" fill="#304e60"/><rect x="23" y="15" width="1" height="1" fill="#fff5dc"/><rect x="22" y="19" width="3" height="1" fill="#ee8d82"/><polygon points="13,17 17,17 14,20" fill="#304e60"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">sardine</title>
+  <path d="M18 28H14V24H10V20H4V28H6V32H8V34H6V38H4V46H10V42H14V38H18Z" fill="#233e47"/>
+  <path d="M6 24H8V28H12V30H16V36H12V38H8V42H6V38H8V34H10V32H8V28H6Z" fill="#69b6aa"/>
+  <path d="M24 24V20H28V16H34V20H38V24ZM28 40V46H34V44H38V40Z" fill="#233e47"/>
+  <path d="M28 22V20H32V22H36V24H28ZM30 42H34V44H30Z" fill="#6da4b9"/>
+  <path d="M16 28H22V24H32V22H44V24H50V28H54V30H58V36H54V40H48V42H28V40H20V38H16Z" fill="#233e47"/>
+  <path d="M18 30H24V26H34V24H44V26H50V30H54V32H56V34H52V38H46V40H28V38H22V36H18Z" fill="#6da4b9"/>
+  <path d="M20 32H30V30H42V28H48V30H52V34H48V38H28V36H20Z" fill="#c9e8db"/>
+  <path d="M24 36H44V34H52V36H48V38H28V38H24Z" fill="#fff6e4"/>
+  <path d="M24 28H32V26H42V28H34V30H24Z" fill="#fff6e4"/>
+  <path d="M38 28H40V32H42V36H40V38H38V34H36V32H38Z" fill="#3e7f83"/>
+  <path d="M30 34H36V36H34V40H30V38H28V36H30Z" fill="#233e47"/>
+  <rect x="30" y="36" width="4" height="2" fill="#69b6aa"/>
+  <rect x="46" y="28" width="6" height="6" fill="#233e47"/>
+  <rect x="46" y="28" width="2" height="2" fill="#fff6e4"/>
+  <rect x="52" y="36" width="4" height="2" fill="#233e47"/>
+  <rect x="46" y="36" width="2" height="2" fill="#e99083"/>
+  <path d="M22 32H24V34H22ZM28 30H30V32H28ZM34 28H36V30H34Z" fill="#3e7f83"/>
+</svg>

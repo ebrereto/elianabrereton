@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">moon bobber</title>
+  <rect x="10" y="57" width="43" height="3" fill="#2d4850" opacity=".14" />
+  <rect x="29" y="5" width="4" height="8" fill="#2d4850" />
+  <rect x="27" y="7" width="8" height="4" fill="#2d4850" />
+  <rect x="29" y="7" width="4" height="4" fill="#a9a4cd" />
+  <rect x="29" y="7" width="4" height="4" fill="#2d4850" />
+  <path d="M29 13H42V17H34V21H29V27H27V38H30V44H36V47H45V43H49V48H45V53H38V57H25V54H18V49H13V42H10V30H13V22H18V17H23V15H29Z" fill="#2d4850" />
+  <path d="M28 16H36V18H30V22H26V28H24V39H28V46H35V50H43V48H46V49H42V52H36V55H26V52H19V47H15V41H13V31H16V23H20V20H25V18H28Z" fill="#e5bd69" />
+  <path d="M25 20H29V22H24V28H22V38H24V44H21V41H19V32H21V25H25Z" fill="#fff2cf" />
+  <rect x="30" y="51" width="7" height="2" fill="#a27846" />
+  <rect x="43" y="24" width="2" height="6" fill="#a9a4cd" />
+  <rect x="41" y="26" width="6" height="2" fill="#a9a4cd" />
+  <rect x="51" y="36" width="2" height="2" fill="#c9e8db" />
+</svg>

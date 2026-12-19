@@ -1,157 +1,549 @@
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.fishing-shell #dock{touch-action:none}
-.fishing-shell{max-width:960px;margin:36px auto 0;padding:0 24px;color:#304e60;--f-ink:#304e60;--f-cream:#fff5dc;--f-blue:#345f79}
-.fishing-shell button{color:var(--f-ink);background:transparent;border:1px solid #8fa6ac;border-radius:4px;padding:9px 14px;font-size:13px;line-height:1.5;cursor:pointer;min-height:44px;touch-action:manipulation}
-.fishing-shell button:hover{background:#e5eff0}.fishing-shell button:disabled{cursor:default;opacity:.65}.fishing-shell button:focus-visible,.fishing-shell input:focus-visible,.fishing-shell canvas:focus-visible,.fishing-shell summary:focus-visible{outline:3px solid #345f79;outline-offset:4px}
-.fishing-shell h2{font-size:24px;letter-spacing:-.04em}.fishing-shell h3{font-size:17px;letter-spacing:-.025em}.fishing-shell p{font-size:14px}.fishing-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}.view-switch,.utility-controls{display:flex;gap:6px}.view-switch button{border-color:transparent}.view-switch button[aria-pressed=true]{border-color:#304e60;background:#304e60;color:#fff5dc}.view-switch button span{font-size:11px;margin-left:4px}.utility-controls button{font-size:12px;border-color:#c7d3d7}.game-frame{position:relative;border:4px solid #304e60;border-bottom:0;background:#bce2e4;isolation:isolate}.game-frame canvas,.tank-frame canvas{width:100%;height:auto;display:block;image-rendering:pixelated}.game-frame canvas{touch-action:manipulation;cursor:pointer}.scene-label{position:absolute;top:14px;left:16px;font-size:11px;letter-spacing:.02em;color:#304e60;pointer-events:none}.sun-icon{color:#785321;margin-right:6px}.fishing-console{background:#fff5dc;border:4px solid #304e60;padding:18px 24px 12px;box-shadow:0 5px 0 #304e601a}.status-row{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:27px}.status-row p{color:#304e60;font-size:15px;font-weight:500}.catch-value{font-size:13px;font-weight:600}.action-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px}.session-stats{display:flex;gap:28px;font-size:12px}.session-stats span{display:flex;flex-direction:column}.session-stats strong{font-size:24px;line-height:1.3;font-weight:550;font-variant-numeric:tabular-nums}.fishing-shell .cast-button{background:#345f79;border:2px solid #243943;box-shadow:0 3px 0 #243943;color:#fff5dc;font-size:16px;min-width:184px;padding:12px 20px}.fishing-shell .cast-button:hover{background:#294e66}.fishing-shell .cast-button:active{transform:translateY(2px);box-shadow:0 1px 0 #243943}.fishing-shell .cast-button:disabled{background:#516e78;transform:none}.console-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:11px;color:#52646d}.console-bottom button,.fishing-end button,.fishing-options button{border:0;text-decoration:underline;text-underline-offset:4px;font-size:11px;padding:6px 0}.timing{margin:16px 0 0}.timing-label{display:flex;justify-content:space-between;gap:12px;font-size:11px;margin-bottom:6px}.meter{height:28px;position:relative;border:2px solid #304e60;background:#ecdfbe;overflow:visible}.target-zone{position:absolute;top:0;height:100%;background:repeating-linear-gradient(135deg,#53988b 0,#53988b 4px,#86bc9e 4px,#86bc9e 8px);border-inline:2px solid #304e60;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:bold;text-shadow:0 1px #304e60}.marker{position:absolute;top:-5px;height:34px;width:5px;background:#304e60;border:1px solid #fff5dc;transform:translateX(-50%);z-index:1}.marker:before{content:'';position:absolute;top:-5px;left:-3px;border-inline:4px solid transparent;border-top:5px solid #304e60}.tutorial{display:flex;align-items:center;gap:20px;border:1px solid #c7d3d7;background:#e5eff5;padding:16px 20px;margin-top:20px}.tutorial p{font-size:12px}.tutorial strong{display:block;color:#304e60;margin-bottom:4px}.tutorial button{flex-shrink:0}.fishing-options{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px}.fishing-options label{font-size:12px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}.fishing-options label span{color:#52646d;font-size:11px}.fishing-options input{accent-color:#345f79;width:17px;height:17px}.pause-overlay{position:absolute;inset:0;z-index:4;background:#e5eff0ed;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px}.pause-overlay p{font-size:24px;color:#304e60}.pause-overlay button{background:#fff5dc}.catch-reveal{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(310px,80%);background:#fff5dcf5;border:2px solid #304e60;box-shadow:4px 4px 0 #304e6033;padding:14px 20px;text-align:center;pointer-events:none}.catch-reveal img{image-rendering:pixelated;margin:0 auto;width:96px;height:96px}.catch-reveal h2{font-size:22px;margin:0 0 8px}.catch-reveal p{font-size:12px;color:#304e60;line-height:1.5}.catch-reveal #reveal-stats{font-size:11px;display:block;margin-top:10px}.reveal-tag{display:block;font-size:11px;color:#5a4930}.catch-reveal.rare{border-color:#826027;box-shadow:4px 4px 0 #b6904560}.section-top{padding:16px 0 24px}.section-top p{margin-top:10px}.tank-frame{position:relative;border:4px solid #304e60;background:#78bfbe}.tank-frame #empty-tank{position:absolute;top:43%;width:100%;text-align:center;color:#304e60;font-size:14px}.collection-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:28px 0 18px}.collection-top h3 span{font-size:12px;font-weight:400;margin-left:8px}.collection-filters{display:flex;gap:6px}.collection-filters button{font-size:12px;padding:7px 12px}.collection-filters button[aria-pressed=true]{background:#345f79;color:#fff5dc}.collection-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.collection-grid .collection-card{padding:9px 5px 10px;background:#e5eff0;border:1px solid #b7cdcd;display:flex;align-items:center;flex-direction:column;position:relative;min-height:130px}.collection-card img{width:64px;height:64px;image-rendering:pixelated}.collection-card .catch-name{font-size:11px;line-height:1.35;min-height:30px;display:flex;align-items:center}.collection-card .quantity{position:absolute;top:4px;right:6px;font-size:10px}.collection-card .rarity{font-size:9px;color:#52646d}.collection-card.shelf-item{background:#f2e7d3;border-color:#d0bea4}.collection-card.undiscovered img{filter:brightness(0) opacity(.22)}.collection-card.undiscovered .catch-name{color:#52646d}.collection-note{font-size:11px!important;margin-top:14px}.tackle-label{margin:16px 0}.tackle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tackle-card{background:#fff5dc;border:1px solid #d5c6a6;padding:20px;display:flex;flex-direction:column;align-items:flex-start}.tackle-card img{width:80px;height:80px;image-rendering:pixelated;margin:0 auto 10px}.tackle-card p{font-size:12px;margin:10px 0 16px;flex:1}.tackle-card button{width:100%;font-size:12px}.tackle-card button[aria-pressed=true]{background:#345f79;color:white}.tackle-card small{font-size:11px;margin-bottom:12px;color:#52646d}.bait-icon{width:72px;height:72px;margin:4px auto 14px;display:block;image-rendering:pixelated}.odds{margin-top:25px;border-top:1px solid #c7d3d7;padding-top:16px;font-size:13px}.odds summary{cursor:pointer;min-height:44px}.odds p{font-size:12px;margin:12px 0}.odds table{border-collapse:collapse;width:100%;font-size:12px}.odds td,.odds th{padding:5px 8px;text-align:left;border-bottom:1px solid #d6e0e0}.unlock-message,.notice{padding:14px 18px;background:#e5eff5;border:1px solid #b7cdcd;margin:14px 0;font-size:12px!important}.fishing-end{border-top:1px solid #c7d3d7;margin-top:34px;padding:24px 0 4px;text-align:center}.fishing-footnote{font-size:12px!important;line-height:1.8;max-width:680px;margin:auto}.fishing-end button{margin:8px auto 0;color:#52646d}.fishing-shell dialog{max-width:min(420px,calc(100vw - 32px));width:420px;border:2px solid #304e60;background:#fff5dc;color:#304e60;padding:28px;border-radius:4px;box-shadow:5px 5px 0 #304e6033}.fishing-shell dialog::backdrop{background:#24394380}.fishing-shell dialog h2{font-size:24px;margin:10px 0}.fishing-shell dialog p{font-size:14px}.fishing-shell dialog img{width:128px;height:128px;image-rendering:pixelated;margin:auto}.fishing-shell dialog .dialog-close{position:absolute;right:8px;top:8px;border:0;font-size:24px}.fishing-shell dialog dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;margin-top:22px}.fishing-shell dialog dd{margin:0;text-align:right}.dialog-actions{display:flex;gap:10px;margin-top:24px;justify-content:flex-end}.fishing-shell .danger-button{background:#304e60;color:#fff5dc}.detail-rarity{font-size:12px;color:#52646d}.first-badge{display:block;font-size:12px;color:#7c5422;margin-top:16px}.fishing-shell [hidden]{display:none!important}
-@media(min-width:1000px){.fishing-shell{margin-top:30px}.game-frame{max-height:500px}}
-@media(max-width:720px){.fishing-shell{padding:0 14px;margin-top:22px}.fishing-toolbar{gap:8px}.view-switch{gap:2px}.view-switch button{font-size:12px;padding:8px 10px}.utility-controls{margin-left:auto}.utility-controls button{padding:6px 9px;font-size:11px}.scene-label{top:8px;left:9px;font-size:9px}.fishing-console{padding:14px 16px 8px}.catch-reveal{padding:10px 14px;width:260px}.catch-reveal img{width:64px;height:64px}.catch-reveal h2{font-size:19px;margin-bottom:4px}.catch-reveal p{font-size:11px}.catch-reveal #reveal-stats{margin-top:5px;font-size:10px}.reveal-tag{font-size:10px}.collection-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tackle-grid{gap:10px}.tackle-card{padding:14px}.tackle-card h3{font-size:15px}.session-stats{gap:20px}.fishing-shell .cast-button{min-width:160px}.fishing-options label span{display:none}.tutorial{padding:14px;gap:12px}}
-@media(max-width:440px){.game-frame{border-width:3px}.fishing-console{border-width:3px}.scene-label{display:none}.catch-reveal{width:240px;padding:7px 12px}.catch-reveal img{width:48px;height:48px}.catch-reveal h2{font-size:17px}.catch-reveal p{font-size:10px}.catch-reveal #reveal-stats{font-size:9px}.reveal-tag{font-size:9px}.status-row p{font-size:13px}.session-stats strong{font-size:21px}.session-stats{gap:16px}.fishing-shell .cast-button{min-width:145px;font-size:14px;padding:11px 14px}.console-bottom{font-size:10px;gap:5px}.console-bottom #equipped{display:none}.collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tackle-grid{grid-template-columns:1fr}.tackle-card{display:grid;grid-template-columns:72px 1fr;gap:0 12px}.tackle-card img,.tackle-card .bait-icon{grid-row:1/5;align-self:center;width:64px;height:64px;margin:0}.tackle-card p{margin:8px 0}.tackle-card small{margin-bottom:8px}.tackle-card button{grid-column:2}.fishing-shell h2{font-size:21px}.dialog-actions{flex-wrap:wrap}.fishing-options{gap:8px}}
-@media(prefers-reduced-motion:reduce){.fishing-shell *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* Local fonts keep the game self-contained. See assets/fonts/ for licenses. */
+@font-face {
+  font-family:'DM Sans';
+  src:url('../assets/fonts/DMSans-Variable.ttf') format('truetype');
+  font-style:normal;
+  font-weight:100 1000;
+  font-display:swap;
+}
+@font-face {
+  font-family:'Pixelify Sans';
+  src:url('../assets/fonts/PixelifySans-Variable.ttf') format('truetype');
+  font-style:normal;
+  font-weight:400 700;
+  font-display:swap;
+}
 
-/* Softer interaction shapes, coordinated with the site's pine-blue accent. */
-.fishing-shell{--f-blue:#114768}
-.fishing-shell button{border-radius:12px}
-.view-switch button,.collection-filters button{border-radius:999px}
-.view-switch button[aria-pressed=true]{background:#114768;border-color:#114768}
-.utility-controls button{border-radius:12px 5px 12px 5px}
-.fishing-shell .cast-button{background:#114768;border-radius:999px}
-.fishing-shell .cast-button:hover{background:#0b334d}
-.fishing-shell button:focus-visible,.fishing-shell input:focus-visible,.fishing-shell canvas:focus-visible,.fishing-shell summary:focus-visible{outline-color:#114768}
-.fishing-options input{accent-color:#114768}
-.game-frame{overflow:hidden;border-radius:18px 18px 0 0}
-.fishing-console{border-radius:0 0 18px 18px}
-.tutorial,.tank-frame,.collection-card,.tackle-card{border-radius:16px}
-.tank-frame{overflow:hidden}
-.collection-filters button[aria-pressed=true],.tackle-card button[aria-pressed=true]{background:#114768}
-.fishing-shell dialog{border-radius:20px 6px 20px 6px}
+/* One palette, type system, and set of controls for all three game screens. */
+.fishing-shell {
+  --f-ink:#233e47;
+  --f-muted:#536969;
+  --f-cream:#fff6e4;
+  --f-paper:#f8eedb;
+  --f-blue:#285f66;
+  --f-teal:#39776f;
+  --f-seaglass:#dce9dc;
+  --f-coral:#b95649;
+  --f-line:#a6b6ab;
+  --f-wood:#6b493a;
+  --f-wood-dark:#3d302c;
+  --f-heading:'Pixelify Sans',monospace;
+  --f-body:'DM Sans',Arial,sans-serif;
+  max-width:1040px;
+  margin:28px auto 0;
+  padding:0 24px;
+  color:var(--f-ink);
+  font-family:var(--f-body);
+  font-size:16px;
+  line-height:1.55;
+}
+.fishing-shell *, .fishing-shell *::before, .fishing-shell *::after { box-sizing:border-box; }
+.fishing-shell h2, .fishing-shell h3, .fishing-shell h4 {
+  margin:0;
+  color:var(--f-ink);
+  font-family:var(--f-heading);
+  font-weight:600;
+  letter-spacing:0;
+  line-height:1.1;
+  text-wrap:balance;
+}
+.fishing-shell h2 { font-size:32px; }
+.fishing-shell h3 { font-size:28px; }
+.fishing-shell p { margin:0; color:inherit; font-size:16px; line-height:1.55; }
+.fishing-shell button {
+  min-height:44px;
+  padding:9px 15px;
+  border:2px solid var(--f-ink);
+  border-radius:3px;
+  color:var(--f-ink);
+  background:var(--f-cream);
+  font-family:var(--f-body);
+  font-size:14px;
+  font-weight:600;
+  line-height:1.35;
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:background .15s ease,box-shadow .15s ease,transform .15s ease;
+}
+.fishing-shell button:hover:not(:disabled) { background:var(--f-seaglass); }
+.fishing-shell button:disabled { cursor:default; color:#60716a; border-color:#9aa89b; background:#dbe0d1; }
+.fishing-shell button:focus-visible,
+.fishing-shell input:focus-visible,
+.fishing-shell canvas:focus-visible,
+.fishing-shell summary:focus-visible {
+  outline:3px solid var(--f-coral);
+  outline-offset:4px;
+}
+.fishing-shell [hidden] { display:none!important; }
+.fishing-shell .sr-only {
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  padding:0!important;
+  margin:-1px!important;
+  overflow:hidden!important;
+  clip-path:inset(50%)!important;
+  white-space:nowrap!important;
+  border:0!important;
+}
+.fishing-shell .fishing-toolbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-bottom:22px;
+}
+.fishing-shell .view-switch, .fishing-shell .utility-controls { display:flex; flex-wrap:wrap; gap:8px; }
+.fishing-shell .view-switch button { font-size:16px; box-shadow:2px 2px 0 var(--f-ink); }
+.fishing-shell .view-switch button[aria-pressed=true],
+.fishing-shell .collection-filters button[aria-pressed=true] { color:var(--f-cream); background:var(--f-blue); }
+.fishing-shell .view-switch button span { margin-left:5px; font-size:14px; font-variant-numeric:tabular-nums; }
+.fishing-shell .utility-controls button { padding-inline:12px; border-color:var(--f-line); background:transparent; }
+.fishing-shell .utility-controls button[aria-pressed=true] { border-color:var(--f-blue); background:var(--f-seaglass); }
 
-/* The dock now reads as a little stage, with a tactile multi-beat fight below it. */
-.game-frame{border-color:#263f50;box-shadow:0 14px 30px rgba(38,63,80,.16),0 4px 0 rgba(38,63,80,.28)}
-.game-frame[data-state="bite"]{animation:dock-nudge .22s steps(2,end) 1}
-.game-frame canvas{background:#75c8d0}
-.tank-frame canvas{cursor:pointer;touch-action:manipulation}.aquarium-hint{margin:8px 3px 0!important;font-size:11px!important;color:#61747c;text-align:right}.catch-badges{position:absolute;left:5px;right:5px;top:58px;display:flex;justify-content:center;gap:3px;flex-wrap:wrap}.catch-badge{padding:2px 5px;border:1px solid #9db8b7;border-radius:999px;background:#fff8e8;color:#3c626f;font-size:8px;line-height:1;text-transform:uppercase;letter-spacing:.04em}.catch-badge.new{background:#dcefe4}.catch-badge.record{background:#f4dfec;border-color:#d2a7c0}.catch-badge.perfect{background:#e1e8f4;border-color:#aabbd2}.collection-card:has(.catch-badges){padding-top:13px}.catch-reveal.rare{animation:rare-reveal .65s steps(5,end)}
-@keyframes rare-reveal{0%{filter:brightness(1.45);transform:translate(-50%,-50%) scale(.82) rotate(-2deg)}55%{transform:translate(-50%,-50%) scale(1.05) rotate(1deg)}100%{filter:none;transform:translate(-50%,-50%) scale(1)}}
-.fishing-console{position:relative;border-color:#263f50;background:linear-gradient(180deg,#fff8e8 0%,#fff2d5 100%);box-shadow:0 12px 28px rgba(48,78,96,.11)}
-.fight-summary{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:9px}
-.fight-beats{display:flex;align-items:center;gap:5px}
-.fight-beats span{display:inline-flex;align-items:center;justify-content:center;min-width:58px;padding:4px 9px;border:1px solid #aabdc0;border-radius:999px;color:#637880;background:#edf3ef;font:600 10px/1.2 ui-monospace,'SFMono-Regular',Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
-.fight-beats span[data-state="done"]{color:#fff5dc;background:#487f78;border-color:#304e60}
-.fight-beats span[data-state="active"]{color:#fff5dc;background:#114768;border-color:#263f50;box-shadow:2px 2px 0 #263f50}
-.line-strength{display:flex;align-items:center;gap:8px;color:#61737b;font:600 10px/1.2 ui-monospace,'SFMono-Regular',Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-#line-pips{color:#c4778d;font-size:14px;letter-spacing:.12em;text-shadow:1px 1px 0 #304e6030}
-#line-pips.low{color:#b55967;animation:line-worry .52s steps(2,end) infinite}
-.timing-label{color:#52646d}
-.timing-label #timing-cue{font-weight:700;color:#114768}
-.meter{height:31px;border-color:#263f50;border-radius:8px;background:linear-gradient(180deg,#e8dbc0,#f4e8ca);overflow:hidden;box-shadow:inset 0 2px 0 rgba(48,78,96,.12)}
-.target-zone{overflow:hidden;border-inline-color:#263f50;background:repeating-linear-gradient(135deg,#4f958b 0,#4f958b 5px,#8bc3a5 5px,#8bc3a5 10px)}
-.perfect-zone{position:absolute;inset:0 34%;background:rgba(255,245,220,.46);border-inline:1px solid rgba(255,255,255,.78)}
-.target-zone>span:last-child{position:relative;z-index:1}
-.marker{top:-4px;height:35px;background:#263f50;border-color:#fff5dc;box-shadow:0 0 0 1px rgba(38,63,80,.15)}
-.timing[data-behavior="magic"] .target-zone{animation:magic-zone .52s steps(2,end) infinite}
-.timing[data-result="perfect"] .meter{animation:perfect-pulse .3s ease-out}
-.timing[data-result="miss"] .meter{animation:miss-shake .22s steps(2,end)}
-.catch-reveal:not([hidden]){animation:catch-pop .42s cubic-bezier(.16,1.3,.3,1)}
-.catch-reveal.rare:not([hidden]){background:linear-gradient(145deg,#fff5dcf7,#f6dfebf7);animation:rare-pop .72s cubic-bezier(.16,1.3,.3,1);box-shadow:0 0 0 4px rgba(196,119,141,.28),8px 8px 0 rgba(48,78,96,.24)}
-.catch-reveal.rare .reveal-tag{color:#9d4d6d;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+/* Dock and fishing console. */
+.fishing-shell .game-frame,
+.fishing-shell .tank-frame { position:relative; border:4px solid var(--f-ink); border-radius:4px; background:#91c5c2; isolation:isolate; }
+.fishing-shell .game-frame { border-bottom:0; border-radius:4px 4px 0 0; }
+.fishing-shell .game-frame canvas,
+.fishing-shell .tank-frame canvas { display:block; width:100%; height:auto; image-rendering:pixelated; }
+.fishing-shell .game-frame canvas { border-radius:1px 1px 0 0; cursor:pointer; touch-action:none; background:#75c8d0; }
+.fishing-shell .tank-frame canvas { cursor:pointer; touch-action:manipulation; }
+.fishing-shell .scene-label { position:absolute; top:14px; left:16px; font-size:14px; color:var(--f-ink); pointer-events:none; }
+.fishing-shell .sun-icon { margin-right:6px; color:#785321; }
+.fishing-shell .fishing-console {
+  position:relative;
+  padding:21px 24px 12px;
+  border:4px solid var(--f-ink);
+  border-radius:0 0 4px 4px;
+  background:var(--f-cream);
+  box-shadow:4px 5px 0 #233e4724;
+}
+.fishing-shell .status-row { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:27px; }
+.fishing-shell .status-row p { font-size:17px; font-weight:600; }
+.fishing-shell .catch-value { flex-shrink:0; color:var(--f-teal); font-size:15px; font-weight:700; }
+.fishing-shell .action-row { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-top:22px; }
+.fishing-shell .session-stats { display:flex; gap:30px; color:var(--f-muted); font-size:14px; }
+.fishing-shell .session-stats span { display:flex; flex-direction:column; }
+.fishing-shell .session-stats strong { color:var(--f-ink); font-family:var(--f-body); font-size:32px; font-weight:700; line-height:1.25; font-variant-numeric:lining-nums tabular-nums; }
+.fishing-shell .cast-button {
+  min-width:190px;
+  min-height:54px;
+  padding:12px 22px;
+  color:var(--f-cream);
+  background:var(--f-blue);
+  box-shadow:3px 4px 0 var(--f-ink);
+  font-size:17px;
+  font-weight:700;
+}
+.fishing-shell .cast-button:hover:not(:disabled) { background:#1f5158; transform:translateY(-1px); box-shadow:3px 5px 0 var(--f-ink); }
+.fishing-shell .cast-button:active:not(:disabled) { transform:translate(2px,3px); box-shadow:1px 1px 0 var(--f-ink); }
+.fishing-shell .cast-button:disabled { background:#dbe0d1; box-shadow:none; }
+.fishing-shell .console-bottom { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:14px; color:var(--f-muted); font-size:14px; }
+.fishing-shell .console-bottom button,
+.fishing-shell .fishing-end button,
+.fishing-shell .fishing-options button { padding:7px 0; border:0; background:transparent; color:var(--f-muted); font-size:14px; text-decoration:underline; text-underline-offset:4px; }
+.fishing-shell .console-bottom button { flex-shrink:0; }
+.fishing-shell .console-bottom button:hover:not(:disabled),
+.fishing-shell .fishing-end button:hover:not(:disabled),
+.fishing-shell .fishing-options button:hover:not(:disabled) { color:var(--f-blue); background:transparent; }
+.fishing-shell .timing { margin-top:18px; }
+.fishing-shell .fight-summary { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:10px; }
+.fishing-shell .fight-beats { display:flex; flex-wrap:wrap; gap:6px; }
+.fishing-shell .fight-beats span {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:64px;
+  padding:5px 10px;
+  border:1px solid var(--f-line);
+  border-radius:2px;
+  color:var(--f-muted);
+  background:#edf0e3;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.2;
+}
+.fishing-shell .fight-beats span[data-state=done] { color:var(--f-cream); background:var(--f-teal); border-color:var(--f-teal); }
+.fishing-shell .fight-beats span[data-state=active] { color:var(--f-cream); background:var(--f-ink); border-color:var(--f-ink); box-shadow:2px 2px 0 #9cab9c; }
+.fishing-shell .line-strength { display:flex; align-items:center; gap:8px; color:var(--f-muted); font-size:14px; font-weight:600; white-space:nowrap; }
+.fishing-shell #line-pips { color:var(--f-teal); font-size:16px; letter-spacing:.08em; }
+.fishing-shell #line-pips.low { color:var(--f-coral); animation:line-worry .52s steps(2,end) infinite; }
+.fishing-shell .timing-label { display:flex; justify-content:space-between; gap:12px; margin-bottom:8px; color:var(--f-muted); font-size:14px; }
+.fishing-shell #timing-cue { color:var(--f-blue); font-weight:700; text-align:right; }
+.fishing-shell .meter { position:relative; height:34px; border:2px solid var(--f-ink); border-radius:2px; background:#e4d8b9; overflow:hidden; box-shadow:inset 0 3px 0 #233e4712; }
+.fishing-shell .target-zone { position:absolute; top:0; display:flex; align-items:center; justify-content:center; height:100%; border-inline:2px solid var(--f-ink); background:repeating-linear-gradient(135deg,#39776f 0,#39776f 5px,#91b89a 5px,#91b89a 10px); color:white; font-size:20px; font-weight:700; text-shadow:0 1px var(--f-ink); }
+.fishing-shell .perfect-zone { position:absolute; inset:0 34%; border-inline:1px solid #ffffffc7; background:#fff6e466; }
+.fishing-shell .target-zone>span:last-child { position:relative; z-index:1; }
+.fishing-shell .marker { position:absolute; top:-4px; z-index:1; width:6px; height:40px; border:1px solid var(--f-cream); background:var(--f-ink); transform:translateX(-50%); }
+.fishing-shell .marker::before { content:''; position:absolute; top:-5px; left:-3px; border-inline:4px solid transparent; border-top:5px solid var(--f-ink); }
+.fishing-shell .tutorial { display:flex; align-items:center; gap:20px; margin-top:24px; padding:20px; border:2px solid var(--f-line); border-radius:3px; background:var(--f-seaglass); }
+.fishing-shell .tutorial strong { display:block; margin-bottom:5px; }
+.fishing-shell .tutorial button { flex-shrink:0; }
+.fishing-shell .fishing-options { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:10px; }
+.fishing-shell .fishing-options label { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:14px; }
+.fishing-shell .fishing-options label span { color:var(--f-muted); }
+.fishing-shell .fishing-options input { width:18px; height:18px; accent-color:var(--f-blue); }
+.fishing-shell .pause-overlay { position:absolute; inset:0; z-index:4; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; background:#e5efdeed; }
+.fishing-shell .pause-overlay p { color:var(--f-ink); font-family:var(--f-heading); font-size:32px; }
+.fishing-shell .catch-reveal {
+  position:absolute;
+  top:50%;
+  left:50%;
+  z-index:2;
+  width:min(360px,88%);
+  padding:18px 22px;
+  border:3px solid var(--f-ink);
+  border-radius:3px;
+  background:#fff6e4f7;
+  box-shadow:5px 5px 0 #233e4740;
+  text-align:center;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+}
+.fishing-shell .catch-reveal img { width:80px; height:80px; margin:0 auto; image-rendering:pixelated; }
+.fishing-shell .catch-reveal h2 { margin:0 0 8px; font-size:28px; }
+.fishing-shell .catch-reveal p { font-size:15px; line-height:1.4; }
+.fishing-shell .catch-reveal #reveal-stats { display:block; margin-top:10px; color:var(--f-muted); font-size:14px; }
+.fishing-shell .reveal-tag { display:block; color:var(--f-teal); font-size:14px; font-weight:600; }
+.fishing-shell .catch-reveal.rare { border-color:#986f30; box-shadow:0 0 0 4px #e6c77566,5px 5px 0 #233e4740; }
+.fishing-shell .catch-reveal.rare .reveal-tag { color:#80511c; }
 
-@keyframes dock-nudge{0%,100%{transform:translate(0)}35%{transform:translate(-2px,1px)}70%{transform:translate(2px,-1px)}}
-@keyframes line-worry{50%{opacity:.42}}
-@keyframes magic-zone{50%{filter:hue-rotate(26deg) brightness(1.13)}}
-@keyframes perfect-pulse{50%{box-shadow:0 0 0 5px rgba(79,149,139,.26)}}
-@keyframes miss-shake{35%{transform:translateX(-3px)}70%{transform:translateX(3px)}}
-@keyframes catch-pop{from{opacity:0;transform:translate(-50%,-44%) scale(.82)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-@keyframes rare-pop{0%{opacity:0;transform:translate(-50%,-42%) scale(.72) rotate(-3deg);filter:hue-rotate(-18deg)}65%{transform:translate(-50%,-52%) scale(1.06) rotate(1deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:none}}
+/* Aquarium and collection. */
+.fishing-shell .section-top { padding:16px 0 24px; }
+.fishing-shell .section-top p { margin-top:10px; }
+.fishing-shell .tank-frame { overflow:hidden; }
+.fishing-shell #empty-tank { position:absolute; top:43%; width:100%; padding:0 20px; color:var(--f-ink); font-size:16px; text-align:center; }
+.fishing-shell .aquarium-hint { margin:10px 2px 0; color:var(--f-muted); font-size:14px; text-align:right; }
+.fishing-shell .collection-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; margin:30px 0 18px; }
+.fishing-shell .collection-top h3 span { margin-left:8px; font-family:var(--f-body); font-size:14px; font-weight:500; }
+.fishing-shell .collection-filters { display:flex; flex-wrap:wrap; gap:6px; }
+.fishing-shell .collection-filters button { padding:7px 12px; }
+.fishing-shell .collection-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; }
+.fishing-shell .collection-card {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  min-width:0;
+  min-height:172px;
+  padding:14px 7px 12px;
+  border:2px solid var(--f-line);
+  border-radius:3px;
+  background:var(--f-seaglass);
+  box-shadow:2px 2px 0 #233e471c;
+}
+.fishing-shell .collection-card:hover:not(:disabled) { background:#ebf0df; border-color:var(--f-teal); }
+.fishing-shell .collection-card img { width:64px; height:64px; image-rendering:pixelated; }
+.fishing-shell .collection-card .catch-name { display:flex; align-items:center; justify-content:center; min-height:38px; font-size:14px; font-weight:600; line-height:1.3; }
+.fishing-shell .collection-card .quantity { position:absolute; top:5px; right:7px; font-size:14px; font-weight:600; }
+.fishing-shell .collection-card .rarity { color:var(--f-muted); font-size:14px; font-weight:400; }
+.fishing-shell .collection-card.shelf-item { background:#eee2c8; border-color:#bca98c; }
+.fishing-shell .collection-card.undiscovered img { filter:brightness(0) opacity(.22); }
+.fishing-shell .collection-card.undiscovered .catch-name { color:var(--f-muted); }
+.fishing-shell .catch-badges { display:flex; justify-content:center; flex-wrap:wrap; gap:4px; margin-top:3px; }
+.fishing-shell .catch-badge { padding:2px 5px; border:1px solid #9aaca1; border-radius:2px; background:var(--f-cream); color:var(--f-ink); font-size:12px; font-weight:600; line-height:1.2; }
+.fishing-shell .catch-badge.new { background:#d6e9c9; }
+.fishing-shell .catch-badge.record { background:#f3d9c0; border-color:#d6ab84; }
+.fishing-shell .catch-badge.perfect { background:#cde3e3; border-color:#89b6b7; }
+.fishing-shell .collection-note { margin-top:14px; font-size:14px; }
 
-@media(max-width:520px){.fight-summary{align-items:flex-start}.fight-beats span{min-width:0;padding:4px 7px;font-size:9px}.line-strength{gap:5px}.timing-label{font-size:10px}}
-@media(prefers-reduced-motion:reduce){.game-frame[data-state="bite"],#line-pips.low,.timing[data-behavior="magic"] .target-zone,.timing[data-result] .meter,.catch-reveal:not([hidden]),.catch-reveal.rare:not([hidden]){animation:none!important}}
+/* Billy's shop: pixel scenery, a live character, and readable inventory cards. */
+.fishing-shell #tackle-view {
+  padding:12px 20px 0;
+  border:4px solid var(--f-ink);
+  border-radius:4px;
+  background:var(--f-wood);
+  box-shadow:4px 5px 0 #233e4724;
+}
+.fishing-shell .shop-sign {
+  position:relative;
+  z-index:3;
+  width:max-content;
+  max-width:94%;
+  margin:0 auto -28px;
+  padding:10px 32px 12px;
+  border:3px solid var(--f-wood-dark);
+  border-radius:2px;
+  color:var(--f-cream);
+  background:#385d55;
+  box-shadow:0 4px 0 var(--f-wood-dark),inset 0 0 0 2px #82a085;
+  text-align:center;
+}
+.fishing-shell .shop-sign::before,
+.fishing-shell .shop-sign::after { content:''; position:absolute; top:-17px; width:4px; height:17px; border-inline:1px solid #152c31; background:#a6b2a5; }
+.fishing-shell .shop-sign::before { left:32px; }
+.fishing-shell .shop-sign::after { right:32px; }
+.fishing-shell .shop-sign span { display:block; font-family:var(--f-heading); font-size:20px; font-weight:500; line-height:1.1; }
+.fishing-shell .shop-sign strong { display:block; font-family:var(--f-heading); font-size:34px; font-weight:600; line-height:1.1; }
+.fishing-shell .billy-counter {
+  position:relative;
+  height:370px;
+  margin-inline:-20px;
+  overflow:hidden;
+  border-block:3px solid var(--f-wood-dark);
+  background:#a6c0a4 url('../assets/fishing/billy-shop-pixel.png') center 53% / cover no-repeat;
+  image-rendering:pixelated;
+}
+.fishing-shell button.billy-portrait {
+  position:absolute;
+  bottom:70px;
+  left:8%;
+  z-index:3;
+  width:252px;
+  height:244px;
+  min-height:0;
+  padding:0;
+  overflow:visible;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  animation:billy-portrait-bob 4s steps(2,end) infinite;
+}
+.fishing-shell button.billy-portrait:hover:not(:disabled) { background:transparent; }
+.fishing-shell button.billy-portrait:focus-visible { outline-offset:3px; }
+.fishing-shell .billy-portrait img { width:100%; height:100%; max-width:none; object-fit:contain; object-position:center bottom; image-rendering:pixelated; filter:drop-shadow(4px 4px 0 #233e4744); }
+.fishing-shell .billy-speech {
+  position:absolute;
+  top:92px;
+  right:7%;
+  z-index:3;
+  width:min(340px,44%);
+  margin:0;
+  padding:18px 20px;
+  border:2px solid var(--f-ink);
+  border-radius:3px;
+  background:#fff8eaf5;
+  box-shadow:4px 4px 0 #233e4740;
+  color:var(--f-ink);
+  font-size:16px;
+  font-weight:500;
+  line-height:1.5;
+}
+.fishing-shell .billy-speech::before { content:''; position:absolute; left:-14px; bottom:19px; width:14px; height:14px; border-left:2px solid var(--f-ink); border-bottom:2px solid var(--f-ink); background:var(--f-cream); }
+.fishing-shell .wood-counter {
+  position:absolute;
+  right:0;
+  bottom:0;
+  left:0;
+  z-index:4;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  min-height:76px;
+  padding:14px 24px;
+  border-top:5px solid var(--f-wood-dark);
+  background:repeating-linear-gradient(90deg,#694936 0 117px,#553c30 118px 121px);
+  box-shadow:inset 0 4px 0 #ad8158;
+}
+.fishing-shell .wood-counter strong { padding:8px 13px; border:2px solid #b98c60; border-radius:2px; background:var(--f-wood-dark); color:var(--f-cream); font-size:15px; font-weight:600; font-variant-numeric:tabular-nums; }
+.fishing-shell .wood-counter strong>span:first-child { color:#e7c374; }
+.fishing-shell .billy-reaction { position:absolute; top:4px; left:65%; z-index:6; display:grid; place-items:center; width:34px; height:34px; border:3px solid var(--f-ink); border-radius:2px; color:var(--f-cream); background:var(--f-coral); box-shadow:3px 3px 0 #233e4733; font-family:var(--f-heading); font-size:24px; font-weight:600; line-height:1; opacity:0; transform:translate(-50%,10px) scale(.65); pointer-events:none; }
+.fishing-shell .billy-reaction.is-heart { font-family:var(--f-body); font-size:18px; }
+.fishing-shell .billy-reaction.is-visible { animation:billy-surprise 2s steps(5,end) forwards; }
+.fishing-shell .shop-heading { display:flex; justify-content:space-between; align-items:end; flex-wrap:wrap; gap:6px 16px; padding:28px 0 14px; }
+.fishing-shell .shop-heading h3 { color:var(--f-cream); font-size:28px; }
+.fishing-shell .shop-heading p { margin-bottom:5px; color:#f5d9ad; font-size:14px; font-weight:600; }
+.fishing-shell .shop-heading>small { color:#f1dfc1; font-size:14px; line-height:1.4; }
+.fishing-shell .shop-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; padding-bottom:8px; }
+.fishing-shell .shop-card {
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  min-width:0;
+  padding:14px;
+  border:2px solid var(--f-wood-dark);
+  border-radius:3px;
+  background:var(--f-cream);
+  color:var(--f-ink);
+  box-shadow:3px 4px 0 var(--f-wood-dark);
+}
+.fishing-shell .shop-item-icon {
+  display:grid;
+  place-items:center;
+  width:100%;
+  min-height:114px;
+  margin-bottom:15px;
+  border:1px solid #bdc7ad;
+  border-radius:2px;
+  background-color:#dfe5cf;
+  background-image:linear-gradient(#f0f2df66 1px,transparent 1px),linear-gradient(90deg,#f0f2df66 1px,transparent 1px);
+  background-size:16px 16px;
+  font-size:42px;
+}
+.fishing-shell .shop-item-icon img { display:block; width:80px; height:80px; max-width:none; object-fit:contain; image-rendering:pixelated; }
+.fishing-shell .shop-card>div { flex:1; min-width:0; }
+.fishing-shell .shop-item-type { display:block; margin:0 0 6px; color:var(--f-teal); font-size:14px; font-weight:700; line-height:1.35; }
+.fishing-shell .shop-card h4 { margin:0 0 9px; font-size:24px; }
+.fishing-shell .shop-card p { margin:0 0 13px; color:var(--f-muted); font-size:16px; line-height:1.5; }
+.fishing-shell .shop-card .shop-item-effect { display:block; margin:0 0 14px; padding-top:10px; border-top:1px solid #cbd0b9; color:var(--f-blue); font-size:14px; font-weight:500; line-height:1.45; }
+.fishing-shell .shop-card small { display:block; color:var(--f-ink); font-size:14px; font-weight:600; line-height:1.4; }
+.fishing-shell .shop-card button { width:100%; margin-top:17px; color:var(--f-cream); border-color:var(--f-ink); background:var(--f-blue); box-shadow:2px 2px 0 var(--f-ink); }
+.fishing-shell .shop-card button:hover:not(:disabled) { background:#204e55; }
+.fishing-shell .shop-card button:disabled { color:#53645c; border-color:#9aa78f; background:#e0e3d2; box-shadow:none; }
+.fishing-shell .shop-card button[aria-pressed=true] { color:var(--f-cream); background:var(--f-teal); }
+.fishing-shell .shop-card.owned { background:#eff2df; }
+.fishing-shell .shop-card.owned .shop-item-icon { background-color:#d0dfcb; }
+.fishing-shell .owned-zone { margin:30px -20px 0; padding:0 20px 26px; border-top:4px solid var(--f-wood-dark); background:var(--f-paper); }
+.fishing-shell .owned-zone .shop-heading h3 { color:var(--f-ink); }
+.fishing-shell .owned-zone .shop-heading p,
+.fishing-shell .owned-zone .shop-heading>small { color:var(--f-muted); }
+.fishing-shell .owned-zone .shop-card { border-color:#8fa695; background:#e7ecda; box-shadow:3px 3px 0 #a9b5a0; }
+.fishing-shell .shop-grid.compact { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.fishing-shell .shop-empty { grid-column:1 / -1; padding:20px; border:2px dashed #a6b6ab; border-radius:3px; color:var(--f-muted); font-size:16px; }
 
-/* Billy's dockside shop */
-#tackle-view{--wood:#805441;--wood-dark:#4d3840;--pink:#c4778d;--paper:#fff2d8;padding-top:4px}
-.shop-sign{width:max-content;max-width:92%;margin:8px auto -18px;position:relative;z-index:3;padding:12px 34px 15px;text-align:center;color:#fff5dc;background:#6f493b;border:3px solid #3d3540;border-radius:8px 8px 20px 20px;box-shadow:0 5px 0 #3d3540,0 12px 22px #304e6026;transform:rotate(-.7deg)}
-.shop-sign:before,.shop-sign:after{content:'';position:absolute;top:-22px;width:3px;height:24px;background:#3d3540}.shop-sign:before{left:35px}.shop-sign:after{right:35px}.shop-sign span,.shop-sign small{display:block;font:600 9px/1.2 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}.shop-sign strong{display:block;font:700 22px/1.15 Georgia,serif;letter-spacing:.01em}.shop-sign small{margin-top:4px;color:#efd6ba}
-.billy-counter{height:306px;position:relative;overflow:hidden;border:4px solid #304e60;border-radius:20px 20px 8px 8px;background:linear-gradient(#9bc6cc 0 55%,#ead3af 55%);box-shadow:0 14px 28px #304e601c}
-.billy-portrait{position:absolute;z-index:3;left:10%;bottom:68px;width:225px;height:205px;overflow:hidden;filter:drop-shadow(7px 8px 0 #304e6020);animation:billy-portrait-bob 3.8s ease-in-out infinite}.billy-portrait img{display:block;width:225px;height:auto;transform:translateY(1px);image-rendering:auto}
-.shop-window{position:absolute;inset:32px 28px 72px 48%;overflow:hidden;border:8px solid #75503f;background:linear-gradient(#94c4cc 0 58%,#548f9c 58%);box-shadow:inset 0 0 0 3px #304e60}.shop-window:after{content:'';position:absolute;left:0;right:0;top:55%;height:3px;background:#d5edf0;box-shadow:22px 16px 0 #74adb4,90px 32px 0 #75adb5,145px 10px 0 #d5edf0}.hanging-fish{position:absolute;right:22px;top:23px;color:#fff3da;font-size:42px;transform:rotate(14deg)}.window-wave{position:absolute;inset:auto 0 0;height:60px;background:repeating-linear-gradient(170deg,transparent 0 20px,#5ea1aa 21px 24px)}
-.wood-counter{position:absolute;z-index:4;left:0;right:0;bottom:0;min-height:70px;padding:18px 24px;color:#fff1d3;background:repeating-linear-gradient(90deg,#6f493b 0 70px,#805441 71px 73px);border-top:5px solid #3d3540;box-shadow:inset 0 4px #a97859;display:flex;justify-content:flex-end;align-items:center;gap:12px;font:600 11px/1.3 ui-monospace,monospace}.wood-counter strong{font-size:13px;padding:8px 12px;background:#493943;border:1px solid #b8896d;border-radius:999px}.wood-counter strong>span:first-child{color:#e7c374}
-.billy{position:absolute;z-index:2;left:17%;bottom:52px;width:150px;height:200px;filter:drop-shadow(8px 8px 0 #304e6024);animation:billy-bob 3.8s ease-in-out infinite}.billy-head{position:absolute;left:25px;top:41px;width:104px;height:83px;border:4px solid #3f3540;border-radius:46% 46% 40% 40%;background:#c7774e;box-shadow:inset 0 -12px #b7664a}.billy-ear{position:absolute;z-index:-1;top:28px;width:39px;height:45px;background:#c7774e;border:4px solid #3f3540;transform:rotate(45deg)}.billy-ear.left{left:20px}.billy-ear.right{right:17px}.billy-head:before{content:'•  •';position:absolute;top:26px;left:30px;color:#3f3540;font:bold 25px/1 monospace;letter-spacing:17px}.billy-head:after{content:'ᴗ';position:absolute;left:45px;top:48px;color:#3f3540;font:bold 22px/1 monospace}.billy-head i,.billy-head b{position:absolute;top:51px;width:28px;height:2px;background:#3f3540}.billy-head i{left:-16px;transform:rotate(7deg)}.billy-head b{right:-16px;transform:rotate(-7deg)}.billy-hat{position:absolute;z-index:2;left:26px;top:21px;width:102px;height:34px;border:4px solid #3f3540;border-radius:50% 50% 12px 12px;background:#345f79;box-shadow:inset 0 8px #557e91}.billy-hat:after{content:'';position:absolute;right:-20px;bottom:-5px;width:45px;height:9px;background:#345f79;border:4px solid #3f3540;border-radius:8px}.billy-body{position:absolute;left:35px;top:116px;width:88px;height:93px;border:4px solid #3f3540;border-radius:34px 34px 8px 8px;background:#d3b189;box-shadow:inset 0 18px #4f7c77}.billy-body:after{content:'B';position:absolute;left:34px;top:32px;color:#6f493b;font:bold 24px Georgia}.billy-paw{position:absolute;z-index:3;left:111px;top:134px;width:58px;height:24px;border:4px solid #3f3540;border-radius:18px;background:#c7774e;transform:rotate(-8deg);transform-origin:left center;animation:billy-wave 7.6s steps(2,end) infinite}
-.billy-speech{position:absolute;z-index:3;left:46%;top:56px;width:min(270px,43%);padding:16px 18px!important;border:3px solid #304e60;border-radius:18px 18px 18px 4px;background:#fff8e8;color:#304e60;font:600 14px/1.45 Georgia,serif!important;box-shadow:4px 5px 0 #304e6026}.billy-speech:after{content:'';position:absolute;left:-13px;bottom:15px;border:8px solid transparent;border-right-color:#304e60}
-.shop-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 3px 13px}.shop-heading p{font:600 9px/1.2 ui-monospace,monospace!important;letter-spacing:.11em;text-transform:uppercase;color:#9a6071}.shop-heading h3{margin:3px 0 0;font:700 22px/1.1 Georgia,serif}.shop-heading>small{color:#647780;font-size:10px}.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.shop-card{display:grid;grid-template-columns:58px 1fr;gap:2px 12px;padding:15px;background:linear-gradient(145deg,#fff8e8,#f7e8ca);border:1px solid #d1b993;border-radius:16px 6px 16px 6px;box-shadow:2px 3px 0 #304e6015;min-height:156px}.shop-card.owned{background:linear-gradient(145deg,#eef3e9,#dde9e3);border-color:#aac4bb}.shop-item-icon{grid-row:1/3;width:56px;height:56px;display:grid;place-items:center;background:#ead8bc;border:2px solid #5b4850;border-radius:14px 5px 14px 5px;font-size:30px;filter:saturate(.75)}.shop-card h4{margin:2px 0 5px;font:700 15px/1.15 Georgia,serif}.shop-card p{margin:0 0 8px;font-size:11px;line-height:1.4}.shop-card small{display:block;color:#806178;font:600 10px/1.3 ui-monospace,monospace}.shop-card button{grid-column:1/3;margin-top:11px;width:100%;min-height:38px;padding:6px 10px;background:#fff8e8}.shop-card button:not(:disabled):hover{background:#ecd4dc}.shop-card button[aria-pressed=true]{background:#114768;color:#fff5dc}.shop-grid.compact{grid-template-columns:repeat(4,minmax(0,1fr))}.shop-grid.compact .shop-card{grid-template-columns:46px 1fr;min-height:140px;padding:12px}.shop-grid.compact .shop-item-icon{width:44px;height:44px;font-size:23px}.owned-heading{border-top:1px dashed #b9a887;padding-top:26px}.odds{background:#fff8e8;border:1px solid #d5c6a6;border-radius:14px;padding:16px;margin-top:28px}.odds summary{font-family:Georgia,serif;font-weight:700}
-@keyframes billy-bob{50%{transform:translateY(3px)}}@keyframes billy-wave{0%,82%,100%{transform:rotate(-8deg)}86%{transform:rotate(-27deg)}90%{transform:rotate(6deg)}}@keyframes billy-portrait-bob{50%{transform:translateY(4px)}}
-@media(max-width:720px){.shop-grid,.shop-grid.compact{grid-template-columns:repeat(2,minmax(0,1fr))}.billy-portrait{left:4%;width:205px}.billy-portrait img{width:205px}.shop-window{left:42%}.billy-speech{left:48%;width:46%;font-size:12px!important}}
-@media(max-width:440px){.session-stats span:nth-child(2){display:none}.billy-counter{height:278px}.billy-portrait{left:-7%;bottom:65px;width:185px;height:190px}.billy-portrait img{width:185px}.billy-speech{left:43%;top:48px;width:52%;padding:12px!important}.shop-window{inset:24px 14px 68px 35%}.wood-counter{padding:14px}.shop-grid,.shop-grid.compact{grid-template-columns:1fr}.shop-sign strong{font-size:18px}.shop-card{min-height:0}}
-@media(prefers-reduced-motion:reduce){.billy,.billy-paw,.billy-portrait{animation:none!important}}
+/* Supplemental panels, hints, and dialogs. */
+.fishing-shell .tackle-label { margin:16px 0; }
+.fishing-shell .tackle-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.fishing-shell .tackle-card { display:flex; flex-direction:column; align-items:flex-start; padding:20px; border:2px solid var(--f-line); border-radius:3px; background:var(--f-cream); }
+.fishing-shell .tackle-card img,
+.fishing-shell .bait-icon { display:block; width:80px; height:80px; margin:0 auto 14px; image-rendering:pixelated; }
+.fishing-shell .tackle-card p { flex:1; margin:10px 0 16px; }
+.fishing-shell .tackle-card small { margin-bottom:12px; color:var(--f-muted); font-size:14px; }
+.fishing-shell .tackle-card button { width:100%; }
+.fishing-shell .tackle-card button[aria-pressed=true] { color:var(--f-cream); background:var(--f-blue); }
+.fishing-shell .odds { margin-top:28px; padding:18px; border:2px solid var(--f-line); border-radius:3px; background:var(--f-cream); font-size:14px; }
+.fishing-shell .odds summary { min-height:44px; cursor:pointer; font-weight:600; }
+.fishing-shell .odds p { margin:12px 0; font-size:14px; }
+.fishing-shell .odds table { width:100%; border-collapse:collapse; font-size:14px; }
+.fishing-shell .odds td,
+.fishing-shell .odds th { padding:7px 8px; border-bottom:1px solid var(--f-line); text-align:left; }
+.fishing-shell .unlock-message,
+.fishing-shell .notice { margin:16px 0; padding:16px 18px; border:2px solid var(--f-line); border-radius:3px; background:var(--f-seaglass); font-size:15px; }
+.fishing-shell .fishing-end { margin-top:32px; padding:18px 0 4px; border-top:1px solid var(--f-line); }
+.fishing-shell .fishing-footnote { max-width:680px; margin:auto; font-size:14px; line-height:1.7; }
+.fishing-shell dialog {
+  width:440px;
+  max-width:calc(100vw - 32px);
+  max-height:calc(100dvh - 40px);
+  padding:28px;
+  overflow:auto;
+  border:3px solid var(--f-ink);
+  border-radius:4px;
+  background:var(--f-cream);
+  color:var(--f-ink);
+  font-family:var(--f-body);
+  box-shadow:6px 6px 0 #233e4744;
+}
+.fishing-shell dialog::backdrop { background:#233e4799; }
+.fishing-shell dialog h2 { margin:12px 0; font-size:30px; }
+.fishing-shell dialog p { font-size:16px; }
+.fishing-shell dialog img { width:128px; height:128px; margin:auto; image-rendering:pixelated; }
+.fishing-shell dialog .dialog-close { position:absolute; top:6px; right:6px; min-width:44px; padding:0; border:0; background:transparent; font-size:28px; }
+.fishing-shell dialog dl { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:22px; font-size:14px; }
+.fishing-shell dialog dd { margin:0; text-align:right; }
+.fishing-shell .dialog-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px; margin-top:24px; }
+.fishing-shell .danger-button { color:var(--f-cream); background:var(--f-ink); }
+.fishing-shell .danger-button:hover:not(:disabled) { background:#172e35; }
+.fishing-shell .detail-rarity { display:block; margin-bottom:14px; color:var(--f-muted); font-size:14px; }
+.fishing-shell .first-badge { display:block; margin-top:16px; color:var(--f-teal); font-size:14px; font-weight:600; }
 
-/* The inventory continues Billy's wooden counter as one wall of little cubbies. */
-#tackle-view{padding:4px 18px 30px;background:repeating-linear-gradient(90deg,#704938 0 118px,#7e5440 119px 122px);border:4px solid #304e60;border-radius:20px 20px 10px 10px;box-shadow:0 16px 30px #304e6024}
-#tackle-view .shop-sign{margin-top:-2px}
-#tackle-view .billy-counter{margin-inline:-18px;border-inline:0;border-radius:0}
-#tackle-view .shop-heading{margin:0;padding:27px 10px 12px;border-inline:3px solid #49343a;background:#704938;color:#fff1d3;align-items:end}
-#tackle-view .shop-heading:first-of-type{padding-top:30px}
-#tackle-view .shop-heading h3{color:#fff1d3;text-shadow:1px 2px 0 #3f3035}
-#tackle-view .shop-heading>small{color:#e5caae}
-#tackle-view .shop-heading.owned-heading{padding-top:32px;border-top:7px solid #49343a}
-#tackle-view .shop-heading.owned-heading p{color:#e3b0bb}
-#tackle-view .shop-grid{position:relative;gap:8px;padding:8px;background:#49343a;border:3px solid #49343a;border-top-width:7px;box-shadow:inset 0 3px 0 #9d7054}
-#tackle-view .shop-grid:after{content:'';position:absolute;left:-3px;right:-3px;bottom:-8px;height:9px;background:#3f3035;border-top:2px solid #9d7054;box-shadow:0 4px 0 #2f2930;z-index:2}
-#tackle-view .shop-card{position:relative;min-height:168px;padding:16px;color:#fff4dc;background:linear-gradient(145deg,#76503f,#5c4038);border:2px solid #a87b5c;border-radius:3px;box-shadow:inset 0 0 0 2px #3f3035,4px 4px 0 #332a2f}
-#tackle-view .shop-card:before{content:'';position:absolute;inset:5px;pointer-events:none;border-top:1px solid #a5785d;border-left:1px solid #8e6550;opacity:.72}
-#tackle-view .shop-card.owned{background:linear-gradient(145deg,#49665f,#354f4f);border-color:#789891;box-shadow:inset 0 0 0 2px #293d42,4px 4px 0 #332a2f}
-#tackle-view .shop-card h4{position:relative;color:#fff4dc;text-shadow:1px 1px 0 #2f2930}
-#tackle-view .shop-card p{position:relative;color:#ead8c0}
-#tackle-view .shop-card small{position:relative;color:#f0c7cf}
-#tackle-view .shop-item-icon{position:relative;background:#f4e3c7;border-color:#352d33;box-shadow:inset 0 0 0 2px #c99d79,2px 2px 0 #2f2930}
-#tackle-view .shop-card button{position:relative;border-color:#cda884;background:#f9edd5;color:#3f3540;box-shadow:0 2px 0 #332a2f}
-#tackle-view .shop-card button:not(:disabled):hover{background:#f1cfda}
-#tackle-view .shop-card button[aria-pressed=true]{background:#c78497;border-color:#f0bbc9;color:#fff8e8}
-#tackle-view .shop-card button:disabled{background:#d9c9ad;color:#685b57}
-#tackle-view .fishing-end{border-color:#9d7054}
-@media(max-width:720px){#tackle-view{padding-inline:12px}#tackle-view .billy-counter{margin-inline:-12px}}
-@media(max-width:440px){#tackle-view{padding-inline:8px}#tackle-view .billy-counter{margin-inline:-8px}#tackle-view .shop-card{min-height:0}}
+/* Short, stepped feedback keeps the controls in the same pixel world. */
+.fishing-shell .game-frame[data-state=bite] { animation:dock-nudge .22s steps(2,end) 1; }
+.fishing-shell .timing[data-behavior=magic] .target-zone { animation:magic-zone .52s steps(2,end) infinite; }
+.fishing-shell .timing[data-result=perfect] .meter { animation:perfect-pulse .3s ease-out; }
+.fishing-shell .timing[data-result=miss] .meter { animation:miss-shake .22s steps(2,end); }
+.fishing-shell .catch-reveal:not([hidden]) { animation:catch-pop .32s steps(4,end); }
+.fishing-shell .catch-reveal.rare:not([hidden]) { animation:rare-pop .5s steps(5,end); }
+@keyframes dock-nudge { 0%,100%{transform:translate(0)} 35%{transform:translate(-2px,1px)} 70%{transform:translate(2px,-1px)} }
+@keyframes line-worry { 50%{opacity:.42} }
+@keyframes magic-zone { 50%{filter:hue-rotate(26deg) brightness(1.13)} }
+@keyframes perfect-pulse { 50%{box-shadow:0 0 0 5px #39776f40} }
+@keyframes miss-shake { 35%{transform:translateX(-3px)} 70%{transform:translateX(3px)} }
+@keyframes catch-pop { from{opacity:0;transform:translate(-50%,-44%) scale(.9)} to{opacity:1;transform:translate(-50%,-50%) scale(1)} }
+@keyframes rare-pop { 0%{opacity:0;transform:translate(-50%,-44%) scale(.85);filter:brightness(1.2)} 60%{transform:translate(-50%,-51%) scale(1.03)} 100%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:none} }
+@keyframes billy-portrait-bob { 50%{transform:translateY(3px)} }
+@keyframes billy-surprise { 0%{opacity:0;transform:translate(-50%,10px) scale(.65)} 15%,70%{opacity:1;transform:translate(-50%,-9px) scale(1)} 100%{opacity:0;transform:translate(-50%,-24px) scale(.85)} }
 
-/* Warmer rosewood shelves, with the player's belongings kept off the sales wall. */
-#tackle-view{background:repeating-linear-gradient(90deg,#965f4e 0 118px,#a96e59 119px 122px)}
-#tackle-view .shop-heading{background:#985f4d;border-color:#65403d}
-#tackle-view .shop-grid{background:#65403d;border-color:#65403d;box-shadow:inset 0 3px 0 #c18a6e}
-#tackle-view .shop-grid:after{background:#58383a;border-top-color:#c18a6e;box-shadow:0 4px 0 #402f34}
-#tackle-view .shop-card{background:linear-gradient(145deg,#a56d58,#825244);border-color:#d29a79;box-shadow:inset 0 0 0 2px #65403d,4px 4px 0 #4d3437}
-#tackle-view .shop-card:before{border-color:#d4a083;opacity:.66}
-#tackle-view .shop-card.owned{background:linear-gradient(145deg,#5f7770,#46625f);border-color:#96afa5}
-.owned-zone{margin:38px -18px -30px;padding:0 18px 30px;background:#f7eedc;border-top:4px solid #304e60;border-radius:0 0 7px 7px}
-#tackle-view .owned-zone .shop-heading{padding:28px 3px 14px;background:transparent;border:0;color:#304e60}
-#tackle-view .owned-zone .shop-heading h3{color:#304e60;text-shadow:none}
-#tackle-view .owned-zone .shop-grid{padding:0;gap:13px;background:transparent;border:0;box-shadow:none}
-#tackle-view .owned-zone .shop-grid:after{display:none}
-#tackle-view .owned-zone .shop-card,#tackle-view .owned-zone .shop-card.owned{min-height:140px;padding:12px;color:#304e60;background:linear-gradient(145deg,#eef3e9,#dde9e3);border:1px solid #aac4bb;border-radius:16px 6px 16px 6px;box-shadow:2px 3px 0 #304e6015}
-#tackle-view .owned-zone .shop-card:before{display:none}
-#tackle-view .owned-zone .shop-card h4{color:#304e60;text-shadow:none}
-#tackle-view .owned-zone .shop-card p{color:#304e60}
-#tackle-view .owned-zone .shop-card small{color:#806178}
-#tackle-view .owned-zone .shop-item-icon{background:#ead8bc;border:2px solid #5b4850;box-shadow:none}
-#tackle-view .owned-zone .shop-card button{background:#fff8e8;border-color:#8fa6ac;box-shadow:none}
-#tackle-view .owned-zone .shop-card button[aria-pressed=true]{background:#114768;border-color:#114768;color:#fff5dc}
-@media(max-width:720px){.owned-zone{margin-inline:-12px;padding-inline:12px}}
-@media(max-width:440px){.owned-zone{margin-inline:-8px;padding-inline:8px}}
-
-/* Illustrated shop interior behind Billy; the counter and character remain live layers. */
-.billy-counter{background-image:linear-gradient(90deg,rgba(70,42,39,.04),rgba(70,42,39,0)),url('../assets/fishing/billy-shop-background.png');background-size:cover;background-position:center;background-repeat:no-repeat}
-.billy-portrait{filter:drop-shadow(0 0 3px #fff1d0) drop-shadow(7px 8px 0 #3e292d42)}
-.billy-speech{left:40%;top:48px;width:31%;background:#fff8e8f2}
-@media(max-width:720px){.billy-speech{left:39%;width:34%;font-size:11px!important}.billy-counter{background-position:48% center}}
-@media(max-width:440px){.billy-speech{left:42%;top:42px;width:45%;font-size:10px!important}.billy-counter{background-position:44% center}}
-
-/* Billy's sign keeps its storybook serif; the shop itself speaks in the game's type. */
-.shop-sign span,.shop-sign strong,.shop-sign small{font-family:Georgia,'Times New Roman',serif}
-#tackle-view .billy-speech,#tackle-view .wood-counter,#tackle-view .shop-heading p,#tackle-view .shop-heading h3,#tackle-view .shop-card h4,#tackle-view .shop-card small,#tackle-view .odds summary{font-family:inherit!important}
-.fishing-shell button.billy-portrait{overflow:visible;min-height:0;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer}
-.fishing-shell button.billy-portrait:hover{background:transparent}
-.fishing-shell button.billy-portrait:focus-visible{outline-offset:5px}
-.billy-reaction{position:absolute;z-index:6;top:-7px;left:53%;display:grid;width:34px;height:34px;place-items:center;color:#fff8e8;background:#c4778d;border:3px solid #304e60;border-radius:50% 50% 50% 8px;box-shadow:3px 4px 0 #304e6030;font-size:22px;font-weight:800;line-height:1;opacity:0;transform:translate(-50%,10px) rotate(-8deg) scale(.55);pointer-events:none}
-.billy-reaction.is-heart{width:30px;height:30px;background:#cf7f98;font-size:15px}
-.billy-reaction.is-visible{animation:billy-surprise 2s ease-out forwards}
-@keyframes billy-surprise{0%{opacity:0;transform:translate(-50%,10px) rotate(-8deg) scale(.55)}12%,70%{opacity:1;transform:translate(-50%,-9px) rotate(4deg) scale(1)}100%{opacity:0;transform:translate(-50%,-24px) rotate(-3deg) scale(.85)}}
-@media(prefers-reduced-motion:reduce){.billy-reaction.is-visible{animation:billy-surprise 2s linear forwards!important}}
-
-/* A softer paper speech bubble without the previous blue comic outline. */
-#tackle-view .billy-speech{border:0;background:#fffdf8;box-shadow:4px 5px 0 rgba(61,53,64,.16)}
-#tackle-view .billy-speech:after{left:-18px;bottom:15px;border:9px solid transparent;border-right-color:#fffdf8}
+@media (max-width:840px) {
+  .fishing-shell .collection-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .fishing-shell .shop-grid, .fishing-shell .shop-grid.compact { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fishing-shell .billy-counter { height:350px; }
+  .fishing-shell button.billy-portrait { left:3%; width:232px; height:228px; }
+  .fishing-shell .billy-speech { right:5%; width:46%; }
+}
+@media (max-width:640px) {
+  .fishing-shell { margin-top:16px; padding-inline:16px; }
+  .fishing-shell .fishing-toolbar { gap:14px; margin-bottom:20px; }
+  .fishing-shell .view-switch { display:grid; grid-template-columns:auto 1fr auto; width:100%; gap:7px; }
+  .fishing-shell .view-switch button { padding:10px 9px; font-size:15px; }
+  .fishing-shell .utility-controls { margin-left:auto; }
+  .fishing-shell .fishing-console { padding:17px 16px 8px; }
+  .fishing-shell .action-row { gap:16px; }
+  .fishing-shell .session-stats { gap:18px; }
+  .fishing-shell .cast-button { min-width:155px; padding-inline:15px; }
+  .fishing-shell .console-bottom { align-items:flex-start; }
+  .fishing-shell .console-bottom>span { padding-top:10px; }
+  .fishing-shell .tutorial { align-items:flex-start; flex-direction:column; gap:16px; padding:18px; }
+  .fishing-shell .collection-grid { gap:9px; }
+  .fishing-shell .collection-top { margin-top:24px; }
+  .fishing-shell #tackle-view { padding:12px 14px 0; }
+  .fishing-shell .billy-counter { margin-inline:-14px; background-position:44% center; }
+  .fishing-shell .shop-sign { padding:10px 22px 12px; }
+  .fishing-shell .shop-sign strong { font-size:29px; }
+  .fishing-shell .shop-heading { align-items:flex-start; flex-direction:column; padding-top:25px; }
+  .fishing-shell .shop-grid { gap:13px; }
+  .fishing-shell .shop-card { padding:12px; }
+  .fishing-shell .shop-card h4 { font-size:23px; }
+  .fishing-shell .owned-zone { margin-inline:-14px; padding-inline:14px; }
+  .fishing-shell .wood-counter { padding-inline:16px; }
+  .fishing-shell .tackle-grid { grid-template-columns:1fr; }
+}
+@media (max-width:520px) {
+  .fishing-shell .collection-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .fishing-shell .game-frame { border-width:3px; }
+  .fishing-shell .fishing-console { border-width:3px; }
+  .fishing-shell .status-row { align-items:flex-start; }
+  .fishing-shell .status-row p { font-size:16px; }
+  .fishing-shell .action-row { flex-wrap:wrap; gap:16px; }
+  .fishing-shell .session-stats { flex:1; justify-content:space-between; gap:14px; }
+  .fishing-shell .cast-button { width:100%; }
+  .fishing-shell .console-bottom { flex-wrap:wrap; gap:2px 14px; }
+  .fishing-shell .console-bottom button { margin-left:auto; }
+  .fishing-shell .fight-summary { flex-wrap:wrap; gap:10px; }
+  .fishing-shell .fight-beats { gap:5px; }
+  .fishing-shell .fight-beats span { min-width:0; padding:5px 9px; }
+  .fishing-shell .line-strength { margin-left:auto; }
+  .fishing-shell .timing-label { flex-wrap:wrap; gap:3px 12px; }
+  .fishing-shell #timing-cue { margin-left:auto; }
+  .fishing-shell .catch-reveal { top:auto; bottom:8px; left:50%; width:calc(100% - 18px); padding:9px 12px; transform:translateX(-50%); }
+  .fishing-shell .catch-reveal img { float:left; width:58px; height:58px; margin:6px 10px 3px 0; }
+  .fishing-shell .catch-reveal h2 { margin-bottom:4px; font-size:23px; }
+  .fishing-shell .catch-reveal p { font-size:14px; line-height:1.35; }
+  .fishing-shell .catch-reveal #reveal-stats { margin-top:5px; }
+  .fishing-shell .catch-reveal:not([hidden]), .fishing-shell .catch-reveal.rare:not([hidden]) { animation:none; }
+  .fishing-shell #empty-tank { top:35%; font-size:14px; }
+  .fishing-shell .aquarium-hint { text-align:left; }
+  .fishing-shell .shop-grid, .fishing-shell .shop-grid.compact { grid-template-columns:1fr; gap:17px; }
+  .fishing-shell .shop-card { padding:16px; }
+  .fishing-shell .shop-item-icon { min-height:112px; }
+  .fishing-shell .shop-card h4 { font-size:26px; }
+  .fishing-shell .billy-counter { height:356px; }
+  .fishing-shell button.billy-portrait { left:0; bottom:70px; width:185px; height:210px; }
+  .fishing-shell .billy-speech { top:61px; right:12px; width:49%; padding:12px; font-size:14px; line-height:1.45; }
+  .fishing-shell .billy-speech::before { left:-10px; width:10px; height:12px; }
+  .fishing-shell .shop-sign { max-width:97%; padding-inline:18px; }
+  .fishing-shell .shop-sign strong { font-size:26px; }
+  .fishing-shell .shop-sign span { font-size:18px; }
+  .fishing-shell .wood-counter strong { font-size:14px; }
+  .fishing-shell dialog { padding:26px 20px; }
+}
+@media (max-width:380px) {
+  .fishing-shell { padding-inline:12px; }
+  .fishing-shell .view-switch { gap:5px; }
+  .fishing-shell .view-switch button { padding-inline:6px; font-size:14px; }
+  .fishing-shell .view-switch button span { display:block; margin:2px 0 0; }
+  .fishing-shell .collection-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fishing-shell .shop-sign { padding-inline:12px; }
+  .fishing-shell .shop-sign strong { font-size:24px; }
+  .fishing-shell button.billy-portrait { left:-14px; width:165px; }
+  .fishing-shell .billy-speech { right:10px; width:50%; padding:10px; }
+  .fishing-shell .shop-heading h3 { font-size:26px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .fishing-shell *, .fishing-shell *::before, .fishing-shell *::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; }
+  .fishing-shell .cast-button:hover:not(:disabled), .fishing-shell .cast-button:active:not(:disabled) { transform:none; }
+  .fishing-shell .billy-reaction.is-visible { opacity:1; transform:translate(-50%,-9px); }
+}

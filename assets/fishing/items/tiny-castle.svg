@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">tiny castle</title>
+  <rect x="6" y="57" width="53" height="3" fill="#2d4850" opacity=".14" />
+  <path d="M30 6H33V22H30Z" fill="#2d4850" />
+  <path d="M33 7H45V10H42V13H33Z" fill="#69b6aa" />
+  <rect x="34" y="8" width="6" height="2" fill="#c9e8db" />
+  <path d="M24 20H28V24H31V20H35V24H39V20H43V34H47V28H51V32H55V28H59V56H5V28H9V32H13V28H17V34H24Z" fill="#2d4850" />
+  <path d="M26 24H28V27H33V24H35V27H39V24H41V40H45V36H49V33H51V36H55V33H57V54H7V33H9V36H13V33H15V38H19V38H26Z" fill="#a9a4cd" />
+  <rect x="9" y="39" width="6" height="14" fill="#fff2cf" />
+  <rect x="49" y="39" width="6" height="14" fill="#fff2cf" />
+  <rect x="27" y="29" width="12" height="22" fill="#fff2cf" />
+  <path d="M28 44H31V40H36V44H39V55H28Z" fill="#2d4850" />
+  <rect x="31" y="44" width="5" height="10" fill="#b78e67" />
+  <rect x="32" y="45" width="1" height="8" fill="#e5bd69" />
+  <rect x="10" y="39" width="3" height="6" fill="#2d4850" />
+  <rect x="11" y="40" width="1" height="3" fill="#69b6aa" />
+  <rect x="50" y="39" width="3" height="6" fill="#2d4850" />
+  <rect x="51" y="40" width="1" height="3" fill="#69b6aa" />
+  <rect x="30" y="30" width="3" height="6" fill="#2d4850" />
+  <rect x="31" y="31" width="1" height="3" fill="#69b6aa" />
+  <rect x="17" y="43" width="7" height="2" fill="#75658e" />
+  <rect x="19" y="49" width="6" height="2" fill="#75658e" />
+  <rect x="40" y="45" width="7" height="2" fill="#75658e" />
+  <rect x="40" y="51" width="6" height="2" fill="#75658e" />
+  <rect x="27" y="37" width="4" height="2" fill="#75658e" />
+  <rect x="34" y="36" width="5" height="2" fill="#75658e" />
+  <rect x="8" y="51" width="6" height="2" fill="#75658e" />
+  <rect x="49" y="49" width="6" height="2" fill="#75658e" />
+  <rect x="5" y="55" width="54" height="3" fill="#2d4850" />
+  <rect x="8" y="54" width="18" height="2" fill="#e5bd69" />
+  <rect x="40" y="54" width="16" height="2" fill="#e5bd69" />
+</svg>

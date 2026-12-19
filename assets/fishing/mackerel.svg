@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges"><polygon points="5,14 2,10 2,22 6,19" fill="#304e60"/><polygon points="5,15 3,12 3,20 6,18" fill="#62bfb3"/><polygon points="6,14 10,12 24,12 28,15 27,19 10,20 6,18" fill="#304e60"/><rect x="9" y="14" width="17" height="4" fill="#62bfb3"/><rect x="11" y="13" width="12" height="1" fill="#fff5dc"/><rect x="23" y="15" width="2" height="3" fill="#304e60"/><rect x="23" y="15" width="1" height="1" fill="#fff5dc"/><rect x="22" y="19" width="3" height="1" fill="#ee8d82"/><polygon points="13,17 17,17 14,20" fill="#304e60"/><rect x="11" y="13" width="1" height="3" fill="#304e60"/><rect x="15" y="13" width="1" height="3" fill="#304e60"/><rect x="19" y="13" width="1" height="3" fill="#304e60"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">mackerel</title>
+  <path d="M18 28H14V24H12V20H8V16H4V24H6V28H10V34H8V38H6V42H4V50H8V46H12V42H14V38H20Z" fill="#233e47"/>
+  <path d="M6 20H8V24H12V28H16V32H12V30H8V26H6ZM12 36H16V38H12V42H8V46H6V42H8V38H12Z" fill="#3e7f83"/>
+  <path d="M24 26V22H26V18H30V12H34V20H36V24H40V26ZM26 40V44H30V48H34V42H38V40Z" fill="#233e47"/>
+  <path d="M28 24V20H30V18H32V22H34V24ZM30 42H32V46H30Z" fill="#69b6aa"/>
+  <path d="M16 28H24V24H34V22H44V24H50V28H54V30H58V32H60V36H56V38H52V40H44V44H32V42H24V40H16Z" fill="#233e47"/>
+  <path d="M18 30H26V26H36V24H44V26H50V30H54V32H58V34H54V36H50V38H44V42H32V40H26V38H18Z" fill="#69b6aa"/>
+  <path d="M20 34H34V32H46V30H50V32H54V36H48V38H42V40H32V38H24V36H20Z" fill="#c9e8db"/>
+  <path d="M28 38H40V36H48V34H54V36H48V38H42V40H32V40H28Z" fill="#fff6e4"/>
+  <path d="M24 28H28V30H30V34H28V32H26V30H24ZM30 26H34V28H36V32H34V30H32V28H30ZM38 26H40V28H42V32H40V30H38Z" fill="#233e47"/>
+  <path d="M22 30H24V32H22ZM36 24H40V26H36ZM30 34H32V36H30Z" fill="#e5bd69"/>
+  <path d="M42 30H44V34H46V36H44V38H42V36H40V34H42Z" fill="#3e7f83"/>
+  <path d="M34 34H40V36H38V42H34V40H32V36H34Z" fill="#233e47"/>
+  <path d="M34 36H38V38H36V40H34Z" fill="#6da4b9"/>
+  <rect x="48" y="28" width="6" height="6" fill="#e5bd69"/>
+  <rect x="50" y="28" width="4" height="4" fill="#233e47"/>
+  <rect x="50" y="28" width="2" height="2" fill="#fff6e4"/>
+  <path d="M54 36H58V38H52V40H50V38H54Z" fill="#233e47"/>
+</svg>
