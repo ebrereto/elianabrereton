@@ -48,12 +48,15 @@ repository or its history. GitHub Pages serves the repository root with
 Prepare changes on a separate branch, run the link checks, and review phone and desktop
 layouts before merging into `main`. GitHub Pages publishes the repository root.
 
-## Fishing
+## Arcade
 
-`fishing.html` is an original static fishing game. Its source page is
-`_source/pages/fishing.html`, styles are in `css/fishing.css`, and JavaScript modules
-are in `js/fishing/`. Original pixel sprites and the catch catalogue live in
-`assets/fishing/`. No external services or game engine are required.
+Open `arcade.html` for the Westwind EB-01. Old `fishing.html` links redirect to the
+fish title screen. See [the arcade guide](docs/arcade.md) for local preview,
+offline export, browser checks and steps to add another game.
+
+The fishing markup lives in `_source/includes/fish.html`, with styles in
+`css/fishing.css` and `css/arcade-fish.css`. Game modules live under
+`js/fishing/`. Pixel sprites and the catch catalogue live in `assets/fishing/`.
 
 Use space, click, or tap to cast, hook a bite, and stop the reeling marker in the
 striped target. Instructions open only through the how-to-play button. Sound effects
@@ -71,6 +74,7 @@ Run the dependency-free game checks with Node 22 or newer:
 
 ```sh
 node --experimental-default-type=module scripts/test-fishing.mjs
+node --experimental-default-type=module scripts/test-arcade.mjs
 ```
 
 These cover state transitions, timing boundaries, probability normalization, bait

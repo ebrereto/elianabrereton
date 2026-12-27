@@ -1,11 +1,26 @@
 export class FishingAudio {
-  constructor() { this.context = null; this.muted = true; }
+  constructor() { this.context = null; this.muted = true; this.sources = new Set(); }
+  setVolume(n) {
+    this.muted = !n;
+    this.level = n / 10;
+    if (this.muted) this.suspend();
+    if (this.bus) this.bus.gain.value = this.level;
+  }
+  track(source) {
+    this.sources.add(source);
+    source.onended = () => this.sources.delete(source);
+  }
   async unlock() {
     if (this.muted) return;
     try {
       const Audio = window.AudioContext || window.webkitAudioContext;
       if (!Audio) return;
-      this.context ||= new Audio();
+      if (!this.context) {
+        this.context = new Audio();
+        this.bus = this.context.createGain();
+        this.bus.gain.value = this.level;
+        this.bus.connect(this.context.destination);
+      }
       if (this.context.state === 'suspended') await this.context.resume();
     } catch { /* Sound is optional; browser audio restrictions never block play. */ }
   }
@@ -21,7 +36,7 @@ export class FishingAudio {
       gain.gain.setValueAtTime(.001, start);
       gain.gain.linearRampToValueAtTime(.055, start + .025);
       gain.gain.exponentialRampToValueAtTime(.001, start + .34);
-      oscillator.connect(gain).connect(this.context.destination);
+      this.track(oscillator); oscillator.connect(gain).connect(this.bus);
       oscillator.start(start); oscillator.stop(start + .35);
       return;
     }
@@ -37,8 +52,12 @@ export class FishingAudio {
       const start = this.context.currentTime + index * .09;
       oscillator.type = 'sine'; oscillator.frequency.value = frequency;
       gain.gain.setValueAtTime(0, start); gain.gain.linearRampToValueAtTime(.045, start + .01); gain.gain.exponentialRampToValueAtTime(.001, start + .18);
-      oscillator.connect(gain).connect(this.context.destination); oscillator.start(start); oscillator.stop(start + .2);
+      this.track(oscillator); oscillator.connect(gain).connect(this.bus); oscillator.start(start); oscillator.stop(start + .2);
     });
   }
-  suspend() { this.context?.suspend().catch(() => {}); }
+  suspend() {
+    for (const source of this.sources) source.stop();
+    this.sources.clear();
+    this.context?.suspend().catch(() => {});
+  }
 }

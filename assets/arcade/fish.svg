@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 44" shape-rendering="crispEdges" aria-hidden="true">
+  <defs>
+    <path id="letters" d="M6 35V21H3V15H6V9H8V7H10V5H21V11H16V13H14V15H20V21H14V35Z
+      M24 15H32V35H24Z
+      M36 35V29H48V27H39V25H36V18H38V16H40V15H55V21H44V23H53V25H56V32H54V34H52V35Z
+      M60 35V5H68V17H70V15H79V17H81V19H83V35H75V22H70V24H68V35Z"/>
+  </defs>
+  <g stroke="#152944" stroke-width="4" fill="#152944">
+    <use href="#letters" y="5"/>
+    <use href="#letters" y="2"/>
+    <use href="#letters"/>
+  </g>
+  <use href="#letters" y="2" fill="#e6a475"/>
+  <use href="#letters" fill="#fff6d9"/>
+  <path fill="#fff" d="M11 5H21V7H11ZM24 15H32V17H24ZM40 15H55V17H40ZM60 5H68V7H60ZM70 15H79V17H70Z"/>
+  <path fill="#152944" d="M26 0H30V3H33V5H35V11H33V13H31V15H25V13H23V11H21V5H23V3H26Z"/>
+  <path fill="#fff7dc" d="M23 8H33V10H31V12H25V10H23Z"/>
+  <path fill="#ee6664" d="M23 8V6H25V5H31V6H33V8Z"/>
+  <path fill="#fff" d="M25 5H28V7H25Z"/>
+</svg>
