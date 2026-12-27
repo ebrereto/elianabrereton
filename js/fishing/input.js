@@ -2,7 +2,7 @@ export function bindInput({ canvas, button, action, isActive, pause }) {
   button.addEventListener('click', action);
   canvas.addEventListener('click', action);
   document.addEventListener('keydown', event => {
-    if (!isActive()) return;
+    if (!isActive() || event.defaultPrevented || event.target.closest('.fascia, header, footer')) return;
     const target = event.target;
     // Menus and form controls keep their native keyboard behavior.
     const typing = target.closest('input,select,textarea,summary,dialog,a');

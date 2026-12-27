@@ -11,7 +11,7 @@ SOURCE = ROOT / '_source'
 # Set to True and rebuild to restore both blog pages and the navigation link.
 BLOG_ENABLED = False
 PAGES = {
-    'fishing': ('Fishing | Eliana Brereton', 'A little place to fish. A cozy original fishing game.', '/fishing.html', 'play'),
+    'arcade': ('Arcade | Eliana Brereton', 'A little Westwind television. Play fish in my arcade.', '/arcade.html', 'arcade'),
     'index': ('Eliana Brereton - Portfolio', 'Recruiter at PostHog with a research background in AI ethics. Explore my work, research, and interests.', '/', ''),
     'work': ('Work | Eliana Brereton', 'Selected recruiting and accessibility work, followed by my professional history.', '/work.html', 'work'),
     'research': ('Research | Eliana Brereton', 'Research into AI ethics, algorithmic hiring, and AI-generated interview assessments. Papers, results, and figures.', '/research.html', 'research'),
@@ -22,7 +22,7 @@ BLOG_PAGES = {
     'blog': ('Blog | Eliana Brereton', 'Notes on building, technology, research, and the occasional tiny fishing game.', '/blog.html', 'blog'),
     'blog-fishing-game': ('I put a fishing game on my portfolio | Eliana Brereton', 'How a small browser game became an aquarium, an economy, and a tackle shop run by a grumpy sailor cat.', '/blog-fishing-game.html', 'blog'),
 }
-ALIASES = {'projects.html': '/research.html', 'work-experience.html': '/work.html', 'education.html': '/about.html#education', 'now.html': '/about.html#outside-work', 'contact.html': '/#contact'}
+ALIASES = {'fishing.html': '/arcade.html#fish', 'projects.html': '/research.html', 'work-experience.html': '/work.html', 'education.html': '/about.html#education', 'now.html': '/about.html#outside-work', 'contact.html': '/#contact'}
 
 def build(publish_blog=BLOG_ENABLED):
     template = (SOURCE / 'template.html').read_text(encoding='utf-8')
@@ -41,10 +41,23 @@ def build(publish_blog=BLOG_ENABLED):
         # User preference applies to page metadata as well as visible prose.
         title = re.sub(r'(?<=\w)-(?=\w)', ' ', title).replace('—', '|').replace('–', '|')
         description = re.sub(r'(?<=\w)-(?=\w)', ' ', description).replace('—', ', ').replace('–', ', ')
-        values = {'title': escape(title), 'description': escape(description, quote=True), 'canonical': canonical, 'header': header, 'footer': footer, 'content': source.read_text(encoding='utf-8'), 'body_class': slug, 'page_assets': '<link rel="stylesheet" href="./css/fishing.css?v=20261219-fish-refresh"><script type="module" src="./js/fishing/main.js?v=20261219-fish-refresh"></script>' if slug == 'fishing' else ''}
+        content = source.read_text(encoding='utf-8')
+        assets = ''
+        if slug == 'arcade':
+            games = (SOURCE / 'includes/games.html').read_text(encoding='utf-8')
+            games = re.sub(r'{{panel:([a-z0-9-]+)}}', lambda m:
+                           (SOURCE / 'includes' / (m[1] + '.html')).read_text(encoding='utf-8'), games)
+            content = content.replace('{{game_panels}}', games)
+            assets = ('  <link rel="stylesheet" href="./css/fishing.css?v=20261227">\n'
+                      '  <link rel="stylesheet" href="./css/arcade.css">\n'
+                      '  <link rel="stylesheet" href="./css/arcade-fish.css">\n'
+                      '  <script type="module" src="./js/arcade/console.js"></script>')
+        values = {'title': escape(title), 'description': escape(description, quote=True),
+                  'canonical': canonical, 'header': header, 'footer': footer, 'content': content,
+                  'body_class': slug, 'page_assets': assets}
         for key, value in values.items():
             page = page.replace('{{' + key + '}}', value)
-        for name in ('work', 'research', 'blog', 'about', 'play'):
+        for name in ('work', 'research', 'blog', 'about', 'arcade'):
             page = page.replace('{{' + name + '_current}}', 'aria-current="page"' if active == name else '')
         (ROOT / (slug + '.html')).write_text(page, encoding='utf-8')
     # Replace published content too, so an old generated page cannot remain live.

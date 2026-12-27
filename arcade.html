@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arcade | Eliana Brereton</title>
+  <meta name="description" content="A little Westwind television. Play fish in my arcade.">
+  <meta name="author" content="Eliana Brereton">
+  <link rel="canonical" href="https://eliana.brereton.me/arcade.html">
+  <meta property="og:title" content="Arcade | Eliana Brereton">
+  <meta property="og:description" content="A little Westwind television. Play fish in my arcade.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eliana.brereton.me/arcade.html">
+  <link rel="icon" type="image/png" href="./img/flower-favicon.png?v=20261022-flower">
+  <link rel="stylesheet" href="./css/site.css?v=20261226-homepage-trim">
+  <script src="./js/site.js" defer></script>
+  <link rel="stylesheet" href="./css/fishing.css?v=20261227">
+  <link rel="stylesheet" href="./css/arcade.css">
+  <link rel="stylesheet" href="./css/arcade-fish.css">
+  <script type="module" src="./js/arcade/console.js"></script>
+</head>
+<body class="page-arcade">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="wordmark" href="./" aria-label="Eliana Brereton, home">eliana brereton<span aria-hidden="true">.</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" hidden>Menu <span aria-hidden="true">+</span></button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="./work.html" >Work</a>
+      <a href="./research.html" >Research</a>
+      <a href="./about.html" >About</a>
+      <a href="./arcade.html" aria-current="page">Arcade</a>
+      <a class="resume-link" href="./img/web_resume_2026.pdf">Résumé <span class="file-label">PDF</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><h1 class="sr-only">Westwind arcade</h1>
+<div class="television" id="westwind" data-mode="boot">
+  <div class="cabinet">
+    <div class="bezel">
+      <div class="glass" id="glass">
+        <div class="picture" id="picture">
+          <button class="ident" id="boot" aria-label="Westwind. Skip startup">
+            <canvas id="boot-art" width="216" height="128" aria-hidden="true"></canvas>
+          </button>
+          <section class="library" id="library" aria-label="Select a game" hidden>
+            <div class="bay" aria-hidden="true"></div>
+            <div class="system-bar">
+              <time id="calendar"></time>
+              <div class="system-info">
+                <button id="speaker" aria-label="Sound" aria-pressed="false" title="Toggle sound">
+                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="waves" d="M16 9Q19 12 16 15M19 6Q25 12 19 18"/><path class="cross" d="M16 10L21 15M21 10L16 15"/></svg>
+                </button>
+                <time id="clock"></time>
+              </div>
+            </div>
+            <div id="games" class="games"></div>
+          </section>
+          <section id="preview" class="preview" aria-label="Game preview" hidden>
+            <div id="sleeve"></div>
+            <div class="launch">
+              <h2 id="game-title" class="sr-only"></h2>
+              <p id="tagline"></p>
+              <div class="launch-buttons">
+                <button id="play"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg>play</button>
+                <button id="menu-return">back to menu</button>
+              </div>
+              <p id="progress" hidden></p>
+            </div>
+          </section>
+          <div id="player" hidden><div id="fish" class="game-panel" hidden><div class="fishing-shell" id="fishing-app">
+  <h2 class="sr-only">fish</h2>
+  <div class="fishing-toolbar">
+    <div class="view-switch" role="group" aria-label="game screens">
+      <button type="button" data-view="fish" aria-pressed="true">fish</button>
+      <button type="button" data-view="aquarium" aria-pressed="false">aquarium <span id="collection-count">0/24</span></button>
+      <button type="button" data-view="tackle" aria-pressed="false">tackle shop</button>
+    </div>
+    <div class="utility-controls">
+      <button type="button" id="pause" aria-pressed="false">pause</button>
+      <button type="button" id="options" aria-label="Game settings" title="Game settings"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6H6M10 6H21M3 12H14M18 12H21M3 18H8M12 18H21"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg></button>
+    </div>
+  </div>
+  <p id="save-warning" class="notice" role="status" hidden></p>
+  <div id="game-content">
+  <section id="fish-view" aria-label="fishing dock">
+    <div class="game-frame" id="game-frame">
+      <canvas id="dock" width="384" height="216" tabindex="0" aria-label="fishing dock. press space or use the action button below to cast, hook, and reel.">Use the action button below to play. The fishing status and timing target also appear as text.</canvas>
+      <div id="pause-overlay" class="pause-overlay" hidden><p>take your time.</p><button type="button" id="resume">resume fishing</button></div>
+      <div id="reveal" class="catch-reveal" hidden>
+        <span id="reveal-tag" class="reveal-tag"></span>
+        <img id="reveal-sprite" alt="" width="96" height="96">
+        <h2 id="reveal-name"></h2><p id="reveal-description"></p><span id="reveal-stats"></span>
+      </div>
+    </div>
+    <div class="meter-panel">
+      <div id="timing" class="timing" hidden>
+        <div class="fight-summary">
+          <div class="fight-beats" aria-label="fishing progress"><span id="beat-hook">hook</span><span id="beat-fight">fight</span><span id="beat-land">land</span></div>
+          <div class="line-strength" aria-label="line strength"><span>line</span><span id="line-pips" aria-live="polite">● ● ●</span></div>
+        </div>
+        <div class="timing-label"><span id="timing-instruction">stop inside the striped zone</span><span id="timing-cue">keep going</span></div>
+        <div class="meter" role="meter" aria-label="reeling marker" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="moving toward the target" id="meter">
+          <div id="target-zone" class="target-zone"><span class="perfect-zone" aria-hidden="true"></span><span aria-hidden="true">✓</span></div><div id="marker" class="marker" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p id="dock-hint">space, click, or tap <span aria-hidden="true">·</span> <span id="equipped">driftwood rod</span></p>
+    </div>
+    <div class="fishing-console">
+      <div class="status-row"><p id="game-status" role="status" aria-live="polite">getting the dock ready…</p><span id="catch-value" class="catch-value"></span></div>
+      <div class="action-row"><div class="session-stats"><span>session <strong id="session-score">0</strong></span><span>best <strong id="best-score">0</strong></span><span>shells <strong id="coin-total">0</strong></span></div><button id="action" class="cast-button" type="button" disabled>loading…</button></div>
+      <button type="button" id="help" aria-haspopup="dialog" aria-controls="tutorial">how to play</button>
+    </div>
+  </section>
+  <section id="aquarium-view" aria-label="aquarium" hidden>
+    <div class="tank-frame"><canvas id="aquarium" tabindex="0" role="button" width="384" height="180" aria-label="your caught fish and creatures swimming in an aquarium. tap a swimming friend or press enter to pet one."></canvas><p id="empty-tank">one tiny snail is keeping watch. catch it a friend?</p><p class="aquarium-hint">tap a swimming friend to say hello ♡</p></div>
+    <p id="aquarium-status" class="sr-only" role="status" aria-live="polite"></p>
+    <div class="collection-top"><h3><button type="button" id="jump-collection" aria-controls="collection-grid">your catches <span id="discovery-total">0 / 24</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg></button></h3><div role="group" aria-label="filter collection" class="collection-filters"><button type="button" data-filter="all" aria-pressed="true">all</button><button type="button" data-filter="living" aria-pressed="false">swimming</button><button type="button" data-filter="shelf" aria-pressed="false">the shelf</button></div></div>
+    <div id="collection-grid" class="collection-grid"></div>
+  </section>
+  <section id="tackle-view" aria-label="tackle" hidden>
+    <div class="shop-sign"><span>billy's</span><strong>tackle &amp; trinkets</strong></div>
+    <div class="billy-counter">
+      <button class="billy-portrait" id="pet-billy" type="button" aria-label="say hello to billy the shopkeeper"><img loading="lazy" src="./assets/fishing/billy-pixel.png" width="1199" height="1312" alt="billy, a grumpy tabby sailor cat in pixel art, greeting you with one raised paw"><span class="billy-reaction" id="billy-reaction" aria-hidden="true">!</span></button>
+      <p id="billy-says" class="billy-speech">oh. it's you. i've seen you 'round the beach. catch anything good?</p>
+      <p id="billy-status" class="sr-only" role="status" aria-live="polite"></p>
+      <div class="wood-counter"><strong><span aria-hidden="true">◉</span> <span id="shop-coins">0</span> shell coins</strong></div>
+    </div>
+    <div class="shop-heading"><div><h3>everyday tackle</h3></div><small>always in stock</small></div><div id="everyday-stock" class="shop-grid"></div>
+    <div class="shop-heading"><div><h3>billy's beach finds</h3></div><small>four new finds each day</small></div><div id="daily-stock" class="shop-grid"></div>
+    <div class="owned-zone"><div class="shop-heading owned-heading"><div><h3>your tackle &amp; decorations</h3></div></div><div id="owned-stock" class="shop-grid compact"></div></div>
+  </section>
+  </div>
+  <p id="unlock-message" class="unlock-message" role="status" hidden></p>
+  <dialog id="tutorial" aria-labelledby="how-title">
+    <h2 id="how-title">a little how-to</h2>
+    <p>cast with space, a click, or a tap. when the bobber plunges, hook it.</p>
+    <p>pull inside the striped zone through the fight, then land your catch with one last pull. aim for the centre to win back a point of line strength.</p>
+    <button type="button" id="dismiss-tutorial">got it</button>
+  </dialog>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <h2 id="settings-title">game settings</h2>
+    <button type="button" id="sound" aria-pressed="false">sound: off</button>
+    <button type="button" id="new-session">new session</button>
+    <button type="button" id="reset">reset progress</button>
+    <button type="button" id="done">done</button>
+  </dialog>
+  <dialog id="detail-dialog" aria-labelledby="detail-name"><button type="button" class="dialog-close" id="close-detail" aria-label="close catch details">×</button><div id="detail-content"></div></dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title"><h2 id="confirm-title"></h2><p id="confirm-copy"></p><div class="dialog-actions"><button type="button" id="cancel-confirm">keep playing</button><button type="button" id="accept-confirm" class="danger-button"></button></div></dialog>
+</div>
+</div>
+</div>
+          <output class="loading" id="loading" hidden></output>
+          <output class="volume" id="volume" hidden></output>
+        </div>
+        <section class="plate" id="plate" tabindex="-1" aria-label="Manufacturer information" hidden>
+          <div class="decal">
+            <img src="./assets/arcade/wordmark.svg" alt="Westwind">
+            <span>Colour television</span>
+            <svg aria-hidden="true" viewBox="0 0 124 92" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="5" width="116" height="78" rx="10"/><rect x="9" y="10" width="106" height="59" rx="7"/>
+              <rect x="13" y="14" width="98" height="51" rx="6"/><path d="M17 83V87H32V83M93 83V87H108V83M12 76H35M46 74H72M46 77H72M80 76H86M89 76H101"/>
+              <circle cx="109" cy="76" r="3"/>
+            </svg>
+            <div>Model EB-01<br>Serial 85-0727<br>Westwind Electronics<br>Designed in Ontario, Canada</div>
+            <button type="button" id="close-plate">close</button>
+          </div>
+        </section>
+        <noscript>Turn on JavaScript to play.</noscript>
+      </div>
+    </div>
+    <div class="fascia">
+      <button class="maker" id="maker" aria-label="About this Westwind television" aria-expanded="false" aria-controls="plate">
+        <img src="./assets/arcade/pine.svg" alt=""><img src="./assets/arcade/wordmark.svg" alt="Westwind">
+      </button>
+      <span class="model"><i></i>EB-01</span>
+      <div class="grille" aria-hidden="true"></div>
+      <div class="keys">
+        <button type="button" class="key" id="home" aria-label="Arcade home" title="Arcade home">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11L12 3L21 11M5 10V20H10V14H14V20H19V10"/></svg>
+        </button>
+        <div class="rocker" role="group" aria-label="Volume">
+          <button type="button" class="key" id="quieter" aria-label="Volume down" title="Volume down"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12H18"/></svg></button>
+          <span aria-hidden="true">VOL</span>
+          <button type="button" class="key" id="louder" aria-label="Volume up" title="Volume up"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12H18M12 6V18"/></svg></button>
+        </div>
+        <span class="led" aria-hidden="true"></span>
+        <button type="button" class="key" id="power" aria-pressed="true" title="Power" aria-label="Power">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2V11M7 5.5A8.6 8.6 0 1 0 17 5.5"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer" id="contact">
+  <div class="shell">
+    <div class="footer-top">
+      <div><h2 class="eyebrow">Connect with me:</h2></div>
+      <div class="contact-links">
+        <a class="email-link" href="mailto:eliana@brereton.me">eliana@brereton.me <span aria-hidden="true">↗</span></a>
+        <div class="social-links"><a href="https://www.linkedin.com/in/eliana-brereton-18495a205/">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/ebrereto">GitHub <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Eliana Brereton</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

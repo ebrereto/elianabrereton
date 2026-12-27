@@ -1,22 +1,45 @@
-import { catches, rods, living, spriteURL, discoveries, catchSize } from './catches.js?v=20261219-fish-refresh';
-import { everydayIds, dailyStock, itemById, owned, buy, toggleDecor, coinReward, billyLines } from './shop.js?v=20261219-fish-refresh';
-import { createStore, freshSave } from './save.js?v=20261026-billy';
-import { FishingGame } from './game.js?v=20261026-billy';
-import { FishingAudio } from './audio.js?v=20261027-billy-meow';
-import { Renderer, loadArt } from './renderer.js?v=20261219-fish-refresh';
+import { catches, rods, living, spriteURL, discoveries, catchSize } from './catches.js';
+import { everydayIds, dailyStock, itemById, owned, buy, toggleDecor, coinReward, billyLines } from './shop.js';
+import { createStore, freshSave } from './save.js';
+import { FishingGame } from './game.js';
+import { FishingAudio } from './audio.js';
+import { Renderer, loadArt } from './renderer.js';
 import { bindInput } from './input.js';
-import { renderCollection, showDetails } from './aquarium.js?v=20261219-fish-refresh';
-const $ = selector => document.querySelector(selector);
+import { renderCollection, showDetails } from './aquarium.js';
+
 const number = value => value.toLocaleString();
 
-export async function start() {
+// One instance per visit. The cabinet owns navigation, power and master volume.
+export async function start({ root, level, setLevel, toggleSound, navigate }) {
+  const $ = selector => root.querySelector(selector);
+  let active = false, raf = 0, last = 0, meterValue = -1;
+  // Top-layer dialogs are positioned relative to the viewport, including
+  // when the visitor has scrolled the page or rotated a phone.
+  const centreDialogs = () => {
+    const box = root.getBoundingClientRect();
+    root.style.setProperty('--dialog-x', box.left + box.width / 2 + 'px');
+    const header = document.querySelector('.site-header');
+    const headerEdge = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+    const top = Math.max(box.top, headerEdge);
+    const bottom = Math.min(box.bottom, window.innerHeight);
+    const height = Math.max(180, bottom - top);
+    root.style.setProperty('--dialog-y', Math.max(105, Math.min(innerHeight - 105, (top + bottom) / 2)) + 'px');
+    root.style.setProperty('--dialog-w', box.width - 38 + 'px');
+    root.style.setProperty('--dialog-h', height - 36 + 'px');
+  };
+  new ResizeObserver(centreDialogs).observe(root);
+  window.addEventListener('scroll', () => { if (active) centreDialogs(); }, {passive:true});
+  window.addEventListener('resize', () => { if (active) centreDialogs(); });
+  const content = $('#game-content');
   let storage;
   try { storage = window.localStorage; } catch { storage = { getItem() { throw Error(); }, setItem() { throw Error(); }, removeItem() { throw Error(); } }; }
   const store = createStore(storage, message => { $('#save-warning').textContent = message; $('#save-warning').hidden = false; });
   let save = store.load(), score = 0, view = 'fish', manualPaused = false, filter = 'all', time = 0, billyLine = -1, billyReactionTimer = null, billyPetted = false;
   let confirmAction = null, focusBeforeDialog = null;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const audio = new FishingAudio(); audio.muted = save.muted;
+  const audio = new FishingAudio();
+  save.muted = !level();
+  audio.setVolume(level());
   const renderer = new Renderer($('#dock'), $('#aquarium'), await loadArt());
   const persist = () => store.save(save);
   const game = new FishingGame(() => save, onState);
@@ -98,11 +121,11 @@ export async function start() {
       const rare = ['rare','secret'].includes(item.rarity);
       save.dryStreak = rare ? 0 : save.dryStreak+1;
       const shells=coinReward(item,{first,sizeRecord,perfect:perfectCatch});save.coins+=shells;
-      if (discoveries(save) === 8 && first) { $('#unlock-message').textContent += ' a special shell is now waiting somewhere in the water.';$('#unlock-message').hidden=false; }
+      if (discoveries(save) === 8 && first) { $('#unlock-message').textContent = 'a special shell is now waiting somewhere in the water.';$('#unlock-message').hidden=false; }
       $('#reveal-sprite').src = spriteURL(item.id);$('#reveal-sprite').alt = item.name;
       $('#reveal-name').textContent = item.name;$('#reveal-description').textContent = item.description;
       $('#reveal-tag').textContent = [first?'✦ new discovery!':null,sizeRecord?'↕ size record!':null,perfectCatch?'♥ perfect catch!':null,item.rarity].filter(Boolean).join(' · ');
-      $('#reveal-stats').textContent = `${size ? `${size.toFixed(1)} cm · `:''}+${item.value} points · +${shells} shell coins${first?' · discovery bonus':''}${perfectCatch?' · perfect bonus':''}`;
+      $('#reveal-stats').textContent = `${size ? `${size.toFixed(1)} cm · `:''}+${totalValue} points · +${shells} shell coins${first?' · discovery bonus':''}${perfectCatch?' · perfect bonus':''}`;
       $('#reveal').classList.toggle('rare',rare);
       $('#game-status').textContent = `${first?'a new little friend!':'a lovely little catch.'} ${item.name}.`;
       if(!living(item)) $('#game-status').textContent=`${first?'a new discovery!':'something for the shelf.'} ${item.name}.`;
@@ -114,24 +137,66 @@ export async function start() {
       $('#game-status').textContent=game.reason==='bite'?'it nibbled and wandered off. another cast?':game.reason==='line'?'the line went slack. a cheeky little escape.':'almost. it slipped free at the dock.';
     }
   }
+  const dialogOpen = () => root.querySelector('dialog[open]');
   function syncPause() {
-    const dialogOpen = Boolean($('dialog[open]'));
-    game.paused = manualPaused || document.hidden || view !== 'fish' || dialogOpen;
+    game.paused = !active || manualPaused || document.hidden || view !== 'fish' || Boolean(dialogOpen());
     $('#pause-overlay').hidden = !manualPaused;
-    $('#pause').textContent = manualPaused?'resume':'pause';$('#pause').setAttribute('aria-pressed',String(manualPaused));
+    $('#pause').textContent = manualPaused ? 'resume' : 'pause';
+    $('#pause').setAttribute('aria-pressed', String(manualPaused));
+    $('#pause').hidden = view !== 'fish';
     $('#action').disabled = game.paused || ['casting','waiting','reeling'].includes(game.state);
-    if(game.paused) audio.suspend();
+    if (game.paused) audio.suspend();
+    cancelAnimationFrame(raf);
+    if (active && !document.hidden && view !== 'tackle' && !dialogOpen()) {
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
   }
-  function pause() { manualPaused = !manualPaused;syncPause(); if(!manualPaused) audio.unlock(); }
-  function action() { audio.unlock();game.action(); }
-  bindInput({canvas:$('#dock'),button:$('#action'),action,isActive:()=>view==='fish'&&!$('dialog[open]'),pause});
-  $('#aquarium').addEventListener('click', event => {
-    const canvas = $('#aquarium'), bounds = canvas.getBoundingClientRect();
-    const item = renderer.petAquarium((event.clientX-bounds.left)*canvas.width/bounds.width,(event.clientY-bounds.top)*canvas.height/bounds.height,time);
-    if (!item) return;
-    audio.unlock().then(()=>audio.play('pet'));
-    $('#aquarium-status').textContent = `${item.name} loved that. tiny heart!`;
+  function pause() {
+    manualPaused = !manualPaused;
+    syncPause();
+    if (!manualPaused) audio.unlock();
+    (manualPaused ? $('#resume') : $('#dock')).focus({preventScroll:true});
+  }
+  function action() { audio.unlock(); game.action(); if (reduced.matches) redraw(); }
+  bindInput({ canvas:$('#dock'), button:$('#action'), action, pause,
+    isActive:() => active && view === 'fish' && !dialogOpen() });
+  document.addEventListener('keydown', event => {
+    if (!active || view === 'fish' || dialogOpen() || event.defaultPrevented || event.target.closest('header,footer,.fascia')) return;
+    if (event.key === 'Escape') navigate('play');
   });
+  let nextPet = 0;
+  function pet(x, y) {
+    const item = renderer.petAquarium(x, y, time);
+    if (!item) return;
+    if (reduced.matches) redraw();
+    audio.unlock().then(() => audio.play('pet'));
+    $('#aquarium-status').textContent = item.name + ' loved that. tiny heart!';
+  }
+  const tank = $('#aquarium');
+  tank.addEventListener('click', event => {
+    const bounds = tank.getBoundingClientRect();
+    if (event.detail === 0) {
+      const friends = renderer.tankFish;
+      if (!friends?.length) return;
+      const friend = friends[nextPet++ % friends.length];
+      pet(friend.x + 16, friend.y + 16);
+    } else {
+      pet((event.clientX - bounds.left) * tank.width / bounds.width,
+          (event.clientY - bounds.top) * tank.height / bounds.height);
+    }
+  });
+  tank.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      tank.click();
+    }
+  });
+  $('#jump-collection').onclick = () => {
+    content.scrollTo({ top:$('.collection-top').getBoundingClientRect().top -
+      content.getBoundingClientRect().top + content.scrollTop - 10,
+      behavior:reduced.matches ? 'instant' : 'smooth' });
+  };
   $('#pet-billy').addEventListener('click',()=>{
     audio.unlock().then(()=>audio.play('meow'));
     const reaction=$('#billy-reaction'), alreadyPetted=billyPetted;
@@ -142,36 +207,71 @@ export async function start() {
     $('#billy-status').textContent=alreadyPetted?'billy accepts the pet with a tiny heart.':'billy gives you a surprised little meow.';
     billyReactionTimer=setTimeout(()=>reaction.classList.remove('is-visible'),2000);
   });
-  $('#pause').addEventListener('click',pause);$('#resume').addEventListener('click',()=>{manualPaused=false;syncPause();audio.unlock();$('#action').focus();});
-  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) { manualPaused=true; } syncPause(); });
-  $('#sound').addEventListener('click',()=>{save.muted=!save.muted;audio.muted=save.muted;persist();stats();if(!save.muted)audio.unlock().then(()=>audio.play('hook'));});
-  $('#tutorial').hidden = true;
-  $('#dismiss-tutorial').addEventListener('click',()=>{$('#tutorial').hidden=true;$('#help').setAttribute('aria-expanded','false');$('#help').focus();});
-  $('#help').addEventListener('click',()=>{$('#tutorial').hidden=!$('#tutorial').hidden;$('#help').setAttribute('aria-expanded',String(!$('#tutorial').hidden));if(!$('#tutorial').hidden)$('#dismiss-tutorial').focus();});
-  document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{
-    const nextView=button.dataset.view, enteringShop=nextView==='tackle'&&view!=='tackle';view=nextView;
-    document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-    for(const name of ['fish','aquarium','tackle']) $(`#${name}-view`).hidden = name!==view;
-    if(view==='aquarium') renderCollection(save,filter,openDetail);
-    if(view==='tackle') {if(enteringShop){billyLine=(billyLine+1)%billyLines.length;$('#billy-says').textContent=billyLines[billyLine];}renderTackle();}
-    syncPause();if(view==='fish')audio.unlock();
-  }));
-  document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
-    filter=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));renderCollection(save,filter,openDetail);
+  $('#pause').addEventListener('click', pause);
+  $('#resume').addEventListener('click', pause);
+  document.addEventListener('visibilitychange', () => {
+    if (!active) return;
+    if (document.hidden && view === 'fish') manualPaused = true;
+    syncPause();
+  });
+  $('#sound').addEventListener('click', toggleSound);
+  $('#dismiss-tutorial').onclick = () => $('#tutorial').close();
+  $('#done').onclick = () => $('#settings').close();
+  function openPanel(id, trigger) {
+    focusBeforeDialog = trigger;
+    $(id).showModal();
+    syncPause();
+  }
+  $('#help').onclick = () => openPanel('#tutorial', $('#help'));
+  $('#options').onclick = () => openPanel('#settings', $('#options'));
+  for (const button of root.querySelectorAll('[data-view]')) {
+    button.onclick = () => navigate(button.dataset.view === 'fish' ? 'play' : button.dataset.view);
+  }
+  function selectView(next) {
+    const enteringShop = next === 'tackle' && view !== 'tackle';
+    const changed = view !== next;
+    view = next;
+    root.dataset.viewing = view;
+    for (const button of root.querySelectorAll('[data-view]'))
+      button.setAttribute('aria-pressed', String(button.dataset.view === view));
+    for (const name of ['fish','aquarium','tackle']) $('#' + name + '-view').hidden = name !== view;
+    if (changed) content.scrollTop = 0;
+    if (view === 'aquarium') renderCollection(save, filter, openDetail);
+    if (view === 'tackle') {
+      if (enteringShop) {
+        billyLine = (billyLine + 1) % billyLines.length;
+        $('#billy-says').textContent = billyLines[billyLine];
+      }
+      renderTackle();
+    }
+    syncPause();
+    if (view === 'fish' && !manualPaused) audio.unlock();
+    const target = view !== 'fish' ? $('[data-view="' + view + '"]') : manualPaused ? $('#resume') : $('#dock');
+    target.focus({preventScroll:true});
+  }
+  root.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
+    filter=button.dataset.filter;root.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));renderCollection(save,filter,openDetail);
   }));
   function openDetail(item) { focusBeforeDialog=document.activeElement;showDetails(item,save);syncPause(); }
   $('#close-detail').addEventListener('click',()=>$('#detail-dialog').close());
   function confirm(title,copy,label,callback) {
-    focusBeforeDialog=document.activeElement;confirmAction=callback;$('#confirm-title').textContent=title;$('#confirm-copy').textContent=copy;$('#accept-confirm').textContent=label;$('#confirm-dialog').showModal();$('#cancel-confirm').focus();syncPause();
+    $('#settings').close();
+    focusBeforeDialog=$('#options');confirmAction=callback;$('#confirm-title').textContent=title;$('#confirm-copy').textContent=copy;$('#accept-confirm').textContent=label;$('#confirm-dialog').showModal();$('#cancel-confirm').focus();syncPause();
   }
-  for(const dialog of document.querySelectorAll('dialog')) dialog.addEventListener('close',()=>{syncPause();focusBeforeDialog?.focus();});
+  for (const dialog of root.querySelectorAll('dialog')) dialog.addEventListener('close', () => {
+    syncPause();
+    if (active && !dialogOpen()) {
+      focusBeforeDialog?.focus({preventScroll:true});
+      if (!game.paused) audio.unlock();
+    }
+  });
   $('#cancel-confirm').addEventListener('click',()=>$('#confirm-dialog').close());
   $('#accept-confirm').addEventListener('click',()=>{confirmAction?.();confirmAction=null;$('#confirm-dialog').close();});
   $('#new-session').addEventListener('click',()=>confirm('a fresh little session?','your session score returns to zero. your best score, aquarium, and tackle all stay.','new session',()=>{score=0;game.reset();stats();}));
   $('#reset').addEventListener('click',()=>confirm('reset all progress?','this clears your aquarium, collection, tackle unlocks, best score, and settings in this browser. it cannot be undone.','reset everything',()=>{
     if(!store.reset())return;
-    save=freshSave();score=0;audio.muted=true;manualPaused=false;game.reset();stats();renderCollection(save,filter,openDetail);renderTackle();
-    $('#tutorial').hidden=true;$('#help').setAttribute('aria-expanded','false');$('#unlock-message').hidden=true;$('#save-warning').hidden=true;
+    save=freshSave();score=0;setLevel(0, false);manualPaused=false;game.reset();stats();renderCollection(save,filter,openDetail);renderTackle();
+    $('#unlock-message').hidden=true;$('#save-warning').hidden=true;
   }));
   function renderTackle() {
     const shelf = (target, items) => {
@@ -253,10 +353,11 @@ export async function start() {
     shelf($('#owned-stock'), save.owned.map(id => itemById[id]).filter(item => item && item.price > 0));
   }
   stats();onState('idle');syncPause();
-  let last=performance.now(),meterValue=-1;
+
   function frame(now) {
     const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
-    if(!document.hidden&&!manualPaused&&!$('dialog[open]')) time+=dt;
+    if (!active || document.hidden || dialogOpen()) return;
+    if (!manualPaused || view !== 'fish') time += dt;
     game.update(dt);
     if(view==='fish') {
       renderer.dock(game,save,time,reduced.matches);
@@ -271,7 +372,39 @@ export async function start() {
         if(value!==meterValue) {meterValue=value;$('#meter').setAttribute('aria-valuenow',String(value));$('#meter').setAttribute('aria-valuetext',`${value} percent, ${perfect?'perfect pull':inside?'inside target':'outside target'}`);}
       }
     } else if(view==='aquarium') renderer.tank(save,time,reduced.matches);
-    requestAnimationFrame(frame);
+    if (view === 'fish' && (manualPaused || (reduced.matches && ['idle','escaped','caught'].includes(game.state)))) return;
+    if (view === 'aquarium' && reduced.matches && !renderer.pet) return;
+    raf = requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  reduced.addEventListener('change', syncPause);
+  // Restart a dormant reduced-motion dock when a cast begins.
+  function redraw() {
+    if (!active || document.hidden) return;
+    cancelAnimationFrame(raf);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+  return {
+    activate(route) {
+      active = true;
+      centreDialogs();
+      for (const dialog of root.querySelectorAll('dialog[open]')) dialog.close();
+      selectView(route === 'play' ? 'fish' : route);
+    },
+    pause() {
+      active = false;
+      if (!['idle', 'escaped', 'caught'].includes(game.state)) manualPaused = true;
+      for (const dialog of root.querySelectorAll('dialog[open]')) dialog.close();
+      clearTimeout(billyReactionTimer);
+      $('#billy-reaction').classList.remove('is-visible');
+      syncPause();
+    },
+    setVolume(n) {
+      audio.setVolume(n);
+      if (save.muted === !n) return;
+      save.muted = !n;
+      stats();
+      persist();
+    }
+  };
 }

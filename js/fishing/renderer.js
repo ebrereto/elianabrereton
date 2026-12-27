@@ -1,4 +1,4 @@
-import { catches, shopItems, spriteURL, living, totalCaught } from './catches.js?v=20261219-fish-refresh';
+import { catches, shopItems, spriteURL, living, totalCaught } from './catches.js';
 
 const INK = '#263f50';
 const CREAM = '#fff5dc';

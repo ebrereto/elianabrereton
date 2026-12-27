@@ -1,0 +1,201 @@
+/* The cabinet supplies the outer border. Only the collection and stock scroll. */
+#fishing-app {
+  position:relative; width:100%; max-width:none; height:100%; margin:0; padding:0;
+  display:flex; flex-direction:column; background:var(--f-cream);
+  font-size:clamp(14px,1.9cqw,18px);
+}
+#game-content { flex:1; min-height:0; overflow:auto; scrollbar-width:thin; scrollbar-color:#86a5a0 transparent; scroll-padding:10px }
+#fishing-app:has(dialog[open])::after {
+  content:''; position:absolute; inset:0; background:#233e4799; z-index:9;
+}
+#fishing-app button:focus-visible,#fishing-app canvas:focus-visible { outline:3px solid #b54939; outline-offset:1px }
+#fishing-app canvas:focus-visible { outline-offset:-5px }
+#fishing-app .fishing-toolbar {
+  margin:0; padding:0 3.7cqw; gap:1cqw; height:max(49px,7.35cqw); flex:none;
+  background:#fff6e4; border-bottom:2px solid var(--f-ink); flex-wrap:nowrap;
+}
+#fishing-app .view-switch,#fishing-app .utility-controls {
+  display:flex; gap:.7cqw; width:auto; flex-wrap:nowrap; align-items:center; margin:0;
+}
+#fishing-app .fishing-toolbar button {
+  background:none; border:1.5px solid transparent; min-height:36px; font-size:clamp(14px,1.9cqw,18px);
+  padding:.6cqw 1.35cqw; box-shadow:none; border-radius:6px; white-space:nowrap;
+}
+#fishing-app .fishing-toolbar button:hover:not([aria-pressed=true]) { background:#e8e7d6 }
+#fishing-app .view-switch [aria-pressed=true] { background:var(--f-blue); color:var(--f-cream) }
+#fishing-app #collection-count { display:inline; font-size:.86em; margin-left:.35cqw }
+#fishing-app #options { display:grid; place-items:center; padding:.4cqw; width:40px }
+#options svg { width:22px }
+#fishing-app #pause { border-color:var(--f-line) }
+
+/* A stationary action button, with a reserved space for the timing bar. */
+#fish-view { min-height:100%; display:grid; grid-template-columns:75% 25%; grid-template-rows:auto 1fr; grid-template-areas:'scene console' 'meter console' }
+#fishing-app .game-frame { grid-area:scene; border:0; border-radius:0; align-self:start }
+#fishing-app .game-frame canvas { border-radius:0 }
+#fishing-app .fishing-console {
+  grid-area:console; display:flex; flex-direction:column; align-items:stretch; justify-content:space-between;
+  padding:2.1cqw 2.4cqw 1.65cqw; background:#fcf2dc; box-shadow:none; gap:1cqw;
+  border:0; border-left:2px solid var(--f-ink); border-radius:0;
+}
+#fishing-app .status-row { display:block; min-height:4.5em }
+#fishing-app #game-status { font:620 clamp(14px,1.93cqw,19px)/1.32 var(--f-body); letter-spacing:-.01em }
+#fishing-app .catch-value { display:block; margin-top:.42em; font-size:.85em }
+#fishing-app .action-row { flex:1; display:flex; flex-direction:column; align-items:stretch; flex-wrap:nowrap; gap:1.4cqw; margin:0 }
+#fishing-app .session-stats { flex:1; flex-direction:column; justify-content:center; gap:0; font-size:clamp(13px,1.86cqw,18px) }
+#fishing-app .session-stats span { flex-direction:row; align-items:center; justify-content:space-between; border-top:1px solid #c4c8b4; padding:1.05cqw 0; gap:5px }
+#fishing-app .session-stats strong { font:680 clamp(17px,2.9cqw,30px)/1.2 var(--f-body); overflow-wrap:anywhere; text-align:right }
+#fishing-app .session-stats span:last-child strong { color:#8c5531 }
+#fishing-app #action {
+  min-width:0; width:100%; min-height:max(44px,6.4cqw); padding:.6cqw;
+  font:600 clamp(16px,2.6cqw,27px)/1.15 var(--f-heading); border-radius:5px;
+}
+#fishing-app #help { background:none; box-shadow:none; border:0; text-decoration:underline; text-underline-offset:3px; padding:0; min-height:34px; color:var(--f-blue); font-size:max(13px,1.72cqw) }
+.meter-panel { grid-area:meter; display:grid; place-items:center; background:#f7efda; border-top:2px solid var(--f-ink); padding:.7cqw 2.8cqw 1.2cqw }
+#fishing-app #dock-hint { font-size:max(14px,1.85cqw); color:#476064 }
+#timing:not([hidden]) + #dock-hint { display:none }
+#fishing-app #timing { margin:0; width:100% }
+#fishing-app .fight-summary,#fishing-app .timing-label { flex-wrap:nowrap; align-items:center; gap:6px; margin-bottom:.42cqw }
+#fishing-app .fight-beats { flex-wrap:nowrap; gap:4px }
+#fishing-app .fight-beats span { font-size:max(12px,1.57cqw); min-width:0; white-space:nowrap; padding:.22cqw .8cqw }
+#fishing-app .line-strength,#fishing-app .timing-label,#fishing-app #line-pips { font-size:max(12px,1.62cqw); line-height:1.22 }
+#fishing-app #timing-cue { white-space:nowrap }
+#fishing-app #meter { height:max(21px,3.1cqw) }
+#fishing-app .catch-reveal { width:min(86%,410px); padding:1.25cqw 2cqw }
+#fishing-app .catch-reveal img { width:9cqw; height:9cqw }
+#fishing-app .catch-reveal h2 { font-size:max(21px,3.25cqw); margin:0 0 .5cqw }
+#fishing-app .catch-reveal p { font-size:max(13px,1.8cqw) }
+#fishing-app #reveal-stats { margin-top:.55cqw; font-size:max(12px,1.5cqw) }
+#fishing-app .reveal-tag { font-size:max(12px,1.6cqw) }
+#fishing-app #unlock-message { position:absolute; inset:auto 25% 0 0; margin:0; z-index:3; text-align:center; padding:1cqw }
+#fishing-app #save-warning { margin:0; padding:5px 4cqw; line-height:1.2; font-size:13px; border-width:0 0 1px }
+
+/* Persistent tabs above a single scroll region for the tank and the shop. */
+#aquarium-view { padding-bottom:3cqw }
+#fishing-app .tank-frame { border:0; border-radius:0; border-bottom:2px solid var(--f-ink); width:100% }
+#fishing-app .aquarium-hint { position:absolute; bottom:1.4cqw; right:3cqw; margin:0; font-size:clamp(13px,1.7cqw,16px); background:#fff6e4eb; padding:4px 10px; border-radius:4px; pointer-events:none }
+#empty-tank:not([hidden]) + .aquarium-hint { display:none }
+#fishing-app #jump-collection { font:inherit; border:0; min-height:36px; padding:2px; background:none; color:inherit }
+#fishing-app #jump-collection svg { width:18px; height:18px; vertical-align:middle }
+#fishing-app #jump-collection:hover { text-decoration:underline }
+#fishing-app #aquarium:focus-visible { outline-offset:-5px }
+#fishing-app .collection-filters button[aria-pressed=true]:hover { background:var(--f-blue) }
+#fishing-app .collection-top { gap:10px; margin:1cqw 3cqw 1.5cqw }
+#fishing-app .collection-top h3 { font-size:clamp(20px,3cqw,30px) }
+#fishing-app .collection-grid { padding:0 3cqw; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1.2cqw }
+#fishing-app .collection-card { min-height:0; padding:10px 3px; gap:2px; justify-content:center }
+#fishing-app .collection-card img { width:min(55px,7cqw); height:min(55px,7cqw) }
+#fishing-app .collection-card .catch-name { min-height:1.45em }
+#fishing-app .collection-card .rarity { font-size:12px }
+#fishing-app .collection-filters button { min-height:36px; font-size:14px; padding:6px 10px }
+#fishing-app #tackle-view { border:0; border-radius:0; padding:1.5cqw 3cqw 0; box-shadow:none }
+#fishing-app .shop-sign { padding:.6cqw 3cqw .9cqw; margin-bottom:-4cqw }
+#fishing-app .shop-sign span { font-size:clamp(15px,2cqw,23px) }
+#fishing-app .shop-sign strong { font-size:clamp(22px,3.6cqw,36px) }
+#fishing-app .billy-counter { margin-inline:-3cqw; height:clamp(240px,35cqw,390px); background-position:50% 49% }
+#fishing-app .billy-portrait { height:78%; width:34%; left:6%; bottom:14% }
+#fishing-app .wood-counter { min-height:0; height:16%; padding:.45cqw 3cqw }
+#fishing-app .wood-counter strong { font-size:clamp(13px,1.75cqw,17px); padding:.25cqw 1.25cqw; line-height:1.4 }
+#fishing-app .billy-speech { width:45%; right:7%; top:45%; transform:translateY(-42%); font-size:clamp(14px,2cqw,19px); padding:1.5cqw 2cqw; line-height:1.4 }
+#fishing-app .shop-heading { flex-direction:row; align-items:center; padding:2cqw 0 1.3cqw }
+#fishing-app .shop-heading h3 { font-size:clamp(21px,3cqw,30px) }
+#fishing-app .owned-zone { margin:14px -3cqw 0; padding:0 3cqw 3cqw }
+#fishing-app .shop-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5cqw }
+#fishing-app .shop-card { display:grid; grid-template-columns:21% 1fr; align-items:start; gap:10px; padding:1.5cqw }
+#fishing-app .shop-card .shop-item-icon { min-height:0; aspect-ratio:1; margin:0 }
+#fishing-app .shop-item-icon img { width:84%; height:84% }
+#fishing-app .shop-card .shop-item-copy { align-self:start }
+#fishing-app .shop-card h4 { font-size:clamp(19px,2.8cqw,27px); margin:0 0 5px }
+#fishing-app .shop-card p,#fishing-app .shop-item-effect { font-size:clamp(14px,1.8cqw,17px); line-height:1.32; margin:0 0 6px }
+#fishing-app .shop-item-type,#fishing-app .shop-item-price { font-size:13px; margin-bottom:2px }
+#fishing-app .shop-item-effect { padding-top:6px }
+#fishing-app .shop-card button { grid-column:1/-1; margin:0; align-self:end }
+
+/* Native modal focus trapping with the centre anchored to the glass. */
+#fishing-app dialog {
+  position:fixed; inset:var(--dialog-y,50%) auto auto var(--dialog-x,50%); transform:translate(-50%,-50%);
+  max-width:var(--dialog-w,80vw); max-height:var(--dialog-h,68vh); padding:20px; margin:0; overscroll-behavior:contain;
+}
+#fishing-app dialog::backdrop { background:transparent }
+#fishing-app dialog h2 { margin:0 0 12px; font-size:25px }
+#fishing-app dialog p { margin:10px 0; font-size:15px; line-height:1.45 }
+#fishing-app dialog img { width:76px; height:76px }
+#fishing-app dialog dl { margin:12px 0 0; gap:5px }
+#fishing-app #settings button { margin-top:6px; display:block; width:100% }
+#fishing-app #reset { color:#9c4137 }
+#fishing-app #done,#dismiss-tutorial { background:var(--f-blue); color:white }
+
+@container tv (max-width:660px) {
+  #fishing-app .fishing-toolbar { height:auto; padding:5px 2cqw; gap:0; justify-content:space-between }
+  #fishing-app .fishing-toolbar button { min-height:40px; padding:5px 1.4cqw; font-size:clamp(13px,3.7cqw,16px) }
+  #fishing-app #collection-count { display:none }
+  #fishing-app .view-switch,#fishing-app .utility-controls { gap:.55cqw }
+  #fishing-app #options { width:34px }
+  #fish-view { display:flex; flex-direction:column; height:100%; min-height:0 }
+  #fishing-app .game-frame { width:100%; flex:none }
+  #fishing-app .meter-panel { min-height:94px; flex:.65; padding:5px 3cqw; border-bottom:1px solid #cbbfa9; text-align:center }
+  #fishing-app #dock-hint { font-size:clamp(13px,3.7cqw,16px) }
+  #fishing-app .fight-summary,#fishing-app .timing-label { gap:3px; margin-bottom:4px; text-align:left }
+  #fishing-app #meter { height:26px }
+  #fishing-app .line-strength { gap:3px }
+  #fishing-app .fishing-console { flex:1; padding:6px 4cqw 2cqw; gap:5px; border:0; align-items:center; justify-content:space-evenly }
+  #fishing-app .status-row { text-align:center; min-height:0 }
+  #fishing-app #game-status { font-size:clamp(14px,4.2cqw,18px) }
+  #fishing-app .action-row { flex:none; gap:8px; width:100% }
+  #fishing-app .session-stats { flex-direction:row; gap:2px; justify-content:space-around; font-size:clamp(13px,3.8cqw,17px) }
+  #fishing-app .session-stats span { padding:0; column-gap:6px; border:0 }
+  #fishing-app .session-stats strong { font-size:clamp(17px,5.2cqw,22px) }
+  #fishing-app #action { font-size:21px; min-height:46px; margin:0 auto }
+  #fishing-app #help { min-height:35px; font-size:14px }
+  #fishing-app .catch-reveal { width:96%; max-height:98%; top:50%; bottom:auto; transform:translate(-50%,-50%); padding:5px 7px; line-height:1.15; overflow:auto; pointer-events:auto }
+  #fishing-app .catch-reveal img { width:15cqw; height:15cqw; float:left; margin:6px 5px 0 0 }
+  #fishing-app .catch-reveal p { line-height:1.23 }
+  #fishing-app .catch-reveal h2 { font-size:20px }
+  #fishing-app #unlock-message { inset:auto 0 0; pointer-events:none }
+  #fishing-app .collection-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:2cqw }
+  #fishing-app .collection-card img { width:13cqw; height:13cqw }
+  #fishing-app .collection-card .rarity { font-size:clamp(10px,3.2cqw,13px) }
+  #fishing-app .collection-top { margin:6px 3cqw 10px; gap:6px }
+  #fishing-app .aquarium-hint { font-size:12px; bottom:1cqw; right:2cqw; padding:3px 5px }
+  #fishing-app .collection-filters { width:100% }
+  #fishing-app .collection-filters button { flex:1; padding:5px; white-space:nowrap; min-height:40px }
+  #fishing-app .shop-grid { grid-template-columns:1fr; gap:12px }
+  #fishing-app .shop-card { padding:11px }
+  #fishing-app .shop-sign { margin-bottom:-20px; padding:5px 12px }
+  #fishing-app .billy-counter { height:clamp(218px,58cqw,320px) }
+  #fishing-app .billy-speech { right:3%; width:50%; padding:8px; line-height:1.25 }
+  #fishing-app .billy-portrait { left:1%; width:41%; bottom:15% }
+  #fishing-app .wood-counter { height:18% }
+  #fishing-app .shop-heading { padding:12px 0 }
+  #fishing-app .shop-heading small { font-size:13px }
+  #fishing-app dialog { padding:16px }
+}
+@container screen (max-width:355px) {
+  #fishing-app .fishing-toolbar button { font-size:12px; padding:4px 1.05cqw }
+  #fishing-app #options { width:30px }
+  #fishing-app #options svg { width:19px }
+  #fishing-app .session-stats { font-size:12px }
+  #fishing-app .billy-speech { font-size:13px }
+}
+@media (max-height:850px) {
+  @container tv (min-width:432px) and (max-width:660px) {
+    #fishing-app .meter-panel { min-height:76px; padding:3px 3cqw }
+    #fishing-app #meter { height:22px }
+    #fishing-app .fishing-console { display:grid; grid-template-columns:1fr auto; grid-template-rows:auto auto; padding:3px 4cqw 7px; gap:2px 8px; align-content:space-evenly }
+    #fishing-app .status-row { text-align:left }
+    #fishing-app #game-status { font-size:14px }
+    #fishing-app .catch-value { display:none }
+    #fishing-app .action-row { grid-area:2 / 1 / 3 / -1; flex-direction:row; align-items:center; gap:2cqw }
+    #fishing-app .session-stats { font-size:14px; flex:1; justify-content:space-between }
+    #fishing-app .session-stats span { flex-direction:column }
+    #fishing-app #action { width:39%; min-height:42px }
+    #fishing-app #help { min-height:29px }
+  }
+}
+@media (max-height:700px) {
+  @container tv (max-width:431px) {
+    #fishing-app .meter-panel { min-height:84px }
+    #fishing-app .fishing-console { gap:3px }
+    #fishing-app #help { min-height:29px }
+    #fishing-app .catch-value { display:none }
+  }
+}
