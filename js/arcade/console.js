@@ -16,6 +16,20 @@ const powered = () => tv.dataset.mode !== 'off';
 const inMenu = () => powered() && tv.dataset.mode === 'menu' && $('#plate').hidden;
 const routeURL = hash => location.pathname + location.search + hash;
 const entry = () => ({ westwind:true });
+// Local file origins can reject history writes even for a fragment.
+// Native fragment navigation preserves Back and Forward there.
+let useHash = location.protocol === 'file:', lastDisplayedHash = location.hash;
+function setRoute(hash, replace = false) {
+  if (!useHash) {
+    try {
+      history[replace ? 'replaceState' : 'pushState'](entry(), '', routeURL(hash));
+      return;
+    } catch { useHash = true; }
+  }
+  if (replace) location.replace(hash || '#');
+  else location.hash = hash;
+  lastDisplayedHash = location.hash;
+}
 
 function artwork(game, full) {
   const frame = document.createElement('span');
@@ -23,17 +37,21 @@ function artwork(game, full) {
   const bg = new Image(), title = new Image();
   bg.className = 'painting';
   bg.alt = full ? game.illustration || '' : '';
-  bg.src = full ? game.preview : game.cover;
-  title.alt = '';
-  title.className = 'lettering';
-  title.src = game.title;
-  frame.append(bg, title);
+  bg.src = full && game.preview ? game.preview : game.cover;
+  frame.append(bg);
+  if (!game.embeddedTitle) {
+    title.alt = '';
+    title.className = 'lettering';
+    title.src = game.title;
+    frame.append(title);
+  }
   game.decorate?.(frame, full);
   return frame;
 }
 
 const grid = $('#games');
 grid.classList.toggle('multiple', catalogue.length > 1);
+grid.classList.toggle('pair', catalogue.length === 2);
 for (const game of catalogue) {
   const tile = document.createElement('button');
   tile.type = 'button';
@@ -162,6 +180,7 @@ async function launch(game, view, serial) {
 }
 
 function display(requestFocus = true) {
+  lastDisplayedHash = location.hash;
   const route = readRoute(location.hash);
   const from = tv.dataset.mode;
   const { game } = route;
@@ -188,6 +207,7 @@ function display(requestFocus = true) {
     return;
   }
   $('#sleeve').replaceChildren(artwork(game, true));
+  panels.preview.dataset.game = game.id;
   $('#tagline').textContent = game.description;
   $('#game-title').textContent = game.name;
   $('#progress').hidden = true;
@@ -215,7 +235,7 @@ function display(requestFocus = true) {
   if (requestFocus) focus($('#play'));
 }
 function go(hash) {
-  if (location.hash !== hash) history.pushState(entry(), '', routeURL(hash));
+  if (location.hash !== hash) setRoute(hash);
   display();
 }
 function boot() {
@@ -266,12 +286,16 @@ $('#power').onclick = () => {
   if (!powered()) return boot();
   sound.play('click');
   enter('off');
-  history.replaceState(entry(), '', routeURL(''));
+  setRoute('', true);
   focus($('#power'));
 };
-window.addEventListener('popstate', () => {
+function restoreRoute() {
   if (!$('#plate').hidden) plate(false);
   display();
+}
+window.addEventListener('popstate', () => { if (!useHash) restoreRoute(); });
+window.addEventListener('hashchange', () => {
+  if (useHash && location.hash !== lastDisplayedHash) restoreRoute();
 });
 document.addEventListener('visibilitychange', () => {
   document.body.classList.toggle('is-hidden', document.hidden);

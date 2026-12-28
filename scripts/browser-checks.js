@@ -69,7 +69,7 @@ async function run() {
   $('#power').click();
   assert(!$('#power').matches('[aria-pressed=true]') && $('#picture').inert,'power off');
   $('#power').click();
-  assert(mode() === 'menu' && $('.games').children.length === 1,'restart without duplicate tiles');
+  assert(mode() === 'menu' && [...$('.games').children].map(t => t.getAttribute('aria-label')).join(',') === 'fish,peel','restart without duplicate tiles');
   report.textContent += 'DONE';
 }
 run().catch(error => { report.textContent += 'FAIL ' + error.message; });

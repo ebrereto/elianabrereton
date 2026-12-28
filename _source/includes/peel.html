@@ -1,0 +1,62 @@
+<header class="p-top">
+  <button class="p-logo" data-p="play" aria-label="Back to peeling">peel</button>
+  <button data-p="levels" aria-label="Choose an object"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>objects</button>
+  <button data-p="book"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="16" height="18" rx="2"/><path d="M3 7H7 M3 12H7 M3 17H7 M11 8H17"/></svg>book <span id="p-count"></span></button>
+  <button id="p-sound" aria-label="Sound" title="Toggle sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="p-on" d="M16 9Q19 12 16 15M19 6Q25 12 19 18"/><path class="p-off" d="M16 10L21 15M21 10L16 15"/></svg></button>
+  <button id="p-help" aria-label="How to play" aria-expanded="false">?</button>
+</header>
+<div id="p-warning" role="status" hidden></div>
+<div class="p-view" id="p-play">
+  <div class="p-scene">
+    <canvas id="p-drag" tabindex="0" aria-label="Peel the label. Drag the lifted edge along the arrow or hold Space to pull steadily."></canvas>
+    <span class="p-badge" id="p-num"></span>
+    <span id="p-percent"></span>
+    <div id="p-snag" hidden></div>
+    <div id="p-end" hidden>
+      <div class="p-ticket">
+        <div id="p-grade"></div>
+        <img id="p-prize" alt="">
+        <strong id="p-result"></strong>
+        <p id="p-detail"></p>
+        <div class="p-buttons"><button id="p-again">retry</button><button id="p-place">stick it</button><button id="p-next" class="p-primary">next</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="p-foot">
+    <button id="p-retry" title="Retry this object" aria-label="Retry this object"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10A8 8 0 1 1 6 17 M4 4V11H11"/></svg></button>
+    <span id="p-tip" role="status"></span>
+    <button id="p-hold" class="p-primary" aria-label="Hold for a steady peel">hold to peel</button>
+  </div>
+</div>
+<section class="p-view" id="p-levels" aria-label="Objects" hidden>
+  <div class="p-heading"><h2>pick an object</h2><button data-p="play">back</button></div>
+  <div id="p-grid"></div>
+</section>
+<section class="p-view" id="p-book" aria-label="Sticker book" hidden>
+  <div class="p-workspace">
+    <div class="p-binder">
+      <div id="p-page" aria-label="Arrange stickers here"></div>
+    </div>
+    <div class="p-tray"><div class="p-trayhead"><strong>stickers</strong><button id="p-return">back</button></div>
+      <div id="p-stock"></div><p id="p-instruct" role="status">tap a sticker to place it</p></div>
+  </div>
+  <div class="p-edit">
+    <div><button id="p-prev" aria-label="Previous page">‹</button><span id="p-folio"></span><button id="p-more" aria-label="Next page">›</button><button id="p-paper" title="Change paper">paper</button></div>
+    <div id="p-tools">
+      <button data-tool="turn-left" aria-label="Rotate counterclockwise" title="Rotate counterclockwise">↺</button>
+      <button data-tool="turn" aria-label="Rotate clockwise" title="Rotate clockwise">↻</button>
+      <button data-tool="small" aria-label="Smaller">−</button><button data-tool="large" aria-label="Larger">+</button>
+      <button data-tool="foil" title="Toggle foil" aria-label="Foil">✦</button><button data-tool="remove">put back</button>
+    </div>
+    <div><button id="p-undo" title="Undo">undo</button><button id="p-redo" title="Redo">redo</button></div>
+  </div>
+</section>
+<section id="p-how" aria-labelledby="p-how-title" hidden>
+  <div class="p-ticket">
+    <h2 id="p-how-title">get a grip.</h2>
+    <p>Grab the arrow and pull slowly in its direction. Stop if the paper strains. Let go and grab the new edge whenever you like.</p>
+    <p>Pull too fast and it tears. Steer back when the fold tilts, or rub off any leftover glue. A clean peel in one go earns foil.</p>
+    <p>Hold Space or “hold to peel” for a guided pull. In the book, choose a sticker, then drag or use the arrow keys to move it.</p>
+    <div class="p-buttons"><button id="p-assist" aria-pressed="false">easy grip</button><button id="p-ok" class="p-primary">got it</button></div>
+  </div>
+</section>

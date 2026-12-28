@@ -1,0 +1,141 @@
+import { clamp, jobs, extras } from './game.js';
+
+export function binder(root, data, inks, persist, foley, back) {
+  const $=id=>root.querySelector('#p-'+id);
+  const paper=$('page'), tray=$('stock'), names=[...jobs.map(j=>j.print),...extras];
+  const page=()=>data.pages[data.page];
+  const history=[], future=[];
+  let picked=null,drag=null;
+  const snapshot=()=>JSON.stringify([data.page,data.pages]);
+  function remember(before) {
+    if(before===snapshot())return;
+    history.push(before); if(history.length>45)history.shift();
+    future.length=0;persist();tools();
+  }
+  function restore(from,to){
+    if(!from.length)return;
+    to.push(snapshot());[data.page,data.pages]=JSON.parse(from.pop());
+    picked=null;paint();persist();foley.event('turn');
+  }
+  function left(id){
+    return data.counts[id]-data.pages.reduce((n,p)=>n+p.pieces.filter(s=>s.id===id).length,0);
+  }
+  function tools() {
+    $('undo').disabled=!history.length;$('redo').disabled=!future.length;
+    for(const b of $('tools').children) {
+      b.disabled=!picked || (b.dataset.tool==='foil' && !data.foil[picked.id]);
+      if(b.dataset.tool==='foil')b.setAttribute('aria-pressed',String(!!picked?.foil));
+    }
+    $('instruct').textContent=picked ? names[picked.id]+' · drag to move' : 'tap a sticker to place it';
+    for(const [i,node] of [...paper.children].entries())
+      node.classList.toggle('is-picked',picked===page().pieces[i]);
+  }
+  function stock(){
+    tray.replaceChildren();
+    names.forEach((name,id)=>{
+      const special=id>=jobs.length;
+      if(!special && !data.counts[id])return;
+      const b=document.createElement('button'),img=new Image();
+      img.src=inks[id];img.alt='';img.draggable=false;
+      b.title=name;b.setAttribute('aria-label','place '+name);b.append(img);
+      if(!special){
+        const badge=document.createElement('small');badge.textContent='×'+left(id);b.append(badge);
+        b.disabled=left(id)<=0;
+      }
+      b.onclick=()=>place(id);tray.append(b);
+    });
+  }
+  function position(node,p) {
+    const w=paper.clientWidth,h=paper.clientHeight;
+    const size=[.41,.45,.5,.61,.29,.74,.17,.32,.19,.2][p.id];
+    const ratio=inks.sizes[p.id];
+    const width=Math.max(16,Math.min(w*size*p.size, (h||w)*.83/ratio, w*.92));
+    Object.assign(node.style,{left:p.x*100+'%',top:p.y*100+'%',width:width+'px',
+      transform:'translate(-50%,-50%) rotate('+p.angle+'deg)'});
+  }
+  function raise(node,p) {
+    const arr=page().pieces;
+    if(p!==arr.at(-1)) {arr.splice(arr.indexOf(p),1);arr.push(p);paper.append(node);}
+    picked=p;tools();
+  }
+  function paint(focus=false){
+    if(drag)finish();
+    paper.dataset.paper=page().paper;
+    $('folio').textContent=(data.page+1)+' / '+data.pages.length;
+    paper.replaceChildren();
+    for(const p of page().pieces){
+      const node=document.createElement('button'),img=new Image();
+      node.className='p-piece';node.setAttribute('aria-label',names[p.id]+', move with arrow keys');
+      img.src=p.foil?inks.shiny[p.id]:inks[p.id];img.draggable=false;img.alt='';node.append(img);
+      paper.append(node);position(node,p);
+      node.onpointerdown=e=>{
+        if(drag || e.button!==0)return;
+        e.preventDefault();const before=snapshot();
+        const box=paper.getBoundingClientRect();
+        raise(node,p);node.focus({preventScroll:true});
+        node.setPointerCapture(e.pointerId);
+        drag={id:e.pointerId,x:e.clientX,y:e.clientY,sx:p.x,sy:p.y,box,before,p,node};
+        foley.event('grab');
+      };
+      node.onpointermove=e=>{
+        if(e.pointerId!==drag?.id || drag.node!==node)return;
+        p.x=clamp(drag.sx+(e.clientX-drag.x)/drag.box.width,.06,.94);
+        p.y=clamp(drag.sy+(e.clientY-drag.y)/drag.box.height,.06,.94);
+        position(node,p);
+      };
+      node.onpointerup=node.onlostpointercapture=node.onpointercancel=e=>{
+        if(e.pointerId===drag?.id)finish();
+      };
+      node.onclick=e=>{if(!e.detail){const before=snapshot();raise(node,p);remember(before);}};
+      node.onfocus=()=>{picked=p;tools();};
+      node.onkeydown=e=>{
+        if(!e.key.startsWith('Arrow'))return;
+        e.preventDefault();
+        const before=snapshot(),n=e.shiftKey?.06:.015;
+        p.x=clamp(p.x+({ArrowLeft:-n,ArrowRight:n}[e.key]||0),.06,.94);
+        p.y=clamp(p.y+({ArrowDown:n,ArrowUp:-n}[e.key]||0),.06,.94);
+        position(node,p);remember(before);
+      };
+    }
+    stock();tools();
+    if(focus)paper.children[page().pieces.indexOf(picked)]?.focus({preventScroll:true});
+  }
+  function finish(){
+    if(!drag)return;
+    const {before}=drag;drag=null;remember(before);foley.event('press');
+  }
+  function place(id){
+    if(id<jobs.length && left(id)<=0)return;
+    if(page().pieces.length>=60){$('instruct').textContent='try a fresh page';return;}
+    const before=snapshot(),n=page().pieces.length;
+    picked={id,x:.5+(n%3-1)*.11,y:.51+((n*3)%7-3)*.072,angle:(n%5)*6-11,size:1,foil:!!data.foil[id]};
+    page().pieces.push(picked);remember(before);paint(true);foley.event('press');
+  }
+  function edit(action) {
+    if(!picked)return;
+    const before=snapshot();
+    if(action==='turn'||action==='turn-left'){
+      picked.angle=(picked.angle+(action==='turn'?15:-15))%360;
+    }
+    if(action==='small'||action==='large')picked.size=clamp(picked.size+(action==='large'?.14:-.14),.4,2);
+    if(action==='foil' && data.foil[picked.id])picked.foil=!picked.foil;
+    if(action==='remove'){page().pieces.splice(page().pieces.indexOf(picked),1);picked=null;}
+    remember(before);paint();foley.event(action==='remove'?'grab':'press');
+  }
+  paper.onpointerdown=e=>{if(e.target===paper && !drag){picked=null;tools();}};
+  for(const b of $('tools').children)b.onclick=()=>edit(b.dataset.tool);
+  $('paper').onclick=()=>{
+    const before=snapshot();page().paper=(page().paper+1)%4;remember(before);paint();foley.event('turn');
+  };
+  function turn(delta){
+    finish();data.page=(data.page+delta+4)%4;picked=null;paint();persist();foley.event('turn');
+  }
+  $('prev').onclick=()=>turn(-1);$('more').onclick=()=>turn(1);
+  $('return').onclick=back;
+  $('undo').onclick=()=>restore(history,future);
+  $('redo').onclick=()=>restore(future,history);
+  new ResizeObserver(()=>{
+    if(paper.clientWidth)page().pieces.forEach((p,i)=>position(paper.children[i],p));
+  }).observe(paper);
+  return {paint,place,finish};
+}
