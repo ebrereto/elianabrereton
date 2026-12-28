@@ -1,4 +1,4 @@
-import { games, readRoute, neighbour } from './games.js';
+import { games, readRoute, neighbour } from './games.js?v=20261228-peel';
 import { startBoot } from './boot.js';
 import { ConsoleSound } from './sound.js';
 

@@ -35,7 +35,7 @@ def module(path):
     def specifier(match):
         target = (path.parent / match[2]).resolve().relative_to(ROOT)
         return match[1] + 'westwind/' + target.as_posix()
-    code = re.sub(r"""((?:from\s+|import\()['"])(\.\.?/[^'"]+\.js)""", specifier, code)
+    code = re.sub(r"""((?:from\s+|import\()['"])(\.\.?/[^'"]+\.js)(?:\?v=[^'"]+)?""", specifier, code)
     if path.name == 'catches.js':
         data = ROOT / 'assets/fishing'
         code = 'export const catches = ' + (data / 'catches.json').read_text() + ';\n' + code[code.index('export const byId'):]
@@ -85,7 +85,7 @@ def offline(destination=ROOT / 'Westwind.html'):
       });
     })();
     </script>"""
-    page = page.replace('<script type="module" src="./js/arcade/console.js"></script>', '')
+    page = re.sub(r'<script type="module" src="\./js/arcade/console\.js(?:\?v=[^"]+)?"></script>', '', page)
     page = page.replace('</body>', '<script>' + (ROOT / 'js/site.js').read_text() + '</script>' + scripts + '</body>')
     destination.write_text(page, encoding='utf-8')
     print('Created', destination.name, 'for local review.')

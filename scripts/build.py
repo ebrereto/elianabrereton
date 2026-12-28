@@ -52,7 +52,7 @@ def build(publish_blog=BLOG_ENABLED):
                       '  <link rel="stylesheet" href="./css/arcade.css">\n'
                       '  <link rel="stylesheet" href="./css/arcade-fish.css">\n'
                       '  <link rel="stylesheet" href="./css/peel.css">\n'
-                      '  <script type="module" src="./js/arcade/console.js"></script>')
+                      '  <script type="module" src="./js/arcade/console.js?v=20261228-peel"></script>')
         values = {'title': escape(title), 'description': escape(description, quote=True),
                   'canonical': canonical, 'header': header, 'footer': footer, 'content': content,
                   'body_class': slug, 'page_assets': assets}
