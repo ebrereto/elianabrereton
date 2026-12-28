@@ -35,12 +35,18 @@ assert.equal(readRoute('#fish/nope').mode, 'preview');
 assert.equal(readRoute('#fish/play').mode, 'game');
 assert.equal(readRoute('#fish/aquarium').view, 'aquarium');
 assert.equal(readRoute('#fish/tackle').view, 'tackle');
+assert.equal(readRoute('#peel').mode, 'preview');
+assert.equal(readRoute('#peel/play').mode, 'game');
+assert.equal(readRoute('#peel/book').view, 'book');
+assert.equal(readRoute('#peel/levels').view, 'levels');
+assert.equal(readRoute('#peel/aquarium').mode, 'preview');
 assert.equal(readRoute('#other', [{id:'other', available:false}]).mode, 'menu');
 for (const game of games.filter(g => g.available)) {
   assert.match(game.id, /^[a-z][a-z0-9-]*$/);
   assert.ok(page.includes('id="' + game.id + '" class="game-panel"'));
   assert.ok(game.views.length && game.name && game.description && typeof game.launch === 'function');
-  for (const key of ['title','cover','preview']) await access(new URL(game[key], root));
+  for (const key of ['cover', ...(!game.embeddedTitle ? ['title'] : []), ...(game.preview ? ['preview'] : [])])
+    await access(new URL(game[key], root));
 }
 assert.equal(neighbour(0,'ArrowLeft',3,5),4);
 assert.equal(neighbour(0,'ArrowDown',3,5),3);
@@ -55,7 +61,7 @@ for (const slug of ['index','work','research','about','MRPfigures','arcade']) {
 }
 assert.match(await read('fishing.html'), /url=.\/arcade.html#fish/);
 assert.match(await read('blog.html'), /noindex/);
-for (const file of ['css/arcade.css','css/arcade-fish.css','css/fishing.css']) {
+for (const file of ['css/arcade.css','css/arcade-fish.css','css/fishing.css','css/peel.css']) {
   const css = await read(file);
   for (const [,path] of css.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) await access(new URL(path, new URL(file,root)));
 }

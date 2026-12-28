@@ -11,7 +11,7 @@ SOURCE = ROOT / '_source'
 # Set to True and rebuild to restore both blog pages and the navigation link.
 BLOG_ENABLED = False
 PAGES = {
-    'arcade': ('Arcade | Eliana Brereton', 'A little Westwind television. Play fish in my arcade.', '/arcade.html', 'arcade'),
+    'arcade': ('Arcade | Eliana Brereton', 'A little Westwind television. Play fish and peel in my arcade.', '/arcade.html', 'arcade'),
     'index': ('Eliana Brereton - Portfolio', 'Recruiter at PostHog with a research background in AI ethics. Explore my work, research, and interests.', '/', ''),
     'work': ('Work | Eliana Brereton', 'Selected recruiting and accessibility work, followed by my professional history.', '/work.html', 'work'),
     'research': ('Research | Eliana Brereton', 'Research into AI ethics, algorithmic hiring, and AI-generated interview assessments. Papers, results, and figures.', '/research.html', 'research'),
@@ -51,6 +51,7 @@ def build(publish_blog=BLOG_ENABLED):
             assets = ('  <link rel="stylesheet" href="./css/fishing.css?v=20261227">\n'
                       '  <link rel="stylesheet" href="./css/arcade.css">\n'
                       '  <link rel="stylesheet" href="./css/arcade-fish.css">\n'
+                      '  <link rel="stylesheet" href="./css/peel.css">\n'
                       '  <script type="module" src="./js/arcade/console.js"></script>')
         values = {'title': escape(title), 'description': escape(description, quote=True),
                   'canonical': canonical, 'header': header, 'footer': footer, 'content': content,

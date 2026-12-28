@@ -38,6 +38,25 @@ export const games = [
       ring.className = 'ripple';
       art.append(ring);
     }
+  },
+  {
+    id: 'peel',
+    name: 'peel',
+    description: 'please remove before use.',
+    cover: './assets/peel/cover.webp',
+    embeddedTitle: true,
+    illustration: 'A glossy green apple with a curling yellow sticker of a worm in red boots.',
+    available: true,
+    views: ['play', 'book', 'levels'],
+    launch: async options => (await import('../peel/app.js')).start(options),
+    progress: async () => {
+      const { read, jobs } = await import('../peel/game.js');
+      const n = read().counts.filter(Boolean).length;
+      return n ? n + ' / ' + jobs.length + ' stickers' : '';
+    },
+    decorate(art) {
+      art.classList.add('peel-cover');
+    }
   }
 ];
 

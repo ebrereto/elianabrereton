@@ -11,12 +11,13 @@ python3 scripts/build.py
 python3 scripts/check.py
 node --experimental-default-type=module scripts/test-fishing.mjs
 node --experimental-default-type=module scripts/test-arcade.mjs
+node --experimental-default-type=module scripts/test-peel.mjs
 python3 -m http.server 8772 --bind 127.0.0.1
 ```
 
 Visit [the arcade](http://127.0.0.1:8772/arcade.html) in the same browser and on the same port to keep local saves. If the server is already running, leave it running. Reload after editing CSS or JavaScript. After a template change, run the build again in a second terminal and reload. Stop the server with Control+C.
 
-For a local copy you can double-click, run `python3 scripts/offline.py` after building. This creates `Westwind.html` in the repository root with the game, modules, artwork and fonts embedded. Use a current browser with import map support. Keep it in this folder to follow the other portfolio links. Browser storage for local files varies, so use the server for long-term progress. The offline copy is ignored by Git. Regenerate it after source changes.
+For a local copy you can double-click, run `python3 scripts/offline.py` after building. This creates `Westwind.html` with both games, their artwork and fonts embedded. Open it directly in Chrome or Safari. Other portfolio links open the public website. Browser storage for local files varies, so use the server for long-term progress. The offline copy is ignored by Git. Regenerate it after source changes.
 
 | Change | Edit |
 | --- | --- |
@@ -29,6 +30,8 @@ For a local copy you can double-click, run `python3 scripts/offline.py` after bu
 | Hardware effects and persistent volume | `js/arcade/sound.js` |
 | Dock, tank, shop and modals | `_source/includes/fish.html` and `css/arcade-fish.css` over `css/fishing.css` |
 | Game lifecycle and drawing | `js/fishing/app.js` and `js/fishing/renderer.js` |
+| Peel controls, book and sound | `_source/includes/peel.html`, `css/peel.css`, `js/peel/app.js`, `js/peel/book.js` and `js/peel/audio.js` |
+| Peel materials, stickers and backgrounds | `js/peel/game.js`, `js/peel/labels.js`, `js/peel/stage.js` and `assets/peel/` |
 | Navigation, About link and old URL | `_source/includes/header.html`, `_source/pages/about.html`, `scripts/build.py` |
 
 ## Controls and saves
@@ -40,6 +43,14 @@ The hardware Home button leaves the game from any view. Return to the same game 
 Old links to `fishing.html` lead to `arcade.html#fish`. Direct destinations include `#fish/play`, `#fish/aquarium` and `#fish/tackle`. The discovery preview reads a normalized copy. Starting the game uses its original save loader, including version 1 migration and future-version protection. The save key is `eliana.fishing.v1`. Session score and unfinished casts live in memory only. Local progress is separate from the live domain.
 
 Volume ranges from 0 to 10 under `westwind.eb01.volume`. The initial setting honours the previous fishing mute flag and defaults to silence for new visitors. Use the speaker or + button to enable sound. Power-cycle after enabling sound to hear the startup chime. Browsers can suppress sound until a gesture.
+
+## Peel
+
+Open the pink apple on the menu or jump to `#peel/play`. Pull the arrow left, or down for wallpaper. Adjust when the fold tilts. Release to pause and grab again, or hold Space with the scene focused for a guided peel. The first object is forgiving. On later levels sustained strain tears the paper, and a crooked pull can leave glue to rub away. Easy grip in the help panel prevents both.
+
+Finishing unlocks the next object, even after a tear. An intact sticker earns a copy. A clean, uninterrupted pull unlocks its foil finish. Use `#peel/levels` to replay an object and collect duplicates. In `#peel/book`, select an item to place it. Drag, use arrow keys, change size, rotate, or put it back. Selecting a sticker brings it to the front. Decorations have unlimited copies within the 60-piece page limit.
+
+The separate `eliana.peel.v1` save holds the inventory, unlocked objects, foil finishes, assist setting and four pages. An unfinished peel and undo history last until the tab reloads. If storage is blocked, a banner explains that progress lasts for this visit.
 
 ## Add a game
 
