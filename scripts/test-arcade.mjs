@@ -9,7 +9,7 @@ const root = new URL('../', import.meta.url);
 const read = path => readFile(new URL(path, root), 'utf8');
 const page = await read('arcade.html');
 const { imports } = JSON.parse(page.match(/<script type="importmap">(.+?)<\/script>/)[1]);
-for (const path of ['./js/arcade/games.js','./js/peel/app.js','./js/peel/book.js','./js/peel/stage.js','./js/peel/game.js'])
+for (const path of ['./js/arcade/games.js','./js/peel/app.js','./js/peel/book.js','./js/peel/stage.js','./js/peel/game.js','./js/peel/decals.js'])
   assert.ok(imports[path], path);
 for (const [path, url] of Object.entries(imports)) {
   const version = createHash('sha256').update(await read(path)).digest('hex').slice(0,12);
@@ -47,7 +47,9 @@ assert.equal(readRoute('#peel').mode, 'preview');
 assert.equal(readRoute('#peel').game.views[0], 'levels');
 assert.match(page, /class="p-logo" data-p="levels"/);
 assert.doesNotMatch(page, /pick an object|skip rub|all jobs/i);
-assert.equal(page.match(/<button data-paper=/g)?.length,4);
+assert.match(page,/id="p-papers"/);
+assert.match(page,/id="p-starter"[^>]+aria-controls="p-stock"/);
+assert.match(page,/id="p-earned"[^>]+aria-controls="p-stock"/);
 assert.equal(readRoute('#peel/play').mode, 'game');
 assert.equal(readRoute('#peel/book').view, 'book');
 assert.equal(readRoute('#peel/levels').view, 'levels');
@@ -64,7 +66,9 @@ assert.equal(neighbour(0,'ArrowLeft',3,5),4);
 assert.equal(neighbour(0,'ArrowDown',3,5),3);
 assert.equal(neighbour(2,'ArrowRight',3,3),0);
 assert.equal(neighbour(0,'ArrowDown',1,1),0);
-for (const item of ['home','quieter','louder','maker','power','play','menu-return','speaker','dock','collection-grid','tackle-view'])
+assert.match(page, /class="maker" role="img" aria-label="Westwind"/);
+assert.doesNotMatch(page, /id="(maker|plate|close-plate)"|About this Westwind television/);
+for (const item of ['home','quieter','louder','power','play','menu-return','speaker','dock','collection-grid','tackle-view'])
   assert.ok(page.includes('id="' + item + '"'), item);
 for (const slug of ['index','work','research','about','MRPfigures','arcade']) {
   const doc = await read(slug + '.html');

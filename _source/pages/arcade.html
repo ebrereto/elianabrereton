@@ -36,26 +36,13 @@
           <output class="loading" id="loading" hidden></output>
           <output class="volume" id="volume" hidden></output>
         </div>
-        <section class="plate" id="plate" tabindex="-1" aria-label="Manufacturer information" hidden>
-          <div class="decal">
-            <img src="./assets/arcade/wordmark.svg" alt="Westwind">
-            <span>Colour television</span>
-            <svg aria-hidden="true" viewBox="0 0 124 92" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="4" y="5" width="116" height="78" rx="10"/><rect x="9" y="10" width="106" height="59" rx="7"/>
-              <rect x="13" y="14" width="98" height="51" rx="6"/><path d="M17 83V87H32V83M93 83V87H108V83M12 76H35M46 74H72M46 77H72M80 76H86M89 76H101"/>
-              <circle cx="109" cy="76" r="3"/>
-            </svg>
-            <div>Model EB-01<br>Serial 85-0727<br>Westwind Electronics<br>Designed in Ontario, Canada</div>
-            <button type="button" id="close-plate">close</button>
-          </div>
-        </section>
         <noscript>Turn on JavaScript to play.</noscript>
       </div>
     </div>
     <div class="fascia">
-      <button class="maker" id="maker" aria-label="About this Westwind television" aria-expanded="false" aria-controls="plate">
-        <img src="./assets/arcade/pine.svg" alt=""><img src="./assets/arcade/wordmark.svg" alt="Westwind">
-      </button>
+      <div class="maker" role="img" aria-label="Westwind">
+        <span class="pine"></span><span class="wordmark"></span>
+      </div>
       <span class="model"><i></i>EB-01</span>
       <div class="grille" aria-hidden="true"></div>
       <div class="keys">

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { Pull, jobs, read, save, award, key } from '../js/peel/game.js';
+import { Pull, jobs, extras, papers, read, save, award, key } from '../js/peel/game.js';
 
 const vault = new Map();
 globalThis.localStorage = {
@@ -35,6 +35,9 @@ for(const fps of [30,60,120]){
 }
 
 const book=read();
+assert.equal(book.pages.length,5);
+assert.equal(extras.length,16);
+assert.equal(papers.length,10);
 const regrip=new Pull(1);
 peel(regrip,60,0,.3);
 const paused=regrip.p;
@@ -76,6 +79,29 @@ const piece={id:1,x:.3,y:.4,size:1.4,angle:45,foil:false};
 book.pages[0].pieces.push(piece,piece,{id:-1});
 save(book,assert.fail);
 assert.deepEqual(read().pages[0].pieces,[piece]);
+// Upgrade a four-page save without renumbering any old stickers or papers.
+const legacy=read();
+legacy.page=3;
+legacy.pages.pop();
+legacy.pages.forEach((p,i)=>p.pieces.push({...piece,id:6+i}));
+legacy.foil[1]=legacy.pages[0].pieces[0].foil=true;
+save(legacy,assert.fail);
+const expanded=read();
+assert.equal(expanded.page,3);
+assert.deepEqual(expanded.pages.slice(0,4),legacy.pages);
+assert.deepEqual(expanded.pages[4],{pieces:[],paper:4});
+assert.deepEqual(expanded.counts,legacy.counts);
+assert.deepEqual(expanded.foil,legacy.foil);
+expanded.page=4;
+const starters=extras.map((_,i)=>({...piece,id:jobs.length+i}));
+expanded.pages[4].pieces=[...starters,piece,{...piece,id:jobs.length+extras.length}];
+for (const paper of papers.keys()){
+  expanded.pages[4].paper=paper;
+  save(expanded,assert.fail);
+  const loaded=read();
+  assert.equal(loaded.page,4);
+  assert.deepEqual(loaded.pages[4],{pieces:starters,paper},'earned inventory is shared across pages');
+}
 vault.set(key,'{"version":99}');
 assert.equal(read().writable,false);
 save(read(),assert.fail);

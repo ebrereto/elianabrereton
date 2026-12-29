@@ -60,13 +60,15 @@ def build(publish_blog=BLOG_ENABLED):
                 './' + p.relative_to(ROOT).as_posix() for p in sorted((ROOT / 'js/peel').glob('*.js'))
             ]
             imports = json.dumps({'imports': {path: versioned(path) for path in modules}})
+            arcade_css = versioned('./css/arcade.css')
+            console_js = versioned('./js/arcade/console.js')
             peel_css = versioned('./css/peel.css')
             assets = ('  <link rel="stylesheet" href="./css/fishing.css?v=20261227">\n'
-                      '  <link rel="stylesheet" href="./css/arcade.css">\n'
+                      f'  <link rel="stylesheet" href="{arcade_css}">\n'
                       '  <link rel="stylesheet" href="./css/arcade-fish.css">\n'
                       f'  <link rel="stylesheet" href="{peel_css}">\n'
                       f'  <script type="importmap">{imports}</script>\n'
-                      '  <script type="module" src="./js/arcade/console.js"></script>')
+                      f'  <script type="module" src="{console_js}"></script>')
         values = {'title': escape(title), 'description': escape(description, quote=True),
                   'canonical': canonical, 'header': header, 'footer': footer, 'content': content,
                   'body_class': slug, 'page_assets': assets}

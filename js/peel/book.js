@@ -1,11 +1,11 @@
-import { clamp, jobs, extras } from './game.js';
+import { clamp, jobs, extras, papers } from './game.js';
 
 export function binder(root, data, inks, persist, foley, back) {
   const $=id=>root.querySelector('#p-'+id);
   const paper=$('page'), tray=$('stock'), names=[...jobs.map(j=>j.print),...extras];
   const page=()=>data.pages[data.page];
   const history=[], future=[];
-  let picked=null,drag=null;
+  let picked=null,drag=null,earned=false;
   const snapshot=(index=data.page)=>JSON.stringify([index,data.pages]);
   function remember(before) {
     if(before===snapshot())return;
@@ -32,26 +32,46 @@ export function binder(root, data, inks, persist, foley, back) {
     for(const [i,node] of [...paper.children].entries())
       node.classList.toggle('is-picked',picked===page().pieces[i]);
   }
+  // Reuse the art while turning pages and editing. Only an earned copy can run out.
+  const buttons=names.map((name,id)=>{
+    const b=document.createElement('button'),img=new Image();
+    img.src=inks[id];img.alt='';img.draggable=false;
+    b.title=name;b.setAttribute('aria-label','place '+name);b.append(img);
+    if(id<jobs.length)b.append(document.createElement('small'));
+    b.onclick=()=>place(id);
+    return b;
+  });
+  const empty=document.createElement('p');
+  empty.textContent='Peel in one piece to earn a sticker.';
   function stock(){
-    tray.replaceChildren();
-    names.forEach((name,id)=>{
-      const special=id>=jobs.length;
-      if(!special && !data.counts[id])return;
-      const b=document.createElement('button'),img=new Image();
-      img.src=inks[id];img.alt='';img.draggable=false;
-      b.title=name;b.setAttribute('aria-label','place '+name);b.append(img);
-      if(!special){
-        const badge=document.createElement('small');badge.textContent='×'+left(id);b.append(badge);
-        b.disabled=left(id)<=0;
-      }
-      b.onclick=()=>place(id);tray.append(b);
+    const total=data.counts.filter(Boolean).length;
+    $('total').textContent=total+'/'+jobs.length;
+    $('starter').setAttribute('aria-pressed',String(!earned));
+    $('earned').setAttribute('aria-pressed',String(earned));
+    tray.setAttribute('aria-labelledby',earned?'p-earned':'p-starter');
+    if(!earned){tray.replaceChildren(...buttons.slice(jobs.length));return;}
+    if(!total){tray.replaceChildren(empty);return;}
+    const collected=[];
+    jobs.forEach((job,id)=>{
+      if(!data.counts[id])return;
+      const b=buttons[id],available=left(id);
+      b.disabled=!available;
+      b.classList.toggle('p-holo',data.foil[id]);
+      b.lastChild.textContent='×'+available;
+      b.setAttribute('aria-label','place '+job.print+', '+available+' left'+(data.foil[id]?', foil available':''));
+      collected.push(b);
     });
+    tray.replaceChildren(...collected);
   }
+  $('starter').onclick=()=>{earned=false;stock();};
+  $('earned').onclick=()=>{earned=true;stock();};
   function position(node,p) {
     const w=paper.clientWidth,h=paper.clientHeight;
-    const size=[.41,.45,.5,.61,.29,.74,.17,.32,.19,.2][p.id];
+    const size=[.41,.45,.5,.61,.29,.74,.17,.32,.19,.2][p.id] ?? .22;
     const ratio=inks.sizes[p.id];
-    const width=Math.max(16,Math.min(w*size*p.size, (h||w)*.83/ratio, w*.92));
+    // On short, wide pages, scale the art to the available height as well.
+    const scaleWidth=h?Math.min(w,h*1.55):w;
+    const width=Math.max(16,Math.min(scaleWidth*size*p.size,(h||w)*.83/ratio,w*.92));
     Object.assign(node.style,{left:p.x*100+'%',top:p.y*100+'%',width:width+'px',
       transform:'translate(-50%,-50%) rotate('+p.angle+'deg)'});
   }
@@ -73,7 +93,9 @@ export function binder(root, data, inks, persist, foley, back) {
     paper.replaceChildren();
     for(const p of page().pieces){
       const node=document.createElement('button'),img=new Image();
-      node.className='p-piece';node.setAttribute('aria-label',names[p.id]+', move with arrow keys');
+      const source=p.id<jobs.length?'earned':'starter';
+      node.className='p-piece';node.title=names[p.id]+' · '+source;
+      node.setAttribute('aria-label',names[p.id]+', '+source+' sticker, move with arrow keys');
       img.src=p.foil?inks.shiny[p.id]:inks[p.id];img.draggable=false;img.alt='';node.append(img);
       paper.append(node);position(node,p);
       node.onpointerdown=e=>{
@@ -114,6 +136,7 @@ export function binder(root, data, inks, persist, foley, back) {
   }
   function place(id){
     if(id<jobs.length && left(id)<=0)return;
+    earned=id<jobs.length;
     if(page().pieces.length>=60){$('instruct').textContent='page full';return;}
     const before=snapshot(),n=page().pieces.length;
     picked={id,x:.5+(n%3-1)*.11,y:.51+((n*3)%7-3)*.072,angle:(n%5)*6-11,size:1,foil:!!data.foil[id]};
@@ -132,12 +155,16 @@ export function binder(root, data, inks, persist, foley, back) {
   }
   paper.onpointerdown=e=>{if(e.target===paper && !drag){picked=null;tools();}};
   for(const b of $('tools').children)b.onclick=()=>edit(b.dataset.tool);
-  for(const swatch of $('papers').children)swatch.onclick=()=>{
-    const type=Number(swatch.dataset.paper);
-    if(page().paper===type)return;
-    finish();
-    const before=snapshot();page().paper=type;remember(before);showPaper();foley.event('turn');
-  };
+  papers.forEach((name,type)=>{
+    const swatch=document.createElement('button');
+    swatch.dataset.paper=type;swatch.title=name;swatch.setAttribute('aria-label',name);
+    swatch.onclick=()=>{
+      if(page().paper===type)return;
+      finish();
+      const before=snapshot();page().paper=type;remember(before);showPaper();foley.event('turn');
+    };
+    $('papers').append(swatch);
+  });
   function turn(delta){
     finish();data.page=(data.page+delta+data.pages.length)%data.pages.length;picked=null;paint();persist();foley.event('turn');
   }

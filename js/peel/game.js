@@ -10,7 +10,18 @@ export const jobs = [
 ];
 export const clamp = (v,a=0,b=1) => Math.max(a,Math.min(b,v));
 export const key = 'eliana.peel.v1';
-export const extras = ['gold star','pink tape','blue heart','daisy'];
+// Positions in these lists are saved IDs. Append new designs after existing ones.
+export const extras = [
+  'gold star','pink tape','blue heart','daisy',
+  'cherries','satin bow','sunshine','strawberry',
+  'butterfly','toadstool','love letter','ringed planet',
+  'rainbow','ginger cat','seashell','little frog'
+];
+export const papers = [
+  'Cream dots','Blue grid','Pink gingham','Midnight dots','Mint daisies',
+  'Lavender hearts','Butter checks','Lined notebook','Clouds','Kraft paper'
+];
+const pageCount = 5;
 const num = (n,a,b,def=0) => Number.isFinite(n) ? clamp(n,a,b) : def;
 export function read(warn=()=>{}) {
   let data = {}, writable = true;
@@ -22,19 +33,19 @@ export function read(warn=()=>{}) {
   } catch { writable=false; warn('playing without saving on this device.'); }
   const counts = jobs.map((_,i)=>Math.floor(num(data.counts?.[i],0,99999)));
   const used = counts.map(()=>0);
-  const pages = [0,1,2,3].map(i=>{
+  const pages = Array.from({length:pageCount},(_,i)=>{
     const page = data.pages?.[i];
     const pieces = [];
     for (const p of Array.isArray(page?.pieces) ? page.pieces.slice(0,60) : []) {
       if (!Number.isInteger(p?.id) || p.id < 0 || p.id >= jobs.length + extras.length) continue;
       if (p.id < jobs.length && used[p.id]++ >= counts[p.id]) continue;
       pieces.push({id:p.id, x:num(p.x,.05,.95,.5), y:num(p.y,.05,.95,.5),
-        angle:num(p.angle,-360,360), size:num(p.size,.4,2,1), foil:!!p.foil});
+        angle:num(p.angle,-360,360), size:num(p.size,.4,2,1), foil:!!p.foil && !!data.foil?.[p.id] && p.id<jobs.length});
     }
-    return {pieces, paper:Math.floor(num(page?.paper,0,3,i))};
+    return {pieces, paper:Math.floor(num(page?.paper,0,papers.length-1,i))};
   });
   return {version:1,writable,counts,foil:counts.map((n,i)=>!!n && !!data.foil?.[i]),
-    open:Math.floor(num(data.open,0,jobs.length-1)),pages, page:Math.floor(num(data.page,0,3)),
+    open:Math.floor(num(data.open,0,jobs.length-1)),pages, page:Math.floor(num(data.page,0,pages.length-1)),
     assist:!!data.assist};
 }
 export function save(data,warn) {

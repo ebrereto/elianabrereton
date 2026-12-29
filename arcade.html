@@ -15,11 +15,11 @@
   <link rel="stylesheet" href="./css/site.css?v=20261228-site-index">
   <script src="./js/site.js" defer></script>
   <link rel="stylesheet" href="./css/fishing.css?v=20261227">
-  <link rel="stylesheet" href="./css/arcade.css">
+  <link rel="stylesheet" href="./css/arcade.css?v=9cc6a5b316e7">
   <link rel="stylesheet" href="./css/arcade-fish.css">
-  <link rel="stylesheet" href="./css/peel.css?v=c9512c7fefcc">
-  <script type="importmap">{"imports": {"./js/arcade/games.js": "./js/arcade/games.js?v=1eeb79b6e65e", "./js/peel/app.js": "./js/peel/app.js?v=4a28ecccecd8", "./js/peel/audio.js": "./js/peel/audio.js?v=676c83e48b4d", "./js/peel/book.js": "./js/peel/book.js?v=0a2e5ad80267", "./js/peel/game.js": "./js/peel/game.js?v=697570353be8", "./js/peel/labels.js": "./js/peel/labels.js?v=c2e969de7d73", "./js/peel/stage.js": "./js/peel/stage.js?v=58576794c4ed"}}</script>
-  <script type="module" src="./js/arcade/console.js"></script>
+  <link rel="stylesheet" href="./css/peel.css?v=067803547510">
+  <script type="importmap">{"imports": {"./js/arcade/games.js": "./js/arcade/games.js?v=1eeb79b6e65e", "./js/peel/app.js": "./js/peel/app.js?v=99c3e5ded167", "./js/peel/audio.js": "./js/peel/audio.js?v=676c83e48b4d", "./js/peel/book.js": "./js/peel/book.js?v=cd4acaaad499", "./js/peel/decals.js": "./js/peel/decals.js?v=2258ad4956f2", "./js/peel/game.js": "./js/peel/game.js?v=d56b86de95ea", "./js/peel/labels.js": "./js/peel/labels.js?v=ebe9fc3b63f4", "./js/peel/stage.js": "./js/peel/stage.js?v=58576794c4ed"}}</script>
+  <script type="module" src="./js/arcade/console.js?v=11cc2ea2bb98"></script>
 </head>
 <body class="page-arcade">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -155,6 +155,7 @@
 <div id="peel" class="game-panel" hidden><header class="p-top">
   <button class="p-logo" data-p="levels" aria-label="Peel home" title="Back to objects">peel</button>
   <button data-p="book"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="16" height="18" rx="2"/><path d="M3 7H7 M3 12H7 M3 17H7 M11 8H17"/></svg>book <span id="p-count"></span></button>
+  <button id="p-return" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5L3 12L10 19M3 12H21"/></svg>back</button>
   <button id="p-sound" aria-label="Sound" title="Toggle sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="p-on" d="M16 9Q19 12 16 15M19 6Q25 12 19 18"/><path class="p-off" d="M16 10L21 15M21 10L16 15"/></svg></button>
   <button id="p-help" aria-label="How to play" aria-expanded="false">?</button>
 </header>
@@ -186,17 +187,16 @@
     <div class="p-binder">
       <div id="p-page" aria-label="Arrange stickers here"></div>
     </div>
-    <div class="p-tray"><div class="p-trayhead"><strong>stickers</strong><button id="p-return">back</button></div>
-      <div id="p-stock"></div>
+    <div class="p-tray">
+      <div class="p-trayhead" role="group" aria-label="Sticker collection">
+        <button id="p-starter" aria-pressed="true" aria-controls="p-stock" title="Unlimited starter stickers">starter <span aria-hidden="true">∞</span></button>
+        <button id="p-earned" aria-pressed="false" aria-controls="p-stock">earned <span id="p-total"></span></button>
+      </div>
+      <div id="p-stock" role="group" aria-labelledby="p-starter"></div>
       <p id="p-instruct" role="status"></p>
       <div class="p-textures" role="group" aria-labelledby="p-texture-label">
         <span id="p-texture-label">paper type</span>
-        <div id="p-papers">
-          <button data-paper="0" aria-label="Cream dots" title="Cream dots"></button>
-          <button data-paper="1" aria-label="Blue grid" title="Blue grid"></button>
-          <button data-paper="2" aria-label="Pink gingham" title="Pink gingham"></button>
-          <button data-paper="3" aria-label="Midnight dots" title="Midnight dots"></button>
-        </div>
+        <div id="p-papers"></div>
       </div>
     </div>
   </div>
@@ -225,26 +225,13 @@
           <output class="loading" id="loading" hidden></output>
           <output class="volume" id="volume" hidden></output>
         </div>
-        <section class="plate" id="plate" tabindex="-1" aria-label="Manufacturer information" hidden>
-          <div class="decal">
-            <img src="./assets/arcade/wordmark.svg" alt="Westwind">
-            <span>Colour television</span>
-            <svg aria-hidden="true" viewBox="0 0 124 92" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="4" y="5" width="116" height="78" rx="10"/><rect x="9" y="10" width="106" height="59" rx="7"/>
-              <rect x="13" y="14" width="98" height="51" rx="6"/><path d="M17 83V87H32V83M93 83V87H108V83M12 76H35M46 74H72M46 77H72M80 76H86M89 76H101"/>
-              <circle cx="109" cy="76" r="3"/>
-            </svg>
-            <div>Model EB-01<br>Serial 85-0727<br>Westwind Electronics<br>Designed in Ontario, Canada</div>
-            <button type="button" id="close-plate">close</button>
-          </div>
-        </section>
         <noscript>Turn on JavaScript to play.</noscript>
       </div>
     </div>
     <div class="fascia">
-      <button class="maker" id="maker" aria-label="About this Westwind television" aria-expanded="false" aria-controls="plate">
-        <img src="./assets/arcade/pine.svg" alt=""><img src="./assets/arcade/wordmark.svg" alt="Westwind">
-      </button>
+      <div class="maker" role="img" aria-label="Westwind">
+        <span class="pine"></span><span class="wordmark"></span>
+      </div>
       <span class="model"><i></i>EB-01</span>
       <div class="grille" aria-hidden="true"></div>
       <div class="keys">

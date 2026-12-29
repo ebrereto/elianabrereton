@@ -1,6 +1,7 @@
 <header class="p-top">
   <button class="p-logo" data-p="levels" aria-label="Peel home" title="Back to objects">peel</button>
   <button data-p="book"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="16" height="18" rx="2"/><path d="M3 7H7 M3 12H7 M3 17H7 M11 8H17"/></svg>book <span id="p-count"></span></button>
+  <button id="p-return" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5L3 12L10 19M3 12H21"/></svg>back</button>
   <button id="p-sound" aria-label="Sound" title="Toggle sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="p-on" d="M16 9Q19 12 16 15M19 6Q25 12 19 18"/><path class="p-off" d="M16 10L21 15M21 10L16 15"/></svg></button>
   <button id="p-help" aria-label="How to play" aria-expanded="false">?</button>
 </header>
@@ -32,17 +33,16 @@
     <div class="p-binder">
       <div id="p-page" aria-label="Arrange stickers here"></div>
     </div>
-    <div class="p-tray"><div class="p-trayhead"><strong>stickers</strong><button id="p-return">back</button></div>
-      <div id="p-stock"></div>
+    <div class="p-tray">
+      <div class="p-trayhead" role="group" aria-label="Sticker collection">
+        <button id="p-starter" aria-pressed="true" aria-controls="p-stock" title="Unlimited starter stickers">starter <span aria-hidden="true">∞</span></button>
+        <button id="p-earned" aria-pressed="false" aria-controls="p-stock">earned <span id="p-total"></span></button>
+      </div>
+      <div id="p-stock" role="group" aria-labelledby="p-starter"></div>
       <p id="p-instruct" role="status"></p>
       <div class="p-textures" role="group" aria-labelledby="p-texture-label">
         <span id="p-texture-label">paper type</span>
-        <div id="p-papers">
-          <button data-paper="0" aria-label="Cream dots" title="Cream dots"></button>
-          <button data-paper="1" aria-label="Blue grid" title="Blue grid"></button>
-          <button data-paper="2" aria-label="Pink gingham" title="Pink gingham"></button>
-          <button data-paper="3" aria-label="Midnight dots" title="Midnight dots"></button>
-        </div>
+        <div id="p-papers"></div>
       </div>
     </div>
   </div>

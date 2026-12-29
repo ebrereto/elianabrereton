@@ -13,7 +13,7 @@ let active, current, sequence = 0, stopBoot, idleTimer, clockTimer, volumeTimer;
 let selected = catalogue[0], animation;
 const focus = element => element?.focus({preventScroll:true});
 const powered = () => tv.dataset.mode !== 'off';
-const inMenu = () => powered() && tv.dataset.mode === 'menu' && $('#plate').hidden;
+const inMenu = () => tv.dataset.mode === 'menu';
 const routeURL = hash => location.pathname + location.search + hash;
 const entry = () => ({ westwind:true });
 // Local file origins can reject history writes even for a fragment.
@@ -115,7 +115,7 @@ function enter(mode) {
   sequence++;
   const on = mode !== 'off';
   tv.dataset.mode = mode;
-  $('#picture').inert = !on || !$('#plate').hidden;
+  $('#picture').inert = !on;
   $('#power').setAttribute('aria-pressed', String(on));
   for (const id of ['home','quieter','louder']) $('#' + id).disabled = !on;
   if (mode !== 'game' && active) {
@@ -159,7 +159,7 @@ async function launch(game, view, serial) {
     engine.setVolume?.(sound.level);
     message.hidden = true;
     panel.inert = false;
-    if ($('#plate').hidden) engine.activate(view);
+    engine.activate(view);
     if (!panels.preview.hidden && !reduced.matches) {
       // Wait for a usable dock before fading out the artwork.
       const fade = panels.preview.animate([{opacity:1}, {opacity:0}], {duration:320, easing:'ease-out'});
@@ -250,25 +250,7 @@ function skip() {
   sound.stop();
   display();
 }
-function plate(open) {
-  $('#plate').hidden = !open;
-  $('#maker').setAttribute('aria-expanded', String(open));
-  $('#picture').inert = open || !powered();
-  if (open) {
-    if (tv.dataset.mode === 'boot') display(false);
-    active?.pause();
-    focus($('#close-plate'));
-  } else {
-    if (active) active.activate(readRoute(location.hash).view);
-    focus($('#maker'));
-  }
-  clock();
-  wake();
-}
-$('#maker').onclick = () => plate($('#plate').hidden);
-$('#close-plate').onclick = () => plate(false);
 function home() {
-  if (!$('#plate').hidden) plate(false);
   sound.stop();
   sound.play('home');
   go('');
@@ -281,7 +263,6 @@ $('#play').onclick = () => {
   go('#' + current.id + '/' + current.views[0]);
 };
 $('#power').onclick = () => {
-  if (!$('#plate').hidden) plate(false);
   sound.stop();
   if (!powered()) return boot();
   sound.play('click');
@@ -289,13 +270,9 @@ $('#power').onclick = () => {
   setRoute('', true);
   focus($('#power'));
 };
-function restoreRoute() {
-  if (!$('#plate').hidden) plate(false);
-  display();
-}
-window.addEventListener('popstate', () => { if (!useHash) restoreRoute(); });
+window.addEventListener('popstate', () => { if (!useHash) display(); });
 window.addEventListener('hashchange', () => {
-  if (useHash && location.hash !== lastDisplayedHash) restoreRoute();
+  if (useHash && location.hash !== lastDisplayedHash) display();
 });
 document.addEventListener('visibilitychange', () => {
   document.body.classList.toggle('is-hidden', document.hidden);
@@ -325,10 +302,6 @@ document.addEventListener('keydown', event => {
   wake();
   if (target.closest('a, input, textarea, select, dialog, .site-header, .site-footer')) return;
   if (idle && key !== 'Tab') { event.preventDefault(); return; }
-  if (!$('#plate').hidden) {
-    if (key === 'Escape') { event.preventDefault(); plate(false); }
-    return;
-  }
   if (!powered()) return;
   if (tv.dataset.mode === 'boot' && !['Tab','Shift','Control','Meta','Alt'].includes(key) &&
       (!target.closest('.fascia') || !['Enter',' '].includes(key))) {

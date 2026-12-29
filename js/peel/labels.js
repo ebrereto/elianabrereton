@@ -1,4 +1,5 @@
-import { jobs } from './game.js';
+import { jobs, extras } from './game.js';
+import { drawDecal } from './decals.js';
 const sheet = name => new Promise((resolve,reject)=>{
   const image=new Image();
   image.onload=()=>resolve(image);
@@ -84,7 +85,22 @@ function wrap(c,a,w,h) {
   for(const x of [112,594])disk(c,x,107,65,'#000');
   c.globalCompositeOperation='source-atop';gloss(c,w,h,.19);
 }
-function extra(i) {
+function decal(name) {
+  const art=surface(112,112),cut=surface(112,112);
+  art.translate(6,6);
+  drawDecal(art,name);
+  for(let i=0;i<24;i++){
+    const angle=i*Math.PI/12;
+    cut.drawImage(art.canvas,4*Math.cos(angle),4*Math.sin(angle),112,112);
+  }
+  cut.globalCompositeOperation='source-in';
+  cut.fillStyle='#fffdf6';cut.fillRect(0,0,112,112);
+  cut.globalCompositeOperation='source-over';cut.drawImage(art.canvas,0,0,112,112);
+  cut.globalCompositeOperation='source-atop';gloss(cut,112,112,.29);
+  return cut.canvas;
+}
+function extra(name,i) {
+  if(i>=4)return decal(name);
   const w=i===1?166:100,h=i===1?43:100,c=surface(w,h);
   if(i===0){
     c.beginPath();
@@ -131,9 +147,7 @@ export function makeArt(a,b){
     c.fillStyle=i===2?'#e0eff561':'#fff4e8f7';c.fillRect(0,0,w,h);
     return c.canvas;
   });
-  prints.push(...[0,1,2,3].map(extra));
   const foil=prints.map((print,i)=>{
-    if(i>=jobs.length)return print;
     const {w,h}=jobs[i], c=surface(w,h);
     c.drawImage(print,0,0,w,h);c.globalCompositeOperation='source-atop';
     const g=c.createLinearGradient(0,0,w,h*.7);
@@ -141,5 +155,6 @@ export function makeArt(a,b){
     c.fillStyle=g;c.fillRect(0,0,w,h);gloss(c,w,h,.55);
     return c.canvas;
   });
+  prints.push(...extras.map(extra));
   return {a,b,prints,backs,foil};
 }
