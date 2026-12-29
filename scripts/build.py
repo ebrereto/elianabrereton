@@ -4,6 +4,8 @@ Run python3 scripts/build.py after editing _source. No third-party packages.
 """
 from pathlib import Path
 from html import escape
+from hashlib import sha256
+import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,6 +25,10 @@ BLOG_PAGES = {
     'blog-fishing-game': ('I put a fishing game on my portfolio | Eliana Brereton', 'How a small browser game became an aquarium, an economy, and a tackle shop run by a grumpy sailor cat.', '/blog-fishing-game.html', 'blog'),
 }
 ALIASES = {'fishing.html': '/arcade.html#fish', 'projects.html': '/research.html', 'work-experience.html': '/work.html', 'education.html': '/about.html#education', 'now.html': '/about.html#outside-work', 'contact.html': '/#contact'}
+
+def versioned(path):
+    digest = sha256((ROOT / path).read_bytes()).hexdigest()[:12]
+    return f'{path}?v={digest}'
 
 def build(publish_blog=BLOG_ENABLED):
     template = (SOURCE / 'template.html').read_text(encoding='utf-8')
@@ -48,10 +54,18 @@ def build(publish_blog=BLOG_ENABLED):
             games = re.sub(r'{{panel:([a-z0-9-]+)}}', lambda m:
                            (SOURCE / 'includes' / (m[1] + '.html')).read_text(encoding='utf-8'), games)
             content = content.replace('{{game_panels}}', games)
+            # Load the matching game list and Peel modules even when a browser
+            # still has files from the previous interface in its cache.
+            modules = ['./js/arcade/games.js'] + [
+                './' + p.relative_to(ROOT).as_posix() for p in sorted((ROOT / 'js/peel').glob('*.js'))
+            ]
+            imports = json.dumps({'imports': {path: versioned(path) for path in modules}})
+            peel_css = versioned('./css/peel.css')
             assets = ('  <link rel="stylesheet" href="./css/fishing.css?v=20261227">\n'
                       '  <link rel="stylesheet" href="./css/arcade.css">\n'
                       '  <link rel="stylesheet" href="./css/arcade-fish.css">\n'
-                      '  <link rel="stylesheet" href="./css/peel.css">\n'
+                      f'  <link rel="stylesheet" href="{peel_css}">\n'
+                      f'  <script type="importmap">{imports}</script>\n'
                       '  <script type="module" src="./js/arcade/console.js"></script>')
         values = {'title': escape(title), 'description': escape(description, quote=True),
                   'canonical': canonical, 'header': header, 'footer': footer, 'content': content,

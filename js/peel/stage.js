@@ -31,6 +31,7 @@ export function gluePoint(j,g) {
   const v=(g.side>0?.7:.3);
   return {x:j.x+j.w*(j.down?v-.5:.5-g.at), y:j.y+j.h*(j.down?g.at-.5:v-.5)};
 }
+export const rubRadius=scale=>Math.max(48,26/scale);
 function paper(c,a,r,time) {
   const j=r.job, {L,B,start,u,tilt}=curve(r,time);
   const base=u+tilt*B/2, edge=v=>base-tilt*v;
@@ -161,6 +162,13 @@ export function draw(canvas,a,r,time,w,h,dpr=1,phase='play',reduced=false) {
   c.drawImage(photo,sx,sy,785,489,0,0,792,496);
   reveal(c,r,time);
   residue(c,r);
+  if(phase==='clean' && r.cloth){
+    c.save();c.beginPath();
+    c.arc(r.cloth.x,r.cloth.y,rubRadius(s),0,2*Math.PI);
+    c.fillStyle='#ffffff55';c.fill();
+    c.lineWidth=4/s;c.strokeStyle='#fff9eb';c.stroke();
+    c.lineWidth=2/s;c.strokeStyle='#482036';c.stroke();c.restore();
+  }
   if(r.p<1){
     paper(c,a,r,time);
     if(!r.held && phase==='play')cue(c,r,time,s);

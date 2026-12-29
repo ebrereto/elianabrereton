@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile, access } from 'node:fs/promises';
 import { games, readRoute, neighbour } from '../js/arcade/games.js';
 import { drawBoot } from '../js/arcade/boot.js';
@@ -7,6 +8,13 @@ import { ConsoleSound, readVolume } from '../js/arcade/sound.js';
 const root = new URL('../', import.meta.url);
 const read = path => readFile(new URL(path, root), 'utf8');
 const page = await read('arcade.html');
+const { imports } = JSON.parse(page.match(/<script type="importmap">(.+?)<\/script>/)[1]);
+for (const path of ['./js/arcade/games.js','./js/peel/app.js','./js/peel/book.js','./js/peel/stage.js','./js/peel/game.js'])
+  assert.ok(imports[path], path);
+for (const [path, url] of Object.entries(imports)) {
+  const version = createHash('sha256').update(await read(path)).digest('hex').slice(0,12);
+  assert.equal(url, path + '?v=' + version, 'Rebuild arcade.html after editing ' + path);
+}
 // Draw the gust and the ending on the same surface to catch stray wind trails.
 const pixels = new Set();
 const screen = {
@@ -36,6 +44,10 @@ assert.equal(readRoute('#fish/play').mode, 'game');
 assert.equal(readRoute('#fish/aquarium').view, 'aquarium');
 assert.equal(readRoute('#fish/tackle').view, 'tackle');
 assert.equal(readRoute('#peel').mode, 'preview');
+assert.equal(readRoute('#peel').game.views[0], 'levels');
+assert.match(page, /class="p-logo" data-p="levels"/);
+assert.doesNotMatch(page, /pick an object|skip rub|all jobs/i);
+assert.equal(page.match(/<button data-paper=/g)?.length,4);
 assert.equal(readRoute('#peel/play').mode, 'game');
 assert.equal(readRoute('#peel/book').view, 'book');
 assert.equal(readRoute('#peel/levels').view, 'levels');

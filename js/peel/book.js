@@ -6,7 +6,7 @@ export function binder(root, data, inks, persist, foley, back) {
   const page=()=>data.pages[data.page];
   const history=[], future=[];
   let picked=null,drag=null;
-  const snapshot=()=>JSON.stringify([data.page,data.pages]);
+  const snapshot=(index=data.page)=>JSON.stringify([index,data.pages]);
   function remember(before) {
     if(before===snapshot())return;
     history.push(before); if(history.length>45)history.shift();
@@ -14,7 +14,9 @@ export function binder(root, data, inks, persist, foley, back) {
   }
   function restore(from,to){
     if(!from.length)return;
-    to.push(snapshot());[data.page,data.pages]=JSON.parse(from.pop());
+    const [index,pages]=JSON.parse(from.pop());
+    // Undo and redo both show the page where the change was made.
+    to.push(snapshot(index));data.page=index;data.pages=pages;
     picked=null;paint();persist();foley.event('turn');
   }
   function left(id){
@@ -26,7 +28,7 @@ export function binder(root, data, inks, persist, foley, back) {
       b.disabled=!picked || (b.dataset.tool==='foil' && !data.foil[picked.id]);
       if(b.dataset.tool==='foil')b.setAttribute('aria-pressed',String(!!picked?.foil));
     }
-    $('instruct').textContent=picked ? names[picked.id]+' · drag to move' : 'tap a sticker to place it';
+    $('instruct').textContent='';
     for(const [i,node] of [...paper.children].entries())
       node.classList.toggle('is-picked',picked===page().pieces[i]);
   }
@@ -58,10 +60,16 @@ export function binder(root, data, inks, persist, foley, back) {
     if(p!==arr.at(-1)) {arr.splice(arr.indexOf(p),1);arr.push(p);paper.append(node);}
     picked=p;tools();
   }
+  function showPaper(){
+    paper.dataset.paper=page().paper;
+    for(const swatch of $('papers').children){
+      swatch.setAttribute('aria-pressed',String(swatch.dataset.paper===paper.dataset.paper));
+    }
+  }
   function paint(focus=false){
     if(drag)finish();
-    paper.dataset.paper=page().paper;
-    $('folio').textContent=(data.page+1)+' / '+data.pages.length;
+    showPaper();
+    $('folio').textContent='page '+(data.page+1)+' / '+data.pages.length;
     paper.replaceChildren();
     for(const p of page().pieces){
       const node=document.createElement('button'),img=new Image();
@@ -106,7 +114,7 @@ export function binder(root, data, inks, persist, foley, back) {
   }
   function place(id){
     if(id<jobs.length && left(id)<=0)return;
-    if(page().pieces.length>=60){$('instruct').textContent='try a fresh page';return;}
+    if(page().pieces.length>=60){$('instruct').textContent='page full';return;}
     const before=snapshot(),n=page().pieces.length;
     picked={id,x:.5+(n%3-1)*.11,y:.51+((n*3)%7-3)*.072,angle:(n%5)*6-11,size:1,foil:!!data.foil[id]};
     page().pieces.push(picked);remember(before);paint(true);foley.event('press');
@@ -124,11 +132,14 @@ export function binder(root, data, inks, persist, foley, back) {
   }
   paper.onpointerdown=e=>{if(e.target===paper && !drag){picked=null;tools();}};
   for(const b of $('tools').children)b.onclick=()=>edit(b.dataset.tool);
-  $('paper').onclick=()=>{
-    const before=snapshot();page().paper=(page().paper+1)%4;remember(before);paint();foley.event('turn');
+  for(const swatch of $('papers').children)swatch.onclick=()=>{
+    const type=Number(swatch.dataset.paper);
+    if(page().paper===type)return;
+    finish();
+    const before=snapshot();page().paper=type;remember(before);showPaper();foley.event('turn');
   };
   function turn(delta){
-    finish();data.page=(data.page+delta+4)%4;picked=null;paint();persist();foley.event('turn');
+    finish();data.page=(data.page+delta+data.pages.length)%data.pages.length;picked=null;paint();persist();foley.event('turn');
   }
   $('prev').onclick=()=>turn(-1);$('more').onclick=()=>turn(1);
   $('return').onclick=back;

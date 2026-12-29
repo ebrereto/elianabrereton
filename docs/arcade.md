@@ -46,9 +46,9 @@ Volume ranges from 0 to 10 under `westwind.eb01.volume`. The initial setting hon
 
 ## Peel
 
-Open the pink apple on the menu or jump to `#peel/play`. Pull the arrow left, or down for wallpaper. Adjust when the fold tilts. Release to pause and grab again, or hold Space with the scene focused for a guided peel. The first object is forgiving. On later levels sustained strain tears the paper, and a crooked pull can leave glue to rub away. Easy grip in the help panel prevents both.
+Play opens the object grid. Select an object, then drag the arrow left or down for wallpaper. Hold Space for a guided peel. Click the Peel logo to return to the grid. Reselecting the same unfinished object resumes it. On later levels sustained strain tears the paper and a crooked pull can leave glue. Rub off every spot by dragging or using the arrow keys to finish. Easy grip in the help panel prevents tears and residue.
 
-Finishing unlocks the next object, even after a tear. An intact sticker earns a copy. A clean, uninterrupted pull unlocks its foil finish. Use `#peel/levels` to replay an object and collect duplicates. In `#peel/book`, select an item to place it. Drag, use arrow keys, change size, rotate, or put it back. Selecting a sticker brings it to the front. Decorations have unlimited copies within the 60-piece page limit.
+Finishing unlocks the next object, even after a tear. An intact sticker earns a copy. A clean, uninterrupted pull unlocks its foil finish. Use `#peel/levels` to replay an object and collect duplicates. In `#peel/book`, select an item to place it. Drag, use arrow keys, change size, rotate, or put it back. Selecting a sticker brings it to the front. The arrows beside the page number turn pages. Each paper swatch changes only the current page’s background. Decorations have unlimited copies within the 60-piece page limit.
 
 The separate `eliana.peel.v1` save holds the inventory, unlocked objects, foil finishes, assist setting and four pages. An unfinished peel and undo history last until the tab reloads. If storage is blocked, a banner explains that progress lasts for this visit.
 
