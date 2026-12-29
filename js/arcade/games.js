@@ -47,7 +47,7 @@ export const games = [
     embeddedTitle: true,
     illustration: 'A glossy green apple with a curling yellow sticker of a worm in red boots.',
     available: true,
-    views: ['play', 'book', 'levels'],
+    views: ['levels', 'play', 'book'],
     launch: async options => (await import('../peel/app.js')).start(options),
     progress: async () => {
       const { read, jobs } = await import('../peel/game.js');

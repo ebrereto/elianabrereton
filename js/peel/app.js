@@ -1,6 +1,6 @@
 import { Pull, award, jobs, clamp, read, save } from './game.js';
 import { load } from './labels.js';
-import { draw, layout, gluePoint, handle } from './stage.js';
+import { draw, layout, gluePoint, handle, rubRadius } from './stage.js';
 import { Foley } from './audio.js';
 import { binder } from './book.js';
 
@@ -17,17 +17,19 @@ export async function start({root,level,navigate,toggleSound}) {
   const inks=art.prints.map(url);
   inks.shiny=art.foil.map(url);
   inks.sizes=art.prints.map(el=>el.height/el.width);
-  const book=binder(root,data,inks,persist,foley,()=>navigate('play'));
+  let bookReturn='levels';
+  const book=binder(root,data,inks,persist,foley,()=>navigate(bookReturn));
   const focus=b=>b.focus({preventScroll:true});
-  let active=false,view='play',phase='play',run=new Pull(data.open,data.assist);
+  let active=false,view='levels',phase='play',run=new Pull(data.open,data.assist);
   let raf=0,last=0,hand=null,elapsed=0,revealTime=0,drop=null,help=false;
-  let w=0,h=0,dpr=1,tip='',snag='';
+  let w=0,h=0,dpr=1,tip='';
   const awake=()=>active && view==='play' && !document.hidden && !help;
   function say(value){
     if(value!==tip){$('tip').textContent=value;tip=value;}
   }
-  function caution(value){
-    if(value!==snag){$('snag').textContent=value;$('snag').hidden=!value;snag=value;}
+  function hint(){
+    if(run.p || data.counts[run.index])return '';
+    return run.index===0?'drag left':run.job.down?'drag down':'';
   }
   function counts(){
     $('count').textContent=data.counts.filter(Boolean).length+'/'+jobs.length;
@@ -42,8 +44,8 @@ export async function start({root,level,navigate,toggleSound}) {
     $('assist').textContent=data.assist?'easy grip on':'easy grip off';
   }
   function stop() {
-    hand=null;run.release();caution('');
-    if(phase==='play' && run.p<1)say(run.p?'grab the edge to keep peeling':run.job.tip);
+    hand=null;run.release();
+    if(phase==='play')say(hint());
   }
   function freeze(){
     stop();book.finish();cancelAnimationFrame(raf);raf=0;foley.stop();
@@ -66,28 +68,30 @@ export async function start({root,level,navigate,toggleSound}) {
     last=performance.now();raf=requestAnimationFrame(frame);
   }
   function result() {
-    phase='end';hand=null;caution('');
+    phase='end';hand=null;
+    $('foot').hidden=true;
     $('end').hidden=false;
-    const failed=run.torn, lastJob=run.index===jobs.length-1;
-    $('grade').textContent=failed?'in pieces':run.perfect?'✦ foil unlocked ✦':'added to your book';
+    const failed=run.torn;
     $('prize').hidden=failed;
     if(!failed)$('prize').src=run.perfect?inks.shiny[run.index]:inks[run.index];
-    $('result').textContent=failed?'well, it’s off.':run.perfect?'perfect peel!':'one piece!';
-    $('detail').textContent=failed?'pull a little slower to keep this sticker.':run.job.reveal;
+    $('result').textContent=failed?'torn sticker':run.perfect?'✦ perfect peel':'sticker saved';
     $('place').hidden=failed;
-    $('next').textContent=lastJob?'all jobs':'next ›';
-    $('hold').disabled=true;
-    say(failed?'try again or keep going':lastJob?'that’s all six objects!':data.counts[run.index]+' in your book');
+    $('next').textContent=run.index===jobs.length-1?'all objects':'next ›';
     focus(failed?$('again'):$('next'));
+  }
+  function complete() {
+    hand=null;run.cloth=null;phase='released';revealTime=0;
+    award(data,run);persist();counts();say('');
   }
   function finish() {
     hand=null;foley.event('pop',run.index);
-    award(data,run);persist();counts();caution('');
-    revealTime=0;
-    phase=run.glue.length?'clean':'released';
-    $('hold').textContent=phase==='clean'?'skip rub':'done';
-    $('hold').disabled=phase==='released';
-    say(phase==='clean'?'rub the glue spots away':run.job.reveal);
+    $('hold').hidden=true;
+    if(run.glue.length){
+      phase='clean';
+      say('rub off the glue');
+      canvas.setAttribute('aria-label','Rub off the glue. Drag or use the arrow keys.');
+      focus(canvas);
+    }else complete();
     refresh();
   }
   function frame(now) {
@@ -104,13 +108,10 @@ export async function start({root,level,navigate,toggleSound}) {
       for(let t=dt;t>0 && !event;t-=1/120)event=run.step(Math.min(1/120,t));
       foley.travel(run,run.p-previous,dt);
       if(event==='rip'){
-        hand=null;foley.event('rip');caution('oops, it tore');
-        say('grab the new edge or retry');
+        hand=null;foley.event('rip');say('grab the new edge');
       } else if(event==='pop')finish();
       else if(run.held) {
-        caution(run.warning);
-        say(run.warning==='ease up'?'slow down so it doesn’t tear':hand.guide?'hold steady…':
-          run.job.down?'keep pulling down':'keep pulling left');
+        say(hand.guide?'':run.warning);
       }
     }
     if(phase==='released'){
@@ -125,9 +126,9 @@ export async function start({root,level,navigate,toggleSound}) {
     stop();run=new Pull(index,data.assist);
     phase='play';revealTime=0;
     $('num').textContent=objectNumber(index);
-    $('hold').textContent='hold to peel';$('hold').disabled=false;
-    $('end').hidden=true; say(run.job.tip);caution('');
-    canvas.setAttribute('aria-label',run.job.name+'. '+run.job.tip+'. Hold Space for a steady peel.');
+    $('foot').hidden=$('hold').hidden=false;
+    $('end').hidden=true;say(hint());
+    canvas.setAttribute('aria-label',run.job.name+'. Drag '+(run.job.down?'down':'left')+' or hold Space.');
     if(awake()){focus(canvas);refresh();schedule();}
   }
   function localPoint(event){
@@ -137,30 +138,32 @@ export async function start({root,level,navigate,toggleSound}) {
   }
   function rub(pos){
     const before=run.glue.length;
+    const radius=rubRadius(layout(w,h,run.index).s);
     run.glue=run.glue.filter(g=>{
       const point=gluePoint(run.job,g);
-      return Math.hypot(point.x-pos.x,point.y-pos.y)>Math.max(48,26/layout(w,h,run.index).s);
+      return Math.hypot(point.x-pos.x,point.y-pos.y)>radius;
     });
-    if(before!==run.glue.length){foley.event('rub');refresh();}
-    if(!run.glue.length){hand=null;phase='released';say(run.job.reveal);schedule();}
+    if(before!==run.glue.length)foley.event('rub');
+    if(!run.glue.length){complete();schedule();}
+    refresh();
   }
   canvas.onpointerdown=e=>{
     if(!awake() || hand || e.button!==0 || !['clean','play'].includes(phase))return;
     e.preventDefault();focus(canvas);foley.unlock();
     const start=localPoint(e),j=run.job;
     if(phase==='clean'){
-      canvas.setPointerCapture(e.pointerId);hand={id:e.pointerId};rub(start);return;
+      run.cloth=null;canvas.setPointerCapture(e.pointerId);hand={id:e.pointerId};rub(start);return;
     }
     const p=handle(run),near=Math.hypot(p.x-start.x,p.y-start.y)<Math.max(65,35/layout(w,h,run.index).s);
     if(!near && (Math.abs(start.x-j.x)>j.w*.6 || Math.abs(start.y-j.y)>j.h*.61)){
-      say('start on the arrow');return;
+      say('drag the arrow');return;
     }
     canvas.setPointerCapture(e.pointerId);
     const v=layout(w,h,run.index);
     const room=j.down?(h-v.y)/v.s-start.y:start.x+v.x/v.s;
     const length=Math.min(j.down?j.h:j.w,(room-13/v.s)/Math.max(.08,1-run.p));
     hand={id:e.pointerId,start,length:Math.max(55,length)*.93,distance:0};
-    run.grip();foley.event('grab');schedule();
+    run.grip();say('');foley.event('grab');schedule();
   };
   canvas.onpointermove=e=>{
     if(!awake() || e.pointerId!==hand?.id || hand.guide)return;
@@ -174,9 +177,7 @@ export async function start({root,level,navigate,toggleSound}) {
     run.move(hand.distance,off);
   };
   function guide(id) {
-    if(!awake()||hand)return;
-    if(phase==='clean'){run.glue=[];phase='released';say(run.job.reveal);schedule();return;}
-    if(phase!=='play')return;
+    if(!awake()||hand||phase!=='play')return;
     hand={id,guide:true,distance:0};run.grip();foley.event('grab');schedule();
   }
   function up(id,cancelled=false){
@@ -207,11 +208,15 @@ export async function start({root,level,navigate,toggleSound}) {
       pic.alt=j.name;pic.src=url(mini);
       const number=document.createElement('span');number.textContent=objectNumber(i);
       btn.append(pic,number);btn.disabled=i>data.open;
-      if(btn.disabled||data.counts[i]){
+      if(!btn.disabled && data.counts[i]){
         const tag=document.createElement('b');
-        tag.textContent=btn.disabled?'locked':data.foil[i]?'✦ foil':'✓';btn.append(tag);
+        tag.textContent=data.foil[i]?'✦ foil':'✓';btn.append(tag);
       }
-      btn.onclick=()=>{reset(i);navigate('play');};grid.append(btn);
+      btn.onclick=()=>{
+        if(i!==run.index || phase==='end')reset(i);
+        navigate('play');
+      };
+      grid.append(btn);
     }
     focus(grid.children[run.index]);
   }
@@ -231,12 +236,23 @@ export async function start({root,level,navigate,toggleSound}) {
   $('retry').onclick=$('again').onclick=()=>reset(run.index);
   $('next').onclick=()=>{if(run.index===jobs.length-1)navigate('levels');else reset(run.index+1);};
   $('place').onclick=()=>{drop=run.index;navigate('book');};
-  for(const b of root.querySelectorAll('[data-p]'))b.onclick=()=>navigate(b.dataset.p);
+  for(const b of root.querySelectorAll('[data-p]'))b.onclick=()=>{
+    if(b.dataset.p!==view)navigate(b.dataset.p);
+  };
   root.addEventListener('keydown',e=>{
     if(!active || e.ctrlKey || e.metaKey || e.altKey)return;
     if(e.key==='Escape'){
       e.preventDefault();
-      if(help)toggleHelp(false);else if(view!=='play')navigate('play');else toggleHelp(true);
+      if(help)toggleHelp(false);
+      else if(view==='book')navigate(bookReturn);
+      else if(view==='play')navigate('levels');
+    } else if(awake() && phase==='clean' && e.target===canvas && e.key.startsWith('Arrow')){
+      e.preventDefault();
+      const j=run.job;
+      const pt=run.cloth ??= {x:j.x,y:j.y};
+      pt.x=clamp(pt.x+({ArrowLeft:-28,ArrowRight:28}[e.key]||0),j.x-j.w/2,j.x+j.w/2);
+      pt.y=clamp(pt.y+({ArrowUp:-28,ArrowDown:28}[e.key]||0),j.y-j.h/2,j.y+j.h/2);
+      rub(pt);
     } else if(awake() && e.code==='Space' && (e.target===canvas || e.target===$('hold'))){
       e.preventDefault();if(!e.repeat)guide('keyboard');
     }
@@ -253,9 +269,10 @@ export async function start({root,level,navigate,toggleSound}) {
   return {
     activate(next) {
       if(help)toggleHelp(false);
+      if(next==='book' && view!=='book')bookReturn=view;
       freeze();view=next;active=true;
       for(const id of ['play','levels','book'])$(id).hidden=id!==view;
-      for(const b of root.querySelectorAll('[data-p]'))b.setAttribute('aria-current',String(b.dataset.p===view && view!=='play'));
+      for(const b of root.querySelectorAll('[data-p]'))b.setAttribute('aria-current',String(b.dataset.p===view));
       counts();
       if(view==='levels')choose();
       if(view==='book'){

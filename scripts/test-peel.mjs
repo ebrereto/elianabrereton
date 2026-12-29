@@ -50,7 +50,12 @@ peel(crooked,60,.24);
 assert.ok(crooked.glue.length>0);
 assert.equal(crooked.perfect,false);
 award(book,crooked);
+assert.equal(book.counts[2],0,'glue must be rubbed off before collecting');
+assert.equal(book.open,2,'cleanup is required to unlock the next object');
+crooked.glue.length=0;
+award(book,crooked);
 assert.equal(book.counts[2],1);
+assert.equal(book.foil[2],false);
 
 const fast=new Pull(3);
 fast.grip();

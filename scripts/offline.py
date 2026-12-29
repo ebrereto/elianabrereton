@@ -60,6 +60,7 @@ def module(path):
 
 def offline(destination=ROOT / 'Westwind.html'):
     page = (ROOT / 'arcade.html').read_text(encoding='utf-8')
+    page = re.sub(r'^  <script type="importmap">.*?</script>\n', '', page, flags=re.M)
     page = re.sub(r'<link rel="stylesheet" href="\./(css/[^"?]+)[^"]*">', stylesheet, page)
     page = re.sub(r'((?:href|src)=")\./((?:assets|img)/[^"?]+\.(?:svg|png|webp))[^"]*"',
                   lambda m: m[1] + embed(ROOT / m[2]) + '"', page)

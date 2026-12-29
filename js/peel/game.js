@@ -1,12 +1,12 @@
 // Positions use the 792 x 496 product photos as logical units. Stickers are
 // independent layers. Speeds are measured in sticker lengths per second.
 export const jobs = [
-  { name:'green apple', print:'good apple', x:394,y:254,w:295,h:210, rate:.75, speed:1.45, hue:'#ff99b3', tip:'grab the curled edge and drag left', reveal:'two little boot prints.' },
-  { name:'pink glass', print:'$1.99', x:394,y:209,w:314,h:166, rate:.42, speed:.8, hue:'#ffdb4b', tip:'pull gently around the curve', reveal:'it used to be cheaper.' },
-  { name:'music player', print:'first listen', x:397,y:164,w:382,h:187, rate:.54, speed:1.15, hue:'#d9bef5', tip:'lift the blue tab and slide left', reveal:'fresh out of the box.' },
-  { name:'car bumper', print:'snail crossing', x:400,y:207,w:546,h:180, rate:.33, speed:.67, hue:'#c51715', tip:'old vinyl. slow down at the cracks.', reveal:'the paint remembers.' },
-  { name:'wallpaper', print:'cherry stripe', x:393,y:219,w:350,h:429, down:true, rate:.31, speed:.63, hue:'#ffb28e', tip:'pull down and follow the crease', reveal:'someone grew up here.' },
-  { name:'city bus', print:'big apple', x:394,y:311,w:683,h:120, rate:.26, speed:.58, hue:'#5eb5f4', tip:'pull left. watch both wheel arches.', reveal:'that worm really made it.' }
+  { name:'green apple', print:'good apple', x:394,y:254,w:295,h:210, rate:.75, speed:1.45, hue:'#ff99b3' },
+  { name:'pink glass', print:'$1.99', x:394,y:209,w:314,h:166, rate:.42, speed:.8, hue:'#ffdb4b' },
+  { name:'music player', print:'first listen', x:397,y:164,w:382,h:187, rate:.54, speed:1.15, hue:'#d9bef5' },
+  { name:'car bumper', print:'snail crossing', x:400,y:207,w:546,h:180, rate:.33, speed:.67, hue:'#c51715' },
+  { name:'wallpaper', print:'cherry stripe', x:393,y:219,w:350,h:429, down:true, rate:.31, speed:.63, hue:'#ffb28e' },
+  { name:'city bus', print:'big apple', x:394,y:311,w:683,h:120, rate:.26, speed:.58, hue:'#5eb5f4' }
 ];
 export const clamp = (v,a=0,b=1) => Math.max(a,Math.min(b,v));
 export const key = 'eliana.peel.v1';
@@ -43,7 +43,7 @@ export function save(data,warn) {
   catch { data.writable=false; warn('this visit won’t be saved. your previous book is safe.'); }
 }
 export function award(data,run) {
-  if (run.p < 1 || run.recorded) return;
+  if (run.p < 1 || run.glue.length || run.recorded) return;
   run.recorded = true;
   data.open = Math.max(data.open, Math.min(jobs.length - 1, run.index + 1));
   if (!run.torn) {
@@ -79,7 +79,7 @@ export class Pull {
     if (this.stress>.24) return 'ease up';
     if (Math.abs(this.skew)>.125) return this.job.down ?
       (this.skew>0 ? 'a bit left' : 'a bit right') : (this.skew>0 ? 'a bit up' : 'a bit down');
-    return this.resistance>1.4 ? 'sticky spot' : '';
+    return '';
   }
   grip() {
     if (this.p===1 || this.held) return;
