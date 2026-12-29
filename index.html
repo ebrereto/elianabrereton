@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://eliana.brereton.me/">
   <link rel="icon" type="image/png" href="./img/flower-favicon.png?v=20261022-flower">
-  <link rel="stylesheet" href="./css/site.css?v=20261226-homepage-trim">
+  <link rel="stylesheet" href="./css/site.css?v=20261228-site-index">
   <script src="./js/site.js" defer></script>
 
 </head>
@@ -34,27 +34,42 @@
 
 <main id="main" tabindex="-1"><section class="shell intro">
   <div class="intro-copy">
-    <h1>Hi, I’m <span>Eliana</span></h1>
+    <h1>hi, I’m <span>Eliana</span></h1>
     <p class="intro-description">I work at the intersection of people + technology, with a research background in AI ethics.</p>
-    <div class="intro-actions"><a class="button" href="./work.html">Explore my work <span aria-hidden="true">↗</span></a><a class="text-link" href="#contact">Get in touch</a></div>
   </div>
   <div class="portrait-block">
     <img src="./img/palace-of-fine-arts.jpg" width="1800" height="1991" alt="The Palace of Fine Arts in San Francisco" class="portrait" fetchpriority="high">
   </div>
 </section>
-<section class="shell section selected-section" aria-labelledby="selected-heading">
-  <div class="section-heading"><div class="selected-art" aria-hidden="true"><img class="ribbon-art" src="./assets/blue-pine-lines.png" width="1122" height="1402" alt="" loading="eager"></div></div>
-  <div class="selected-list">
-    <h2 class="eyebrow" id="selected-heading">01 / SELECTED WORK</h2>
-    <article class="editorial-entry" data-reveal>
-      <div class="entry-meta"><span class="eyebrow">TALENT & RECRUITING</span><span class="date">CURRENTLY</span></div>
-      <div class="entry-content"><h3>Building a sourcing <br class="desktop-break"> function at PostHog.</h3><p>I’m the founding Talent Sourcer at PostHog, helping discover and connect with people across technical and non technical roles.</p><a class="text-link" href="./work.html#posthog">My work at PostHog <span aria-hidden="true">↗</span></a></div>
-    </article>
-    <article class="editorial-entry" data-reveal>
-      <div class="entry-meta"><span class="eyebrow">AI ETHICS RESEARCH</span><span class="date">2025</span></div>
-      <div class="entry-content"><h3>What happens when AI <br class="desktop-break"> evaluates candidates?</h3><p>My MA research examined how AI generated interview assessments compare with human evaluations, and where patterns of bias emerge.</p><a class="text-link" href="./research.html#graduate">Explore the research <span aria-hidden="true">↗</span></a></div>
-    </article>
+<section class="shell selected-section" id="site-index" aria-labelledby="selected-heading">
+  <div class="selected-art" aria-hidden="true">
+    <img class="ribbon-art" src="./assets/blue-pine-lines.png" width="1122" height="1402" alt="">
+    <img class="shore" src="./assets/home/shore.svg" width="420" height="420" alt="">
   </div>
+  <h2 id="selected-heading">stuff on this site:</h2>
+  <ul class="selected-list" role="list">
+    <li>
+      <a class="project-link" href="./work.html#posthog">
+        <img class="project-mark" src="./assets/home/sourcing.svg" width="72" height="72" alt="">
+        <span class="project-label"><span class="eyebrow">Currently</span>sourcing at PostHog</span>
+        <span class="project-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li>
+      <a class="project-link" href="./research.html#graduate">
+        <img class="project-mark" src="./assets/home/research.svg" width="72" height="72" alt="">
+        <span class="project-label"><span class="eyebrow">Research</span>AI ethics in hiring decisions</span>
+        <span class="project-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li>
+      <a class="project-link" href="./arcade.html">
+        <img class="project-mark" src="./assets/home/arcade.svg" width="72" height="72" alt="">
+        <span class="project-label"><span class="eyebrow">For fun</span>arcade</span>
+        <span class="project-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+  </ul>
 </section>
 </main>
 <footer class="site-footer" id="contact">
