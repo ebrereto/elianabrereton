@@ -17,7 +17,7 @@ PAGES = {
     'index': ('Eliana Brereton - Portfolio', 'Recruiter at PostHog with a research background in AI ethics. Explore my work, research, and interests.', '/', ''),
     'work': ('Work | Eliana Brereton', 'Selected recruiting and accessibility work, followed by my professional history.', '/work.html', 'work'),
     'research': ('Research | Eliana Brereton', 'Research into AI ethics, algorithmic hiring, and AI-generated interview assessments. Papers, results, and figures.', '/research.html', 'research'),
-    'about': ('About | Eliana Brereton', 'My background in psychology and AI ethics, education, Ethics Bowl leadership, and interests outside work.', '/about.html', 'about'),
+    'about': ('About | Eliana Brereton', 'My work at PostHog, my studies at the University of Guelph and my interests outside work.', '/about.html', 'about'),
     'MRPfigures': ('Research Figures | Eliana Brereton', 'Figures and graphs from my MA research on AI-generated hiring assessments.', '/MRPfigures.html', 'research'),
 }
 BLOG_PAGES = {
@@ -49,7 +49,9 @@ def build(publish_blog=BLOG_ENABLED):
         description = re.sub(r'(?<=\w)-(?=\w)', ' ', description).replace('—', ', ').replace('–', ', ')
         content = source.read_text(encoding='utf-8')
         assets = ''
-        if slug == 'arcade':
+        if slug == 'about':
+            assets = f'  <link rel="stylesheet" href="{versioned("./css/about.css")}">'
+        elif slug == 'arcade':
             games = (SOURCE / 'includes/games.html').read_text(encoding='utf-8')
             games = re.sub(r'{{panel:([a-z0-9-]+)}}', lambda m:
                            (SOURCE / 'includes' / (m[1] + '.html')).read_text(encoding='utf-8'), games)
