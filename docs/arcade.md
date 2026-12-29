@@ -22,7 +22,7 @@ For a local copy you can double-click, run `python3 scripts/offline.py` after bu
 | Change | Edit |
 | --- | --- |
 | Shell, hardware, status bar and label | `_source/pages/arcade.html` and `css/arcade.css` |
-| Pine veneer and printed logo | `assets/arcade/pine-grain.webp` and `assets/arcade/pine.svg` |
+| Pine veneer and engraved logo | `assets/arcade/pine-grain.webp`, `assets/arcade/pine.svg` and `assets/arcade/wordmark.svg` |
 | Pixel startup, lettering and timing | `js/arcade/boot.js` and the powerup keyframes in `css/arcade.css` |
 | Other artwork | `assets/arcade/` including the independent wordmark, title, bay and horizon |
 | Title, tagline, selection effects and games | `js/arcade/games.js` |
@@ -31,14 +31,14 @@ For a local copy you can double-click, run `python3 scripts/offline.py` after bu
 | Dock, tank, shop and modals | `_source/includes/fish.html` and `css/arcade-fish.css` over `css/fishing.css` |
 | Game lifecycle and drawing | `js/fishing/app.js` and `js/fishing/renderer.js` |
 | Peel controls, book and sound | `_source/includes/peel.html`, `css/peel.css`, `js/peel/app.js`, `js/peel/book.js` and `js/peel/audio.js` |
-| Peel materials, stickers and backgrounds | `js/peel/game.js`, `js/peel/labels.js`, `js/peel/stage.js` and `assets/peel/` |
+| Peel materials, stickers and backgrounds | `js/peel/game.js`, `js/peel/labels.js`, `js/peel/decals.js`, `js/peel/stage.js` and `assets/peel/` |
 | Navigation, About link and old URL | `_source/includes/header.html`, `_source/pages/about.html`, `scripts/build.py` |
 
 ## Controls and saves
 
 Click or press a key to skip startup. Arrow keys move between available covers. Enter or Space selects. Escape leaves the title screen, closes a dialog or returns to the dock from the other game views. On the dock, Escape pauses or resumes. Use Space, the canvas or the action button to fish. The sliders icon opens sound and session settings. A reset requires confirmation.
 
-The hardware Home button leaves the game from any view. Return to the same game to resume an unfinished cast. The red power button replays startup. Click the manufacturer's logo to inspect the label. On the menu, 85 seconds of inactivity leaves the bay in view until the next interaction. Reduced motion skips the ident, ambient motion and cover zoom.
+The hardware Home button leaves the game from any view. Return to the same game to resume an unfinished cast. The red power button replays startup. On the menu, 85 seconds of inactivity leaves the bay in view until the next interaction. Reduced motion skips the ident, ambient motion and cover zoom.
 
 Old links to `fishing.html` lead to `arcade.html#fish`. Direct destinations include `#fish/play`, `#fish/aquarium` and `#fish/tackle`. The discovery preview reads a normalized copy. Starting the game uses its original save loader, including version 1 migration and future-version protection. The save key is `eliana.fishing.v1`. Session score and unfinished casts live in memory only. Local progress is separate from the live domain.
 
@@ -48,9 +48,11 @@ Volume ranges from 0 to 10 under `westwind.eb01.volume`. The initial setting hon
 
 Play opens the object grid. Select an object, then drag the arrow left or down for wallpaper. Hold Space for a guided peel. Click the Peel logo to return to the grid. Reselecting the same unfinished object resumes it. On later levels sustained strain tears the paper and a crooked pull can leave glue. Rub off every spot by dragging or using the arrow keys to finish. Easy grip in the help panel prevents tears and residue.
 
-Finishing unlocks the next object, even after a tear. An intact sticker earns a copy. A clean, uninterrupted pull unlocks its foil finish. Use `#peel/levels` to replay an object and collect duplicates. In `#peel/book`, select an item to place it. Drag, use arrow keys, change size, rotate, or put it back. Selecting a sticker brings it to the front. The arrows beside the page number turn pages. Each paper swatch changes only the current page’s background. Decorations have unlimited copies within the 60-piece page limit.
+Finishing unlocks the next object, even after a tear. An intact sticker earns a copy. A clean, uninterrupted pull unlocks its foil finish. Use `#peel/levels` to replay an object and collect duplicates.
 
-The separate `eliana.peel.v1` save holds the inventory, unlocked objects, foil finishes, assist setting and four pages. An unfinished peel and undo history last until the tab reloads. If storage is blocked, a banner explains that progress lasts for this visit.
+In `#peel/book`, Starter has 16 unlimited decorations. Earned shows the designs collected out of six and how many unused copies remain across all five pages. Select a sticker to place it. Drag, use arrow keys, change size, rotate, or put it back. Selecting a sticker brings it to the front. Each page holds up to 60 pieces. The arrows beside the page number turn pages. The ten paper swatches change only the current page.
+
+The separate `eliana.peel.v1` save holds the inventory, unlocked objects, foil finishes, assist setting and five pages. Four-page saves gain a blank fifth page. Keep existing sticker and paper IDs in order when adding designs. An unfinished peel and undo history last until the tab reloads. If storage is blocked, a banner explains that progress lasts for this visit.
 
 ## Add a game
 

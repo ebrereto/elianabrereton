@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="76" viewBox="0 0 112 76">
+  <path id="puff" d="M11 27C3 27 3 14 14 15C15 4 31 3 34 14C40 11 45 16 44 19C53 18 54 27 47 27Z" fill="#fffdf7"/>
+  <use href="#puff" x="56" y="38"/>
+  <path d="M17 30H37M73 68H93" stroke="#94bde2" stroke-linecap="round" stroke-width="1.5"/>
+</svg>

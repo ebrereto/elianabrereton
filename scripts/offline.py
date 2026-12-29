@@ -86,7 +86,7 @@ def offline(destination=ROOT / 'Westwind.html'):
       });
     })();
     </script>"""
-    page = page.replace('<script type="module" src="./js/arcade/console.js"></script>', '')
+    page = re.sub(r'<script type="module" src="\./js/arcade/console\.js[^"]*"></script>', '', page)
     page = page.replace('</body>', '<script>' + (ROOT / 'js/site.js').read_text() + '</script>' + scripts + '</body>')
     destination.write_text(page, encoding='utf-8')
     print('Created', destination.name, 'for local review.')

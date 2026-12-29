@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144">
+  <filter id="pulp" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".44 .69" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <path filter="url(#pulp)" opacity=".48" d="M0 0h144v144H0z"/>
+  <path stroke="#744616" opacity=".45" d="M11 18l3 -1M46 107h2M74 32l-1 2M132 64h3M108 125l1 1M24 72h1M116 14l1 -1M89 89l2 -1"/>
+</svg>

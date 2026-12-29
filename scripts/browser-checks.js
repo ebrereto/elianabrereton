@@ -20,6 +20,39 @@ const press = (key,code=key) => document.activeElement.dispatchEvent(new Keyboar
 async function run() {
   if (!['localhost','127.0.0.1'].includes(location.hostname) || typeof mock === 'undefined') return;
   assert(mode() === 'menu' && getComputedStyle($('.library')).animationName === 'none','reduced motion skips startup');
+  assert($('.maker').tabIndex < 0 && !$('.maker').closest('button,a') && !$('#plate'), 'Westwind is a static engraving');
+  const grid = $('#games');
+  if (grid.classList.contains('pair')) {
+    const peel = grid.querySelector('[aria-label="peel"]');
+    peel.focus();
+    assert(!['auto','scroll'].includes(getComputedStyle(grid).overflowX) && grid.scrollWidth <= grid.clientWidth,
+      'the two covers fit without a horizontal scrollbar');
+    peel.click();
+    assert(mode() === 'preview' && $('#preview').dataset.game === 'peel','Peel opens from the menu');
+    press('Escape');
+    assert(mode() === 'menu' && document.activeElement === peel, 'Escape restores the selected cover');
+    peel.click();
+    $('#play').click();
+    await wait(() => !$('#peel').inert && !$('#p-levels').hidden);
+    $('[data-p="book"]').click();
+    await wait(() => !$('#p-book').hidden);
+    const stock = $('#p-stock');
+    assert(stock.children.length === 16 && $('#p-papers').children.length === 10,
+      'Peel has sixteen starters and ten paper types');
+    $('#p-earned').click();
+    assert(!stock.querySelector('button') && $('#p-total').textContent === '0/6', 'new books have no earned stickers');
+    $('#p-starter').click();
+    $('#p-prev').click();
+    $('#p-papers').lastElementChild.click();
+    stock.lastElementChild.click();
+    stock.lastElementChild.click();
+    const album = JSON.parse(localStorage.getItem('eliana.peel.v1'));
+    assert(album.page === 4 && album.pages[4].paper === 9 && album.pages[4].pieces.length === 2 &&
+      !album.counts.some(Boolean), 'page five saves repeat starters without spending earned copies');
+    $('#p-more').click();
+    assert($('#p-page').dataset.paper === '0' && !$('.p-piece'), 'page one keeps its own paper and stickers');
+    $('#home').click();
+  }
   const date = $('.system-bar > #calendar');
   assert(date?.textContent && date.getBoundingClientRect().right < $('#speaker').getBoundingClientRect().left &&
     !$('.system-bar h2'), 'date replaces menu heading and clears sound controls');

@@ -272,7 +272,8 @@ export async function start({root,level,navigate,toggleSound}) {
       if(next==='book' && view!=='book')bookReturn=view;
       freeze();view=next;active=true;
       for(const id of ['play','levels','book'])$(id).hidden=id!==view;
-      for(const b of root.querySelectorAll('[data-p]'))b.setAttribute('aria-current',String(b.dataset.p===view));
+      root.querySelector('[data-p="book"]').hidden=view==='book';
+      $('return').hidden=view!=='book';
       counts();
       if(view==='levels')choose();
       if(view==='book'){
